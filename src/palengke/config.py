@@ -28,6 +28,22 @@ class Settings(BaseSettings):
         "public data research project)"
     )
 
+    # Crawling limits. The sources are public services, so stay slow and polite.
+    crawl_min_delay_seconds: float = 2.0
+    crawl_timeout_seconds: float = 30.0
+    crawl_max_retries: int = 3
+    crawl_backoff_seconds: float = 1.5
+
+    @property
+    def price_cache_dir(self) -> Path:
+        """Folder for the cached DA price PDFs."""
+        return self.data_dir / "raw" / "da"
+
+    @property
+    def manifest_path(self) -> Path:
+        """JSON file that lists every downloaded PDF."""
+        return self.data_dir / "manifest.json"
+
 
 @lru_cache
 def get_settings() -> Settings:
