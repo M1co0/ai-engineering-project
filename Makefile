@@ -1,0 +1,34 @@
+.DEFAULT_GOAL := help
+.PHONY: help install dev lint fmt typecheck test check up down logs
+
+help: ## Show available targets
+	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "%-12s %s\n", $$1, $$2}'
+
+install: ## Create the venv and install dependencies
+	uv sync
+
+dev: ## Run the API with reload on 127.0.0.1:8000
+	uv run uvicorn palengke.main:app --reload --host 127.0.0.1 --port 8000
+
+lint: ## Lint with ruff
+	uv run ruff check .
+
+fmt: ## Format with ruff
+	uv run ruff format .
+
+typecheck: ## Type check with pyright
+	uv run pyright
+
+test: ## Run the test suite
+	uv run pytest
+
+check: lint typecheck test ## Run every check that CI runs
+
+up: ## Start Postgres and Langfuse
+	docker compose up -d
+
+down: ## Stop the local services
+	docker compose down
+
+logs: ## Follow service logs
+	docker compose logs -f

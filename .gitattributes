@@ -1,0 +1,6 @@
+# Normalise line endings so Windows and CI produce the same bytes.
+* text=auto eol=lf
+
+# Binary-ish artefacts that must never be converted
+*.parquet binary
+*.pdf binary
