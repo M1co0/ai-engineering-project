@@ -1,0 +1,119 @@
+# Palengke
+
+Daily Philippine food price monitor, SRP watch and forecast.
+
+Palengke collects public food price data from the Department of Agriculture, the
+Department of Trade and Industry and the Philippine Statistics Authority. It turns
+scattered PDFs and statistical tables into one price warehouse, flags prices above
+the suggested retail price, detects price spikes, forecasts the next period, and
+explains each movement with a citation to the source document.
+
+**Status:** Phase 1 (Days 1-2 of 15). Scaffold, docs and CI only. No data pipeline yet.
+
+## The problem
+
+Food price data in the Philippines is public but hard to use. The DA publishes a new
+price PDF almost every day. DTI publishes SRP bulletins as large PDF posters. PSA
+publishes long monthly series in a statistical database. A household, a student
+researcher or a local reporter cannot easily answer three simple questions:
+
+1. Is this price fair compared with the SRP?
+2. Is this price rising faster than usual?
+3. Where does this number come from?
+
+Palengke answers these three questions and shows its evidence.
+
+## What it will do
+
+- **Ingest** daily DA price PDFs, DTI SRP bulletins and PSA monthly series.
+- **Clean** the data: units, duplicates, missing markets, outliers, and a
+  data-quality score for every ingest run.
+- **Flag** prices above SRP and price spikes against a rolling baseline.
+- **Forecast** the next period per commodity, next to a seasonal-naive baseline.
+- **Explain** a movement with citations from DA/DTI documents and RA 7581.
+- **Publish** a weekly digest in English and Tagalog, plus an SMS-length version.
+
+## Architecture (target)
+
+```
+DA daily PDFs ─┐
+DTI SRP PDFs ──┼─> ingest ─> extract ─> validate ─> warehouse (DuckDB/Parquet)
+PSA PXWeb API ─┘                                      │
+                                                      ├─> SRP check, spike alerts
+                                                      ├─> forecast + backtest
+RA 7581 / advisories ─> RAG corpus (pgvector) ────────┴─> explain with citations
+                                                              │
+                                                      weekly digest + dashboard
+```
+
+Planned stack: FastAPI, DuckDB + Parquet, Postgres + pgvector, LangGraph, LightGBM,
+Langfuse, Next.js. See [docs/PROPOSAL.md](docs/PROPOSAL.md) for the full plan.
+
+## Data sources
+
+| Source | Used for | Notes |
+|---|---|---|
+| [DA Price Monitoring](https://www.da.gov.ph/price-monitoring/) | Daily Price Index PDFs, weekly averages | Public government documents. Attribute DA. Do not redistribute the PDFs. |
+| [DA Price Watch](http://bantaypresyo.da.gov.ph/) | Daily prices per major market | Public. Rate-limited fetching only. |
+| [DTI e-Presyo](https://www.dti.gov.ph/konsyumer/e-presyo) | SRP bulletins for basic necessities | Public PDFs. Attribute DTI. |
+| [PSA OpenSTAT](https://openstat.psa.gov.ph/Database/Economic-and-Financial-Statistics/Prices/Retail-Prices) | Monthly retail price series | Public statistical tables (PXWeb API). Attribute PSA. |
+| [RA 7581, Price Act](https://lawphil.net/statutes/repacts/ra1992/ra_7581_1992.html) | Rules for SRP and price freezes | Public statute text. |
+| [PSA PSGC](https://psa.gov.ph/classification/psgc) | Region, province and city codes | Public reference data. |
+
+## Quickstart
+
+```bash
+# 1. Install dependencies (uv is required: https://docs.astral.sh/uv/)
+uv sync
+
+# 2. Optional local services: Postgres + pgvector, Langfuse
+cp .env.example .env
+docker compose up -d
+
+# 3. Run the checks
+uv run ruff check .
+uv run pyright
+uv run pytest
+
+# 4. Start the API on 127.0.0.1:8000
+uv run uvicorn palengke.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+`make check` runs the same three checks as CI. On Windows, use the `uv run` commands
+directly if `make` is not installed.
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /health` | Liveness. No database call. |
+| `GET /version` | Name, version and environment. |
+
+## Project layout
+
+```
+src/palengke/       application code (config, API, pipeline modules)
+tests/              pytest suite
+docs/               proposal and architecture decision records
+docs/adr/           one file per important technical decision
+infra/initdb/       Postgres bootstrap SQL
+.github/workflows/  CI: lint, format, types, tests
+```
+
+## Roadmap
+
+Days 3-15 add the DA fetcher, PDF extraction, PSA client, SRP parsing, gold-set
+evaluation, data-quality layer, SRP and spike alerts, forecast with backtest,
+LangGraph pipeline, RAG explanations, and the deployed dashboard. The full schedule
+with acceptance criteria is in [docs/PROPOSAL.md](docs/PROPOSAL.md).
+
+## Disclaimer
+
+Palengke is an independent, non-commercial research project. It is **not** an official
+service of the Department of Agriculture, the Department of Trade and Industry or the
+Philippine Statistics Authority, and it is not affiliated with them. Always check the
+official source before making a purchase, business or policy decision. Prices in this
+project may be delayed, incomplete or wrong.
+
+## Attribution
+
+Source data belongs to DA, DTI and PSA. This repository stores derived tables only, not
+copies of source PDFs. Quoted figures keep a link to the source document and page.
