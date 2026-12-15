@@ -171,6 +171,17 @@ def test_unreadable_price_produces_warning():
     assert any("unreadable" in warning for warning in warnings)
 
 
+def test_rows_carry_section_over_a_page_break():
+    rows = rows_from_tables(
+        [[["COMMODITY", "SPECIFICATION", "PRICE"], ["Okra", "", "40.00"]]],
+        source_document_id="x",
+        doc_date=DOC_DATE,
+        region="NCR",
+        initial_category="LOWLAND VEGETABLES",
+    )
+    assert rows[0].category == "LOWLAND VEGETABLES"
+
+
 def test_sample_table_and_summary_render():
     rows = _rows()
     table = sample_table(rows, limit=2)

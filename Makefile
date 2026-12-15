@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help install dev lint fmt typecheck test check fetch parse up down logs
+.PHONY: help install dev lint fmt typecheck test check fetch parse normalize up down logs
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "%-12s %s\n", $$1, $$2}'
@@ -27,6 +27,9 @@ fetch: ## Download the newest DA daily price PDFs into data/raw
 
 parse: ## Parse the newest cached DA PDFs and print sample rows
 	uv run python -m palengke.extract.da_price_tables --limit 5 --sample 20
+
+normalize: ## Normalise the newest cached DA PDFs and print sample rows
+	uv run python -m palengke.extract.normalize --limit 5 --sample 20
 
 check: lint typecheck test ## Run every check that CI runs
 

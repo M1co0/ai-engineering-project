@@ -31,6 +31,75 @@ Code: `src/palengke/extract/models.py` (`PriceRow`), parser:
 - **Provenance in the row.** `source_document_id` and `source_page` are required,
   so any price can be traced back to one page of one public document.
 
+## Normalised rows (Day 5)
+
+Code: `src/palengke/extract/normalize.py` (`NormalizedPriceRow`), alias table in
+`src/palengke/extract/aliases.py`, unit rules in `src/palengke/extract/units.py`.
+Run it with `python -m palengke.extract.normalize --limit 5`.
+
+Every parsed row gains these columns. The printed name stays in `commodity`, so the
+row still reads like the source.
+
+| Column | Type | Example | Notes |
+|---|---|---|---|
+| `commodity_id` | str | `galunggong` | Stable id from the alias table |
+| `canonical_name` | str | `Roundscad (Galunggong)` | One display name per id |
+| `origin` | `local` / `imported` / `unspecified` | `local` | Taken from the name suffix |
+| `brand` | str or null | `Magnolia` | Taken from the name suffix |
+| `alias_matched` | bool | `true` | False when the table does not know the name |
+| `unit` | `kg` / `pc` / `liter` / `unknown` | `kg` | Unit the price is quoted in |
+| `unit_basis` | `specification` / `category` / `commodity` / `unknown` | `category` | What decided the unit |
+| `unit_note` | str or null | `section is quoted per kilo` | Short reason, for audit |
+
+`unit_label` (`UNIT`) is dropped, because it carries no information.
+
+### What the alias table does
+
+| Printed names | One id |
+|---|---|
+| `Roundscad (Galunggong), Local`, `Roundscad (Galunggong), Imported`, `Galunggong` | `galunggong` |
+| `Breast (Pecho), Bounty Fresh`, `Breast (Pecho), Magnolia`, `Breast (Pecho), Unbranded` | `chicken_breast` |
+| `Cabbage (Rare Ball), Local`, `Cabbage (Scorpio), Local`, `Cabbage (Wonder Ball), Local`, `Cabbage, Imported` | `repolyo` |
+| `Forequarter, Local` in `BEEF` and in `BUFFALO` | `beef_forequarter` and `buffalo_forequarter` |
+
+Rules:
+
+- A trailing `, Local`, `, Imported`, `, Unbranded` or brand name becomes `origin` and
+  `brand`, not part of the id. A comma inside brackets belongs to the name.
+- The section breaks ties, because meat cut names repeat across sections.
+- A name the table does not know keeps a stable id built from its section and name,
+  for example `spices_tiger_chillies`, and is marked `alias_matched = false`.
+
+### What the unit rules do
+
+- Eggs are `pc`. Cooking oil is `liter`.
+- Sections the DA quotes per kilo are `kg`: rice, corn, legumes, fish, meat, poultry,
+  vegetables, root crops, spices, fruit, sugar and salt.
+- A count unit in the specification (`3-4 Small Bundles`, `.../bunch hd`, `1 kg/head`)
+  stays `unknown`. So do rows with no section. The source contradicts the per-kilo
+  convention there, and a guess would be a made-up number.
+- A size in grams per piece (`151-250 gm/pc` for bell pepper) does not change the
+  unit. It describes the item, not the price.
+
+### Result on the five cached PDFs
+
+Each document has 308 rows, the same split on all five days:
+
+| Unit | Rows |
+|---|---|
+| `kg` | 284 |
+| `pc` | 10 |
+| `liter` | 5 |
+| `unknown` | 9 |
+
+The 9 `unknown` rows are leafy and head vegetables: eggplant, native pechay and pole
+sitao (sold by the bundle), plus broccoli, cabbage, cauliflower and iceberg lettuce
+(sold by the head or bunch).
+
+Alias coverage is 35% of rows. The other 65% are names the curated table does not
+list yet, mostly offal cuts and rice grades. They still get a stable id from the
+section and the name. Coverage is reported, not hidden, and grows with the gold set.
+
 ## Current parse result
 
 Five cached PDFs, 2026-12-09 to 2026-12-13, each 12 pages:

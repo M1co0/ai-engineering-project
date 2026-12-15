@@ -106,14 +106,16 @@ def rows_from_tables(
     unit_label: str | None = None,
     page_offset: int = 1,
     warnings: list[str] | None = None,
+    initial_category: str | None = None,
 ) -> list[PriceRow]:
     """Convert pdfplumber tables into price rows.
 
     Pure function: it takes already-extracted tables, so it is easy to test
-    without a PDF fixture.
+    without a PDF fixture. ``initial_category`` carries the section over a page
+    break, because a new page does not repeat the section header.
     """
     collected: list[PriceRow] = []
-    category: str | None = None
+    category: str | None = initial_category
     seen_columns = False
     saw_repeated_header = False
 
@@ -196,17 +198,17 @@ def parse_pdf(path: Path) -> ParsedPriceDocument:
             text = page.extract_text() or ""
             if page_index > 1 and DATE_PAREN_RE.search(text):
                 warnings.append(f"page {page_index} repeats a printed date; using page 1 date")
-            rows.extend(
-                rows_from_tables(
-                    page.extract_tables(),
-                    source_document_id=path.stem,
-                    doc_date=doc_date,
-                    region=region or "unknown",
-                    unit_label=unit_label,
-                    page_offset=page_index,
-                    warnings=warnings,
-                )
+            page_rows = rows_from_tables(
+                page.extract_tables(),
+                source_document_id=path.stem,
+                doc_date=doc_date,
+                region=region or "unknown",
+                unit_label=unit_label,
+                page_offset=page_index,
+                warnings=warnings,
+                initial_category=rows[-1].category if rows else None,
             )
+            rows.extend(page_rows)
 
     if region is None:
         warnings.append("no region line found on page 1")
