@@ -8,7 +8,7 @@ scattered PDFs and statistical tables into one price warehouse, flags prices abo
 the suggested retail price, detects price spikes, forecasts the next period, and
 explains each movement with a citation to the source document.
 
-**Status:** Phase 1 (Days 1-2 of 15). Scaffold, docs and CI only. No data pipeline yet.
+**Status:** Phase 1 (Day 6 of 15). DA PDF fetch, parse and normalise, plus PSA OpenSTAT monthly series in DuckDB.
 
 ## The problem
 

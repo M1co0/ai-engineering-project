@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help install dev lint fmt typecheck test check fetch parse normalize up down logs
+.PHONY: help install dev lint fmt typecheck test check fetch parse normalize psa up down logs
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "%-12s %s\n", $$1, $$2}'
@@ -30,6 +30,9 @@ parse: ## Parse the newest cached DA PDFs and print sample rows
 
 normalize: ## Normalise the newest cached DA PDFs and print sample rows
 	uv run python -m palengke.extract.normalize --limit 5 --sample 20
+
+psa: ## Fetch PSA OpenSTAT monthly series into DuckDB
+	uv run python -m palengke.ingest.psa_openstat --since 2015
 
 check: lint typecheck test ## Run every check that CI runs
 

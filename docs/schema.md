@@ -100,6 +100,52 @@ Alias coverage is 35% of rows. The other 65% are names the curated table does no
 list yet, mostly offal cuts and rice grades. They still get a stable id from the
 section and the name. Coverage is reported, not hidden, and grows with the gold set.
 
+## PSA monthly series (Day 6)
+
+Code: `src/palengke/ingest/psa_openstat.py`, store in
+`src/palengke/warehouse/duckdb_store.py`. Run it with
+`python -m palengke.ingest.psa_openstat --since 2015`.
+
+The source is the PSA OpenSTAT PXWeb API (Retail Price Survey). We follow 8
+commodities in 5 tables, for 3 geolocations: Philippines (`00`), NCR (`13`) and
+Region IV-A, CALABARZON (`04`).
+
+| Table | Commodity id | Printed name |
+|---|---|---|
+| `0042M4ARP01` | `rice_regular_milled` | Regular Milled Rice (RMR) |
+| `0042M4ARP01` | `rice_well_milled` | Well Milled Rice (WMR) |
+| `0042M4ARP01` | `corn_yellow` | Corngrain Yellow |
+| `0042M4ARP02` | `carrots` | Carrots |
+| `0042M4ARP04` | `garlic` | Garlic |
+| `0042M4ARP05` | `ampalaya` | Ampalaya [Bitter gourd] |
+| `0042M4ARP05` | `eggplant` | Eggplant long, purple |
+| `0042M4ARP06` | `cabbage` | Cabbage |
+
+Table `psa_monthly_prices` in DuckDB (`data/palengke.duckdb`, gitignored):
+
+| Column | Type | Notes |
+|---|---|---|
+| `table_id` | VARCHAR | OpenSTAT table, e.g. `0042M4ARP01` |
+| `category` | VARCHAR | `cereals`, `rootcrops`, `condiments`, ... |
+| `commodity_id` | VARCHAR | Stable id, e.g. `rice_regular_milled` |
+| `commodity` | VARCHAR | Name as printed by PSA |
+| `geolocation_code` | VARCHAR | `00`, `13`, `04` |
+| `geolocation` | VARCHAR | Printed region name, tree dots removed |
+| `year`, `month` | INTEGER | From the Year and Period labels |
+| `period` | DATE | First day of the month |
+| `price_php` | DECIMAL(10,2) | Null when PSA prints `..` / `...` |
+| `price_status` | VARCHAR | `observed` or `missing` |
+| `source_url` | VARCHAR | Public PXWeb table page |
+| `fetched_at` | TIMESTAMPTZ | Time of the write |
+
+The primary key is `(table_id, commodity_id, geolocation_code, period)`, so a
+re-run replaces rows and never duplicates them. The Annual period is skipped.
+Every response (metadata and query) is cached under `data/raw/psa`; a second
+run makes zero requests.
+
+Note: the live server answers `json-stat2` with a single dummy `[1.0]` for
+these tables (checked 2026-12-17). The client asks for `json-stat` instead.
+
 ## Current parse result
 
 Five cached PDFs, 2026-12-09 to 2026-12-13, each 12 pages:

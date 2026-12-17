@@ -44,6 +44,16 @@ class Settings(BaseSettings):
         """JSON file that lists every downloaded PDF."""
         return self.data_dir / "manifest.json"
 
+    @property
+    def psa_cache_dir(self) -> Path:
+        """Folder for the cached PSA OpenSTAT JSON answers."""
+        return self.data_dir / "raw" / "psa"
+
+    @property
+    def warehouse_path(self) -> Path:
+        """DuckDB file that holds the price warehouse."""
+        return self.data_dir / "palengke.duckdb"
+
 
 @lru_cache
 def get_settings() -> Settings:
