@@ -146,6 +146,89 @@ run makes zero requests.
 Note: the live server answers `json-stat2` with a single dummy `[1.0]` for
 these tables (checked 2026-12-17). The client asks for `json-stat` instead.
 
+## DTI SRP rows (Day 7)
+
+Code: `src/palengke/ingest/dti_srp.py` (fetch), `src/palengke/extract/dti_srp.py`
+(parse), `src/palengke/extract/srp_aliases.py` (alias table). Run it with
+`python -m palengke.ingest.dti_srp`, then `python -m palengke.extract.dti_srp --sample 15`.
+
+Three DTI e-Presyo SRP bulletins are in the catalog. Each is one A3 poster PDF on
+the public DTI S3 bucket, cached under `data/raw/dti`.
+
+| Bulletin id | Effective | Until | Rows |
+|---|---|---|---|
+| `dti-srp-2026-05-11` | 2026-05-11 | open | 167 |
+| `dti-srp-2026-02-02` | 2026-02-02 | 2026-04-16 | 183 |
+| `dti-srp-2026-02-02-extended` | 2026-02-02 | 2026-05-10 | 183 |
+
+The file named `BNPC SRP BULLETIN 01 FEBRUARY 2025.002.pdf` is the extended
+February bulletin: its text says effective 02 February until 10 May 2026, and its
+rows equal the 02 February 2026 bulletin. The February bulletins print the start
+date without a year, so the parser takes the year from the end date.
+
+### How the poster is read
+
+- The page holds one to three pdfplumber tables of 3 or 6 columns. Each group of
+  three columns is one vertical column: `item | unit | SRP`.
+- Columns are read top to bottom, left to right. A category header covers the rows
+  below it, and carries over to the top of the next column when a column fills up
+  (for example `CANDLES` at the bottom of column 2 covers the first rows of column 3).
+- A `PRIME COMMODITIES` line inside a column switches the section and clears the
+  category. A row with only a name is a category header.
+
+### Parsed columns
+
+| Column | Type | Example | Notes |
+|---|---|---|---|
+| `bulletin_id` | str | `dti-srp-2026-05-11` | Stable id from the catalog |
+| `section` | `basic_necessities` / `prime_commodities` | `basic_necessities` | From the column header or a section line |
+| `category` | str or null | `CANNED SARDINES IN TOMATO SAUCE` | Printed header above the item |
+| `item` | str | `Atami Regular Lid` | As printed, newlines collapsed |
+| `unit` | str | `155g`, `1L`, `#03`, `AA` | Pack size or count, as printed |
+| `srp_php` | decimal | `22.50` | Suggested retail price |
+| `source_url` | str | S3 PDF link | Public document |
+| `source_page` | int | `1` | 1-based page number |
+
+### Normalised columns and the alias table
+
+| Column | Type | Example | Notes |
+|---|---|---|---|
+| `category_id` | str | `canned_sardines` | Stable id from 26 curated categories |
+| `canonical_category` | str | `Canned Sardines in Tomato Sauce` | One display name per id |
+| `commodity_id` | str or null | `salt_iodized` | DA alias id when the product is also a DA commodity |
+| `item_id` | str | `canned_sardines__atami_regular_lid__155g` | `category_id__product__unit`; unit case does not matter |
+| `product` | str | `Saba Philippines Sardines` | Item name without the market suffix |
+| `market` | str or null | `ncr`, `luzon`, `visayas_mindanao`, `smkt`, `wmkt`, `nationwide` | Suffix after the last ` - `, when it is a market name |
+| `alias_matched` | bool | `true` | True when the category is in the curated table |
+| `brand_matched` | bool | `false` | True when the product is in the curated brand alias table |
+
+Rules:
+
+- Category aliases merge the printed variants: `INSTANT MAMI NOODLES CHICKEN &
+  BEEF` and `... BEEF FLAVOR` share `instant_mami_noodles`; dashes and case do not
+  matter.
+- Only the salt categories link to the DA bridge: `iodized_rock_salt` to
+  `salt_rock`, `iodized_salt` to `salt_iodized`. The other SRP products (canned
+  goods, soap, batteries) have no DA market price row to join yet.
+- The market suffix goes to `market` and is kept out of `item_id`, so the NCR and
+  Luzon prices for one product share an item id. A dash that belongs to the product
+  (`Lorins - Budget Pouch`) stays in the product name.
+- The brand alias table merges `Saba Phil. Sardines` and `Saba Philippines
+  Sardines` under one product. It covers 5 rows today (1%), and every other item
+  still gets a stable id from its category, product and unit.
+
+### Result on the three cached bulletins
+
+- 533 rows in total: 183 for each February bulletin, 167 for May 2026.
+- 26 categories in every bulletin, all matched by the alias table (100%).
+- Between February and May, 158 item ids are common to both bulletins, and 164 of
+  the 167 May rows match a February item id. The rest are new lines or renamed
+  variants where the DTI dropped a store suffix.
+- No parse warnings and no duplicate `(item_id, market)` pair in any bulletin.
+- `tests/fixtures/dti_srp_bulletin_items.json` holds the expected rows for the
+  three bulletins. `tests/test_dti_srp.py` compares the parser output against it
+  when the PDFs are cached, and fails on any difference.
+
 ## Current parse result
 
 Five cached PDFs, 2026-12-09 to 2026-12-13, each 12 pages:

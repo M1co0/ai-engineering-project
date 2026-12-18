@@ -8,7 +8,7 @@ scattered PDFs and statistical tables into one price warehouse, flags prices abo
 the suggested retail price, detects price spikes, forecasts the next period, and
 explains each movement with a citation to the source document.
 
-**Status:** Phase 1 (Day 6 of 15). DA PDF fetch, parse and normalise, plus PSA OpenSTAT monthly series in DuckDB.
+**Status:** Phase 1 (Day 7 of 15). DA PDF fetch, parse and normalise, PSA OpenSTAT monthly series in DuckDB, and DTI SRP bulletins parsed with alias matching.
 
 ## The problem
 
@@ -103,7 +103,9 @@ infra/initdb/       Postgres bootstrap SQL
 Days 3-15 add the DA fetcher, PDF extraction, PSA client, SRP parsing, gold-set
 evaluation, data-quality layer, SRP and spike alerts, forecast with backtest,
 LangGraph pipeline, RAG explanations, and the deployed dashboard. The full schedule
-with acceptance criteria is in [docs/PROPOSAL.md](docs/PROPOSAL.md).
+with acceptance criteria is in [docs/PROPOSAL.md](docs/PROPOSAL.md). Day 7 adds
+the DTI SRP fetcher (`python -m palengke.ingest.dti_srp`) and parser
+(`python -m palengke.extract.dti_srp`); see [docs/schema.md](docs/schema.md).
 
 ## Disclaimer
 

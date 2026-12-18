@@ -1,4 +1,4 @@
-"""Row schema for one DA Daily Price Index document."""
+"""Row schemas for DA Daily Price Index documents and DTI SRP bulletins."""
 
 from datetime import date
 from decimal import Decimal
@@ -113,3 +113,122 @@ class NormalizedPriceDocument(BaseModel):
         if not self.rows:
             return 0.0
         return sum(1 for row in self.rows if row.alias_matched) / len(self.rows)
+
+
+class SrpSection(StrEnum):
+    """Which part of a DTI SRP bulletin an item belongs to."""
+
+    BASIC_NECESSITIES = "basic_necessities"
+    PRIME_COMMODITIES = "prime_commodities"
+
+
+class SrpRow(BaseModel):
+    """One item line from one page of one DTI SRP bulletin.
+
+    ``category`` is the printed category header above the item, for example
+    ``CANNED SARDINES IN TOMATO SAUCE``. ``unit`` is the pack size as printed,
+    for example ``155g``, ``1L`` or the candle count ``#03``.
+    """
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    bulletin_id: str = Field(description="Stable bulletin id, like 'dti-srp-2026-05-11'.")
+    section: SrpSection = Field(description="Basic necessities or prime commodities.")
+    category: str | None = Field(default=None, description="Printed category header.")
+    item: str = Field(description="Item name, as printed, newlines collapsed.")
+    unit: str = Field(description="Pack size or count, as printed, like '155g' or '#03'.")
+    srp_php: Decimal = Field(gt=0, description="Suggested retail price in pesos.")
+    source_url: str = Field(description="Public PDF link.")
+    source_page: int = Field(ge=1, description="1-based page number in the PDF.")
+
+
+class ParsedSrpDocument(BaseModel):
+    """Result of parsing one DTI SRP bulletin PDF."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    bulletin_id: str
+    effective_from: date
+    effective_until: date | None = None
+    source_url: str = ""
+    page_count: int = Field(ge=1)
+    rows: tuple[SrpRow, ...]
+    warnings: tuple[str, ...] = ()
+
+    @property
+    def row_count(self) -> int:
+        """Number of SRP item rows."""
+        return len(self.rows)
+
+    @property
+    def category_count(self) -> int:
+        """Number of distinct printed categories."""
+        return len({row.category for row in self.rows if row.category})
+
+
+class NormalizedSrpRow(BaseModel):
+    """One SRP row with a stable category id and item id.
+
+    ``item`` and ``unit`` stay as printed, so the row still reads like the
+    bulletin. ``item_id`` is the join key across bulletins; ``market`` holds a
+    regional or store suffix such as ``ncr`` or ``smkt`` when the DTI prints one.
+    """
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    bulletin_id: str
+    section: SrpSection
+    category: str | None = Field(default=None, description="Printed category header.")
+    item: str = Field(description="Item name, as printed.")
+    unit: str = Field(description="Pack size or count, as printed.")
+    srp_php: Decimal
+    category_id: str = Field(description="Stable category id from the SRP alias table.")
+    canonical_category: str = Field(description="One display name per category id.")
+    commodity_id: str | None = Field(
+        default=None,
+        description="DA commodity id when the category maps to one, like 'salt_iodized'.",
+    )
+    item_id: str = Field(description="Stable item id: category, product and unit.")
+    product: str = Field(description="Item name without the market suffix.")
+    market: str | None = Field(default=None, description="Market or region suffix, like 'smkt'.")
+    alias_matched: bool = Field(description="True when the alias table knows the category.")
+    brand_matched: bool = Field(description="True when the brand alias table knows the product.")
+    source_url: str
+    source_page: int = Field(ge=1)
+
+
+class NormalizedSrpDocument(BaseModel):
+    """Result of normalising one parsed SRP bulletin."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    bulletin_id: str
+    effective_from: date
+    effective_until: date | None = None
+    source_url: str = ""
+    rows: tuple[NormalizedSrpRow, ...]
+    warnings: tuple[str, ...] = ()
+
+    @property
+    def row_count(self) -> int:
+        """Number of SRP item rows."""
+        return len(self.rows)
+
+    @property
+    def unique_item_count(self) -> int:
+        """Number of distinct item ids, before the market split."""
+        return len({row.item_id for row in self.rows})
+
+    @property
+    def alias_coverage(self) -> float:
+        """Share of rows whose category the alias table knows, from 0 to 1."""
+        if not self.rows:
+            return 0.0
+        return sum(1 for row in self.rows if row.alias_matched) / len(self.rows)
+
+    @property
+    def brand_coverage(self) -> float:
+        """Share of rows whose product is in the curated brand alias table, from 0 to 1."""
+        if not self.rows:
+            return 0.0
+        return sum(1 for row in self.rows if row.brand_matched) / len(self.rows)

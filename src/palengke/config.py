@@ -50,6 +50,11 @@ class Settings(BaseSettings):
         return self.data_dir / "raw" / "psa"
 
     @property
+    def dti_cache_dir(self) -> Path:
+        """Folder for the cached DTI SRP bulletin PDFs."""
+        return self.data_dir / "raw" / "dti"
+
+    @property
     def warehouse_path(self) -> Path:
         """DuckDB file that holds the price warehouse."""
         return self.data_dir / "palengke.duckdb"

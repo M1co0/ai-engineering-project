@@ -1,0 +1,3760 @@
+{
+ "source": "DTI e-Presyo SRP bulletins (public S3 bucket). Rows are [section, category, item, unit, srp] checked against the PDF text.",
+ "bulletins": {
+  "dti-srp-2026-02-02": {
+   "filename": "BNPC SRP BULLETIN.FEBRUARY 2026.FINAL_FINAL 2.pdf",
+   "url": "https://dtiwebfiles.s3-ap-southeast-1.amazonaws.com/e-Presyo/SRP%20Basic%20Necessities%20and%20Prime%20Commodities/2025/BNPC%20SRP%20BULLETIN.FEBRUARY%202026.FINAL_FINAL%202.pdf",
+   "effective_from": "2026-02-02",
+   "effective_until": "2026-04-16",
+   "rows": [
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Family's Budget Pack Plain",
+     "130g",
+     "15.25"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Saba Phil. Sardines - NCR",
+     "155g",
+     "17.25"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Saba Phil. Sardines - Luzon/Viz/Min",
+     "155g",
+     "17.50"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Atami Regular Lid",
+     "155g",
+     "20.50"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Mikado Regular Lid",
+     "155g",
+     "20.50"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "King Cup Regular Lid",
+     "155g",
+     "18.00"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Mariko Regular Lid",
+     "155g",
+     "19.75"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Sallenas Regular Lid",
+     "155g",
+     "18.50"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Atami EOC",
+     "155g",
+     "21.25"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Mikado EOC",
+     "155g",
+     "21.25"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Toyo Bonus Green Regular Lid",
+     "155g",
+     "18.70"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "555 Bonus Pack",
+     "155g",
+     "19.65"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Lucky 7",
+     "155g",
+     "19.65"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Toyo Bonus Green EOC",
+     "155g",
+     "19.50"
+    ],
+    [
+     "basic_necessities",
+     "CONDENSED MILK",
+     "Jersey Sweetened Condensed Creamer",
+     "390g",
+     "44.50"
+    ],
+    [
+     "basic_necessities",
+     "EVAPORATED MILK",
+     "Angel Filled Milk",
+     "370mL",
+     "48.00"
+    ],
+    [
+     "basic_necessities",
+     "POWDERED MILK",
+     "Bear Brand",
+     "135g",
+     "50.00"
+    ],
+    [
+     "basic_necessities",
+     "POWDERED MILK",
+     "Birch Tree Full Cream Milk",
+     "150g",
+     "70.75"
+    ],
+    [
+     "basic_necessities",
+     "POWDERED MILK",
+     "Jersey Fortified Instant Powdered Milk Drink",
+     "300g",
+     "96.25"
+    ],
+    [
+     "basic_necessities",
+     "POWDERED MILK",
+     "Alaska Fortified Powdered Milk Drink",
+     "165g",
+     "44.00"
+    ],
+    [
+     "basic_necessities",
+     "COFFEE 3-in-1 ORIGINAL",
+     "Café Puro",
+     "17g",
+     "4.70"
+    ],
+    [
+     "basic_necessities",
+     "COFFEE 3-in-1 ORIGINAL",
+     "Blend 45 3-in-1 Original",
+     "18g",
+     "5.50"
+    ],
+    [
+     "basic_necessities",
+     "COFFEE 3-in-1 ORIGINAL",
+     "San Mig Coffee 3-in-1 Original",
+     "20g",
+     "7.00"
+    ],
+    [
+     "basic_necessities",
+     "COFFEE 3-in-1 ORIGINAL",
+     "Nescafe Original",
+     "20g",
+     "7.75"
+    ],
+    [
+     "basic_necessities",
+     "COFFEE 3-in-1 ORIGINAL",
+     "Kopiko Black",
+     "30g",
+     "8.50"
+    ],
+    [
+     "basic_necessities",
+     "COFFEE 3-in-1 ORIGINAL",
+     "Great Taste Original Twin Pack",
+     "33g",
+     "10.00"
+    ],
+    [
+     "basic_necessities",
+     "BREAD",
+     "Pinoy Pandesal (10pcs./pack)",
+     "250g",
+     "27.25"
+    ],
+    [
+     "basic_necessities",
+     "BREAD",
+     "Pinoy Tasty",
+     "450g",
+     "44.00"
+    ],
+    [
+     "basic_necessities",
+     "INSTANT MAMI NOODLES CHICKEN & BEEF",
+     "Payless (Chicken Espesyal and Beef Paborito Flavor)",
+     "55g",
+     "7.50"
+    ],
+    [
+     "basic_necessities",
+     "INSTANT MAMI NOODLES CHICKEN & BEEF",
+     "Quick Chow (Instant Mami Beef and Instant Mami Chicken)",
+     "55g",
+     "7.75"
+    ],
+    [
+     "basic_necessities",
+     "INSTANT MAMI NOODLES CHICKEN & BEEF",
+     "Ho-Mi (Instant Mami Chicken & Garlic, Instant Mami Beef Brisket)",
+     "55g",
+     "8.50"
+    ],
+    [
+     "basic_necessities",
+     "INSTANT MAMI NOODLES CHICKEN & BEEF",
+     "Lucky Me! (Instant Mami Chicken na Chicken and Instant Mami Beef na Beef)",
+     "55g",
+     "8.75"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED ROCK SALT",
+     "Lasap Rock Salt",
+     "250g",
+     "7.50"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED ROCK SALT",
+     "Fidel Coarse (Red) - Luzon",
+     "250g",
+     "11.00"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED ROCK SALT",
+     "Fidel Coarse (Red) - Visayas & Mindanao",
+     "250g",
+     "11.75"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED ROCK SALT",
+     "Lasap Rock Salt",
+     "500g",
+     "13.50"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED ROCK SALT",
+     "Fidel Coarse (Red) - Luzon",
+     "500g",
+     "21.25"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED ROCK SALT",
+     "Fidel Coarse (Red) - Visayas & Mindanao",
+     "500g",
+     "22.50"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED ROCK SALT",
+     "Lasap Rock Salt",
+     "1kg",
+     "25.00"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Lasap Iodized Salt",
+     "100g",
+     "4.75"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Lasap Iodized Salt",
+     "250g",
+     "9.75"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Fidel Refined (Blue) - Luzon",
+     "250g",
+     "11.75"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Fidel Refined (Blue) - Visayas & Mindanao",
+     "250g",
+     "12.25"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Fidel Free Flowing (Green) - Luzon",
+     "250g",
+     "12.75"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Fidel Free Flowing (Green) - Visayas & Mindanao",
+     "250g",
+     "13.50"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Lasap Iodized Salt",
+     "500g",
+     "17.25"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Fidel Refined (Blue) - Luzon",
+     "500g",
+     "23.00"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Fidel Refined (Blue) - Visayas & Mindanao",
+     "500g",
+     "23.25"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Fidel Free Flowing (Green) - Luzon",
+     "500g",
+     "25.00"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Fidel Free Flowing (Green) - Visayas & Mindanao",
+     "500g",
+     "25.50"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Lasap Iodized Salt",
+     "1kg",
+     "31.50"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Sulit Bar (BLUE, WHITE, KALAMANSI, SPECKLED BLUE) - Visayas and Mindanao",
+     "330g",
+     "19.25"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Bareta Bar (BLUE, SPECKLED BLUE, WHITE, KALAMANSI) - Visayas and Mindanao",
+     "330g",
+     "19.75"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Budget Bar (WHITE ANTI BAC, FABCON, KALAMANSI, POWER BLUE, SPECKLED BLUE) - Luzon",
+     "330g",
+     "21.00"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Bareta Bar FABCON - Visayas and Mindanao",
+     "330g",
+     "21.25"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Speed Long Bar BLUE",
+     "330g",
+     "21.50"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Speed Long Bar (WHITE, SPECKLED BLUE, KALAMANSI)",
+     "330g",
+     "22.50"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Surf with ActivClean Technology Blue Bar",
+     "360g",
+     "21.75"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Surf with ActivClean Technology Kalamansi Bar",
+     "360g",
+     "23.00"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Surf with ActivClean Technology Tawas Bar",
+     "360g",
+     "23.00"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Champion Bar (SUPRA CLEAN, CITRUS FRESH)",
+     "370g",
+     "23.00"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Bonux - FLOWER FIESTA, KALAMANSI ZEST",
+     "380g",
+     "21.00"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Tide Bar ORIGINAL SCENT",
+     "380g",
+     "24.00"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "SM Bonus",
+     "325mL",
+     "6.50"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "Wilkins",
+     "330mL",
+     "12.00"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "Absolute",
+     "350mL",
+     "12.00"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "SM Bonus",
+     "500mL",
+     "8.50"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "Absolute",
+     "500mL",
+     "16.25"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "Wilkins",
+     "500mL",
+     "17.00"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "Wilkins",
+     "1L",
+     "25.00"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "Absolute",
+     "1L",
+     "25.00"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "Absolute",
+     "6L",
+     "82.00"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "SM Bonus",
+     "6.6L",
+     "54.50"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "Wilkins",
+     "7L",
+     "88.00"
+    ],
+    [
+     "basic_necessities",
+     "PURIFIED WATER",
+     "SM Bonus",
+     "300mL",
+     "5.00"
+    ],
+    [
+     "basic_necessities",
+     "PURIFIED WATER",
+     "Magnolia Pure",
+     "355mL",
+     "8.50"
+    ],
+    [
+     "basic_necessities",
+     "PURIFIED WATER",
+     "Refresh",
+     "500mL",
+     "6.75"
+    ],
+    [
+     "basic_necessities",
+     "PURIFIED WATER",
+     "Natures Spring",
+     "500mL",
+     "10.50"
+    ],
+    [
+     "basic_necessities",
+     "PURIFIED WATER",
+     "Magnolia Pure",
+     "500mL",
+     "10.50"
+    ],
+    [
+     "basic_necessities",
+     "PURIFIED WATER",
+     "Wilkins Pure",
+     "500mL",
+     "11.00"
+    ],
+    [
+     "basic_necessities",
+     "PURIFIED WATER",
+     "Natures Spring",
+     "1L",
+     "16.50"
+    ],
+    [
+     "basic_necessities",
+     "PURIFIED WATER",
+     "Wilkins Pure",
+     "1L",
+     "18.00"
+    ],
+    [
+     "basic_necessities",
+     "PURIFIED WATER",
+     "Magnolia Pure",
+     "1L",
+     "19.50"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Supersavers Nature’s Pure",
+     "330mL",
+     "7.15"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Hidden Spring",
+     "330mL",
+     "8.80"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Viva - Nationwide",
+     "330mL",
+     "10.00"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Refresh",
+     "350mL",
+     "6.60"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Summit",
+     "350mL",
+     "10.00"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Refresh",
+     "500mL",
+     "9.15"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Supersavers Nature’s Pure",
+     "500mL",
+     "8.70"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Robinsons Mall",
+     "500mL",
+     "10.45"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Hidden Spring",
+     "500mL",
+     "12.10"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Viva - Nationwide",
+     "500mL",
+     "13.00"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Summit",
+     "500mL",
+     "12.00"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Viva - Nationwide",
+     "1L",
+     "19.00"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Summit",
+     "1L",
+     "19.50"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Summit",
+     "6L",
+     "75.00"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Vigil Candles White/Yellow (12pcs./pack)",
+     "#01",
+     "60.50"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Manila Wax Votive White/Yellow (6pcs./pack)",
+     "#01",
+     "82.76"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Manila Wax Sperma White (10pcs./pack)",
+     "#02",
+     "54.11"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Manila Wax Votive White/Yellow (6pcs./pack)",
+     "#02",
+     "71.09"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (20pcs./pack)",
+     "#03",
+     "39.00"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "5-Star Esperma White (20pcs./pack)",
+     "#03",
+     "54.25"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Manila Wax Votive White/Yellow (6pcs./pack)",
+     "#03",
+     "59.41"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Manila Wax Sperma White (20pcs./pack)",
+     "#03",
+     "64.72"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Liwanag Esperma Candle White (20pcs./pack)",
+     "#03",
+     "65.78"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Manila Wax Sperma White (20pcs./pack)",
+     "#04",
+     "47.74"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (20pcs./pack)",
+     "#05",
+     "60.50"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Liwanag Esperma Candle White (20pcs./pack)",
+     "#05",
+     "88.05"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (20pcs./pack)",
+     "#06",
+     "85.00"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "5-Star Esperma White (25pcs./pack)",
+     "#06",
+     "115.50"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (12pcs./pack)",
+     "#08",
+     "60.50"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "5-Star Esperma White (5pcs./pack)",
+     "#08",
+     "150.25"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (10pcs./pack)",
+     "#10",
+     "72.75"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (10pcs./pack)",
+     "#12",
+     "72.75"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "5-Star Esperma White (4pcs./pack)",
+     "#14",
+     "36.25"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Manila Wax Sperma White (4pcs./pack)",
+     "#14",
+     "54.10"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (8pcs./pack)",
+     "#14",
+     "72.75"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (4pcs./pack)",
+     "#16",
+     "36.25"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Liwanag Esperma Candle White (4pcs./pack)",
+     "#16",
+     "46.42"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Manila Wax Sperma White (2pcs./pack)",
+     "#16",
+     "59.41"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (4pcs./pack)",
+     "#18",
+     "48.50"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Liwanag Esperma Candle White (4pcs./pack)",
+     "#18",
+     "76.13"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (4pcs./pack)",
+     "#19",
+     "97.00"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (2pcs./pack)",
+     "#20x2",
+     "66.75"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (4pcs./pack)",
+     "#20x4",
+     "121.50"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "5-Star Esperma White (2pcs./pack)",
+     "#22",
+     "117.75"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Liwanag Esperma Candle White (2pcs./pack)",
+     "#24",
+     "177.71"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Vigil Candles White/Yellow (4pcs./pack)",
+     "#2x4",
+     "54.50"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Vigil Candles White/Yellow (6pcs./pack)",
+     "#2x6",
+     "85.00"
+    ],
+    [
+     "prime_commodities",
+     "LUNCHEON MEAT",
+     "Purefoods Chinese Style",
+     "165g",
+     "40.00"
+    ],
+    [
+     "prime_commodities",
+     "LUNCHEON MEAT",
+     "CDO Chinese Style",
+     "165g",
+     "41.00"
+    ],
+    [
+     "prime_commodities",
+     "MEAT LOAF",
+     "Winner - Supermarket (SMKT)",
+     "150g",
+     "18.00"
+    ],
+    [
+     "prime_commodities",
+     "MEAT LOAF",
+     "555",
+     "150g",
+     "19.50"
+    ],
+    [
+     "prime_commodities",
+     "MEAT LOAF",
+     "CDO",
+     "150g",
+     "21.75"
+    ],
+    [
+     "prime_commodities",
+     "MEAT LOAF",
+     "Argentina",
+     "150g",
+     "23.75"
+    ],
+    [
+     "prime_commodities",
+     "MEAT LOAF",
+     "Argentina",
+     "170g",
+     "25.25"
+    ],
+    [
+     "prime_commodities",
+     "CORNED BEEF",
+     "Bingo",
+     "150g",
+     "23.00"
+    ],
+    [
+     "prime_commodities",
+     "CORNED BEEF",
+     "El Rancho - SMKT",
+     "150g",
+     "31.25"
+    ],
+    [
+     "prime_commodities",
+     "CORNED BEEF",
+     "Winner - SMKT",
+     "150g",
+     "33.75"
+    ],
+    [
+     "prime_commodities",
+     "CORNED BEEF",
+     "Star Corned Beef",
+     "150g",
+     "34.00"
+    ],
+    [
+     "prime_commodities",
+     "CORNED BEEF",
+     "Young’s Town Premium",
+     "150g",
+     "34.25"
+    ],
+    [
+     "prime_commodities",
+     "CORNED BEEF",
+     "Argentina",
+     "150g",
+     "36.75"
+    ],
+    [
+     "prime_commodities",
+     "CORNED BEEF",
+     "Argentina",
+     "175g",
+     "41.75"
+    ],
+    [
+     "prime_commodities",
+     "BEEF LOAF",
+     "Purefoods",
+     "150g",
+     "18.15"
+    ],
+    [
+     "prime_commodities",
+     "BEEF LOAF",
+     "Bingo",
+     "150g",
+     "19.50"
+    ],
+    [
+     "prime_commodities",
+     "BEEF LOAF",
+     "555",
+     "150g",
+     "19.50"
+    ],
+    [
+     "prime_commodities",
+     "BEEF LOAF",
+     "CDO",
+     "150g",
+     "21.75"
+    ],
+    [
+     "prime_commodities",
+     "BEEF LOAF",
+     "Argentina",
+     "150g",
+     "22.00"
+    ],
+    [
+     "prime_commodities",
+     "BEEF LOAF",
+     "El Rancho – SMKT",
+     "155g",
+     "19.50"
+    ],
+    [
+     "prime_commodities",
+     "BEEF LOAF",
+     "Argentina",
+     "170g",
+     "25.00"
+    ],
+    [
+     "prime_commodities",
+     "BEEF LOAF",
+     "Purefoods",
+     "200g",
+     "24.90"
+    ],
+    [
+     "prime_commodities",
+     "VINEGAR – GIN AND PET BOTTLE",
+     "Datu Puti - White Vinegar – SMKT",
+     "350ml",
+     "18.00"
+    ],
+    [
+     "prime_commodities",
+     "VINEGAR – GIN AND PET BOTTLE",
+     "Silver Swan Sukang Puti - SMKT",
+     "350ml",
+     "18.00"
+    ],
+    [
+     "prime_commodities",
+     "VINEGAR – GIN AND PET BOTTLE",
+     "Datu Puti - White Vinegar - WMKT",
+     "350ml",
+     "18.75"
+    ],
+    [
+     "prime_commodities",
+     "VINEGAR – DOY / REFILL PACK",
+     "Silver Swan Sukang Puti Doy Pack - SMKT",
+     "200ml",
+     "8.25"
+    ],
+    [
+     "prime_commodities",
+     "VINEGAR – DOY / REFILL PACK",
+     "Silver Swan Sukang Puti Doy Pack - WMKT",
+     "200ml",
+     "8.50"
+    ],
+    [
+     "prime_commodities",
+     "PATIS – GIN / PET BOTTLE",
+     "Lorins PET Bottle",
+     "350ml",
+     "25.00"
+    ],
+    [
+     "prime_commodities",
+     "PATIS – GIN / PET BOTTLE",
+     "Silver Swan Special",
+     "350ml",
+     "24.50"
+    ],
+    [
+     "prime_commodities",
+     "PATIS – GIN / PET BOTTLE",
+     "Datu Puti – SMKT",
+     "350ml",
+     "27.00"
+    ],
+    [
+     "prime_commodities",
+     "PATIS – GIN / PET BOTTLE",
+     "Datu Puti – WMKT",
+     "350ml",
+     "28.25"
+    ],
+    [
+     "prime_commodities",
+     "PATIS – GIN / PET BOTTLE",
+     "Nelicom Special – SMKT",
+     "350ml",
+     "30.50"
+    ],
+    [
+     "prime_commodities",
+     "PATIS – GIN / PET BOTTLE",
+     "Nelicom Special – WMKT",
+     "350ml",
+     "31.75"
+    ],
+    [
+     "prime_commodities",
+     "PATIS – DOY PACK / BUDGET PACK",
+     "Lorins – Pouch",
+     "150ml",
+     "12.50"
+    ],
+    [
+     "prime_commodities",
+     "PATIS – DOY PACK / BUDGET PACK",
+     "Lorins – Budget Pouch",
+     "350ml",
+     "22.50"
+    ],
+    [
+     "prime_commodities",
+     "SOY SAUCE – GIN / PET BOTTLE",
+     "Datu Puti – SMKT",
+     "350ml",
+     "19.75"
+    ],
+    [
+     "prime_commodities",
+     "SOY SAUCE – GIN / PET BOTTLE",
+     "Datu Puti – WMKT",
+     "350ml",
+     "20.50"
+    ],
+    [
+     "prime_commodities",
+     "SOY SAUCE – GIN / PET BOTTLE",
+     "Silver Swan - SMKT",
+     "350ml",
+     "20.75"
+    ],
+    [
+     "prime_commodities",
+     "SOY SAUCE – DOY PACK / REFILL PACK",
+     "Silver Swan Doy Pack – SMKT",
+     "200ml",
+     "11.00"
+    ],
+    [
+     "prime_commodities",
+     "SOY SAUCE – DOY PACK / REFILL PACK",
+     "Silver Swan Doy Pack - WMKT",
+     "200ml",
+     "11.50"
+    ],
+    [
+     "prime_commodities",
+     "TOILET SOAP",
+     "Green Cross (Pure Care)",
+     "55g",
+     "15.00"
+    ],
+    [
+     "prime_commodities",
+     "TOILET SOAP",
+     "Palmolive Naturals - Pinkish Glow (pink), Hydrating Glow (green), White with Natural Papaya, and White with Natural Milk",
+     "55g",
+     "17.00"
+    ],
+    [
+     "prime_commodities",
+     "TOILET SOAP",
+     "Safeguard Pure White",
+     "55g",
+     "22.00"
+    ],
+    [
+     "prime_commodities",
+     "TOILET SOAP",
+     "Green Cross (Pure Care)",
+     "85g",
+     "25.75"
+    ],
+    [
+     "prime_commodities",
+     "TOILET SOAP",
+     "Safeguard Pure White",
+     "82g",
+     "31.25"
+    ],
+    [
+     "prime_commodities",
+     "TOILET SOAP",
+     "Green Cross (Pure Care)",
+     "125g",
+     "37.25"
+    ],
+    [
+     "prime_commodities",
+     "TOILET SOAP",
+     "Safeguard Pure White",
+     "119g",
+     "49.00"
+    ],
+    [
+     "prime_commodities",
+     "BATTERIES",
+     "Eveready Heavy Duty Small Red - Pack of 2",
+     "AA",
+     "27.00"
+    ],
+    [
+     "prime_commodities",
+     "BATTERIES",
+     "Eveready Heavy Duty Red - Blister Pack of 4",
+     "AA",
+     "48.00"
+    ],
+    [
+     "prime_commodities",
+     "BATTERIES",
+     "Eveready Super Heavy Duty Small Black - Pack of 2",
+     "AA",
+     "39.95"
+    ],
+    [
+     "prime_commodities",
+     "BATTERIES",
+     "Energizer Max – Blister Pack of 4",
+     "AA",
+     "206.25"
+    ],
+    [
+     "prime_commodities",
+     "BATTERIES",
+     "Eveready Heavy Duty Red – Blister Pack of 2",
+     "D",
+     "51.25"
+    ],
+    [
+     "prime_commodities",
+     "BATTERIES",
+     "Eveready Super Heavy Duty Black – Blister Pack of 2",
+     "D",
+     "77.75"
+    ]
+   ]
+  },
+  "dti-srp-2026-02-02-extended": {
+   "filename": "BNPC SRP BULLETIN 01 FEBRUARY 2025.002.pdf",
+   "url": "https://dtiwebfiles.s3-ap-southeast-1.amazonaws.com/e-Presyo/SRP%20Basic%20Necessities%20and%20Prime%20Commodities/2025/BNPC%20SRP%20BULLETIN%2001%20FEBRUARY%202025.002.pdf",
+   "effective_from": "2026-02-02",
+   "effective_until": "2026-05-10",
+   "rows": [
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Family's Budget Pack Plain",
+     "130g",
+     "15.25"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Saba Phil. Sardines - NCR",
+     "155g",
+     "17.25"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Saba Phil. Sardines - Luzon/Viz/Min",
+     "155g",
+     "17.50"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Atami Regular Lid",
+     "155g",
+     "20.50"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Mikado Regular Lid",
+     "155g",
+     "20.50"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "King Cup Regular Lid",
+     "155g",
+     "18.00"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Mariko Regular Lid",
+     "155g",
+     "19.75"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Sallenas Regular Lid",
+     "155g",
+     "18.50"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Atami EOC",
+     "155g",
+     "21.25"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Mikado EOC",
+     "155g",
+     "21.25"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Toyo Bonus Green Regular Lid",
+     "155g",
+     "18.70"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "555 Bonus Pack",
+     "155g",
+     "19.65"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Lucky 7",
+     "155g",
+     "19.65"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Toyo Bonus Green EOC",
+     "155g",
+     "19.50"
+    ],
+    [
+     "basic_necessities",
+     "CONDENSED MILK",
+     "Jersey Sweetened Condensed Creamer",
+     "390g",
+     "44.50"
+    ],
+    [
+     "basic_necessities",
+     "EVAPORATED MILK",
+     "Angel Filled Milk",
+     "370mL",
+     "48.00"
+    ],
+    [
+     "basic_necessities",
+     "POWDERED MILK",
+     "Bear Brand",
+     "135g",
+     "50.00"
+    ],
+    [
+     "basic_necessities",
+     "POWDERED MILK",
+     "Birch Tree Full Cream Milk",
+     "150g",
+     "70.75"
+    ],
+    [
+     "basic_necessities",
+     "POWDERED MILK",
+     "Jersey Fortified Instant Powdered Milk Drink",
+     "300g",
+     "96.25"
+    ],
+    [
+     "basic_necessities",
+     "POWDERED MILK",
+     "Alaska Fortified Powdered Milk Drink",
+     "165g",
+     "44.00"
+    ],
+    [
+     "basic_necessities",
+     "COFFEE 3-in-1 ORIGINAL",
+     "Café Puro",
+     "17g",
+     "4.70"
+    ],
+    [
+     "basic_necessities",
+     "COFFEE 3-in-1 ORIGINAL",
+     "Blend 45 3-in-1 Original",
+     "18g",
+     "5.50"
+    ],
+    [
+     "basic_necessities",
+     "COFFEE 3-in-1 ORIGINAL",
+     "San Mig Coffee 3-in-1 Original",
+     "20g",
+     "7.00"
+    ],
+    [
+     "basic_necessities",
+     "COFFEE 3-in-1 ORIGINAL",
+     "Nescafe Original",
+     "20g",
+     "7.75"
+    ],
+    [
+     "basic_necessities",
+     "COFFEE 3-in-1 ORIGINAL",
+     "Kopiko Black",
+     "30g",
+     "8.50"
+    ],
+    [
+     "basic_necessities",
+     "COFFEE 3-in-1 ORIGINAL",
+     "Great Taste Original Twin Pack",
+     "33g",
+     "10.00"
+    ],
+    [
+     "basic_necessities",
+     "BREAD",
+     "Pinoy Pandesal (10pcs./pack)",
+     "250g",
+     "27.25"
+    ],
+    [
+     "basic_necessities",
+     "BREAD",
+     "Pinoy Tasty",
+     "450g",
+     "44.00"
+    ],
+    [
+     "basic_necessities",
+     "INSTANT MAMI NOODLES CHICKEN & BEEF",
+     "Payless (Chicken Espesyal and Beef Paborito Flavor)",
+     "55g",
+     "7.50"
+    ],
+    [
+     "basic_necessities",
+     "INSTANT MAMI NOODLES CHICKEN & BEEF",
+     "Quick Chow (Instant Mami Beef and Instant Mami Chicken)",
+     "55g",
+     "7.75"
+    ],
+    [
+     "basic_necessities",
+     "INSTANT MAMI NOODLES CHICKEN & BEEF",
+     "Ho-Mi (Instant Mami Chicken & Garlic, Instant Mami Beef Brisket)",
+     "55g",
+     "8.50"
+    ],
+    [
+     "basic_necessities",
+     "INSTANT MAMI NOODLES CHICKEN & BEEF",
+     "Lucky Me! (Instant Mami Chicken na Chicken and Instant Mami Beef na Beef)",
+     "55g",
+     "8.75"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED ROCK SALT",
+     "Lasap Rock Salt",
+     "250g",
+     "7.50"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED ROCK SALT",
+     "Fidel Coarse (Red) - Luzon",
+     "250g",
+     "11.00"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED ROCK SALT",
+     "Fidel Coarse (Red) - Visayas & Mindanao",
+     "250g",
+     "11.75"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED ROCK SALT",
+     "Lasap Rock Salt",
+     "500g",
+     "13.50"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED ROCK SALT",
+     "Fidel Coarse (Red) - Luzon",
+     "500g",
+     "21.25"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED ROCK SALT",
+     "Fidel Coarse (Red) - Visayas & Mindanao",
+     "500g",
+     "22.50"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED ROCK SALT",
+     "Lasap Rock Salt",
+     "1kg",
+     "25.00"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Lasap Iodized Salt",
+     "100g",
+     "4.75"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Lasap Iodized Salt",
+     "250g",
+     "9.75"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Fidel Refined (Blue) - Luzon",
+     "250g",
+     "11.75"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Fidel Refined (Blue) - Visayas & Mindanao",
+     "250g",
+     "12.25"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Fidel Free Flowing (Green) - Luzon",
+     "250g",
+     "12.75"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Fidel Free Flowing (Green) - Visayas & Mindanao",
+     "250g",
+     "13.50"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Lasap Iodized Salt",
+     "500g",
+     "17.25"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Fidel Refined (Blue) - Luzon",
+     "500g",
+     "23.00"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Fidel Refined (Blue) - Visayas & Mindanao",
+     "500g",
+     "23.25"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Fidel Free Flowing (Green) - Luzon",
+     "500g",
+     "25.00"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Fidel Free Flowing (Green) - Visayas & Mindanao",
+     "500g",
+     "25.50"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Lasap Iodized Salt",
+     "1kg",
+     "31.50"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Sulit Bar (BLUE, WHITE, KALAMANSI, SPECKLED BLUE) - Visayas and Mindanao",
+     "330g",
+     "19.25"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Bareta Bar (BLUE, SPECKLED BLUE, WHITE, KALAMANSI) - Visayas and Mindanao",
+     "330g",
+     "19.75"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Budget Bar (WHITE ANTI BAC, FABCON, KALAMANSI, POWER BLUE, SPECKLED BLUE) - Luzon",
+     "330g",
+     "21.00"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Bareta Bar FABCON - Visayas and Mindanao",
+     "330g",
+     "21.25"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Speed Long Bar BLUE",
+     "330g",
+     "21.50"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Speed Long Bar (WHITE, SPECKLED BLUE, KALAMANSI)",
+     "330g",
+     "22.50"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Surf with ActivClean Technology Blue Bar",
+     "360g",
+     "21.75"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Surf with ActivClean Technology Kalamansi Bar",
+     "360g",
+     "23.00"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Surf with ActivClean Technology Tawas Bar",
+     "360g",
+     "23.00"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Champion Bar (SUPRA CLEAN, CITRUS FRESH)",
+     "370g",
+     "23.00"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Bonux - FLOWER FIESTA, KALAMANSI ZEST",
+     "380g",
+     "21.00"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Tide Bar ORIGINAL SCENT",
+     "380g",
+     "24.00"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "SM Bonus",
+     "325mL",
+     "6.50"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "Wilkins",
+     "330mL",
+     "12.00"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "Absolute",
+     "350mL",
+     "12.00"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "SM Bonus",
+     "500mL",
+     "8.50"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "Absolute",
+     "500mL",
+     "16.25"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "Wilkins",
+     "500mL",
+     "17.00"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "Wilkins",
+     "1L",
+     "25.00"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "Absolute",
+     "1L",
+     "25.00"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "Absolute",
+     "6L",
+     "82.00"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "SM Bonus",
+     "6.6L",
+     "54.50"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "Wilkins",
+     "7L",
+     "88.00"
+    ],
+    [
+     "basic_necessities",
+     "PURIFIED WATER",
+     "SM Bonus",
+     "300mL",
+     "5.00"
+    ],
+    [
+     "basic_necessities",
+     "PURIFIED WATER",
+     "Magnolia Pure",
+     "355mL",
+     "8.50"
+    ],
+    [
+     "basic_necessities",
+     "PURIFIED WATER",
+     "Refresh",
+     "500mL",
+     "6.75"
+    ],
+    [
+     "basic_necessities",
+     "PURIFIED WATER",
+     "Natures Spring",
+     "500mL",
+     "10.50"
+    ],
+    [
+     "basic_necessities",
+     "PURIFIED WATER",
+     "Magnolia Pure",
+     "500mL",
+     "10.50"
+    ],
+    [
+     "basic_necessities",
+     "PURIFIED WATER",
+     "Wilkins Pure",
+     "500mL",
+     "11.00"
+    ],
+    [
+     "basic_necessities",
+     "PURIFIED WATER",
+     "Natures Spring",
+     "1L",
+     "16.50"
+    ],
+    [
+     "basic_necessities",
+     "PURIFIED WATER",
+     "Wilkins Pure",
+     "1L",
+     "18.00"
+    ],
+    [
+     "basic_necessities",
+     "PURIFIED WATER",
+     "Magnolia Pure",
+     "1L",
+     "19.50"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Supersavers Nature’s Pure",
+     "330mL",
+     "7.15"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Hidden Spring",
+     "330mL",
+     "8.80"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Viva - Nationwide",
+     "330mL",
+     "10.00"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Refresh",
+     "350mL",
+     "6.60"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Summit",
+     "350mL",
+     "10.00"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Refresh",
+     "500mL",
+     "9.15"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Supersavers Nature’s Pure",
+     "500mL",
+     "8.70"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Robinsons Mall",
+     "500mL",
+     "10.45"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Hidden Spring",
+     "500mL",
+     "12.10"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Viva - Nationwide",
+     "500mL",
+     "13.00"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Summit",
+     "500mL",
+     "12.00"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Viva - Nationwide",
+     "1L",
+     "19.00"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Summit",
+     "1L",
+     "19.50"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Summit",
+     "6L",
+     "75.00"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Vigil Candles White/Yellow (12pcs./pack)",
+     "#01",
+     "60.50"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Manila Wax Votive White/Yellow (6pcs./pack)",
+     "#01",
+     "82.76"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Manila Wax Sperma White (10pcs./pack)",
+     "#02",
+     "54.11"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Manila Wax Votive White/Yellow (6pcs./pack)",
+     "#02",
+     "71.09"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (20pcs./pack)",
+     "#03",
+     "39.00"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "5-Star Esperma White (20pcs./pack)",
+     "#03",
+     "54.25"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Manila Wax Votive White/Yellow (6pcs./pack)",
+     "#03",
+     "59.41"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Manila Wax Sperma White (20pcs./pack)",
+     "#03",
+     "64.72"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Liwanag Esperma Candle White (20pcs./pack)",
+     "#03",
+     "65.78"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Manila Wax Sperma White (20pcs./pack)",
+     "#04",
+     "47.74"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (20pcs./pack)",
+     "#05",
+     "60.50"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Liwanag Esperma Candle White (20pcs./pack)",
+     "#05",
+     "88.05"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (20pcs./pack)",
+     "#06",
+     "85.00"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "5-Star Esperma White (25pcs./pack)",
+     "#06",
+     "115.50"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (12pcs./pack)",
+     "#08",
+     "60.50"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "5-Star Esperma White (5pcs./pack)",
+     "#08",
+     "150.25"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (10pcs./pack)",
+     "#10",
+     "72.75"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (10pcs./pack)",
+     "#12",
+     "72.75"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "5-Star Esperma White (4pcs./pack)",
+     "#14",
+     "36.25"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Manila Wax Sperma White (4pcs./pack)",
+     "#14",
+     "54.10"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (8pcs./pack)",
+     "#14",
+     "72.75"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (4pcs./pack)",
+     "#16",
+     "36.25"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Liwanag Esperma Candle White (4pcs./pack)",
+     "#16",
+     "46.42"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Manila Wax Sperma White (2pcs./pack)",
+     "#16",
+     "59.41"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (4pcs./pack)",
+     "#18",
+     "48.50"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Liwanag Esperma Candle White (4pcs./pack)",
+     "#18",
+     "76.13"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (4pcs./pack)",
+     "#19",
+     "97.00"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (2pcs./pack)",
+     "#20x2",
+     "66.75"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (4pcs./pack)",
+     "#20x4",
+     "121.50"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "5-Star Esperma White (2pcs./pack)",
+     "#22",
+     "117.75"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Liwanag Esperma Candle White (2pcs./pack)",
+     "#24",
+     "177.71"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Vigil Candles White/Yellow (4pcs./pack)",
+     "#2x4",
+     "54.50"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Vigil Candles White/Yellow (6pcs./pack)",
+     "#2x6",
+     "85.00"
+    ],
+    [
+     "prime_commodities",
+     "LUNCHEON MEAT",
+     "Purefoods Chinese Style",
+     "165g",
+     "40.00"
+    ],
+    [
+     "prime_commodities",
+     "LUNCHEON MEAT",
+     "CDO Chinese Style",
+     "165g",
+     "41.00"
+    ],
+    [
+     "prime_commodities",
+     "MEAT LOAF",
+     "Winner - Supermarket (SMKT)",
+     "150g",
+     "18.00"
+    ],
+    [
+     "prime_commodities",
+     "MEAT LOAF",
+     "555",
+     "150g",
+     "19.50"
+    ],
+    [
+     "prime_commodities",
+     "MEAT LOAF",
+     "CDO",
+     "150g",
+     "21.75"
+    ],
+    [
+     "prime_commodities",
+     "MEAT LOAF",
+     "Argentina",
+     "150g",
+     "23.75"
+    ],
+    [
+     "prime_commodities",
+     "MEAT LOAF",
+     "Argentina",
+     "170g",
+     "25.25"
+    ],
+    [
+     "prime_commodities",
+     "CORNED BEEF",
+     "Bingo",
+     "150g",
+     "23.00"
+    ],
+    [
+     "prime_commodities",
+     "CORNED BEEF",
+     "El Rancho - SMKT",
+     "150g",
+     "31.25"
+    ],
+    [
+     "prime_commodities",
+     "CORNED BEEF",
+     "Winner - SMKT",
+     "150g",
+     "33.75"
+    ],
+    [
+     "prime_commodities",
+     "CORNED BEEF",
+     "Star Corned Beef",
+     "150g",
+     "34.00"
+    ],
+    [
+     "prime_commodities",
+     "CORNED BEEF",
+     "Young’s Town Premium",
+     "150g",
+     "34.25"
+    ],
+    [
+     "prime_commodities",
+     "CORNED BEEF",
+     "Argentina",
+     "150g",
+     "36.75"
+    ],
+    [
+     "prime_commodities",
+     "CORNED BEEF",
+     "Argentina",
+     "175g",
+     "41.75"
+    ],
+    [
+     "prime_commodities",
+     "BEEF LOAF",
+     "Purefoods",
+     "150g",
+     "18.15"
+    ],
+    [
+     "prime_commodities",
+     "BEEF LOAF",
+     "Bingo",
+     "150g",
+     "19.50"
+    ],
+    [
+     "prime_commodities",
+     "BEEF LOAF",
+     "555",
+     "150g",
+     "19.50"
+    ],
+    [
+     "prime_commodities",
+     "BEEF LOAF",
+     "CDO",
+     "150g",
+     "21.75"
+    ],
+    [
+     "prime_commodities",
+     "BEEF LOAF",
+     "Argentina",
+     "150g",
+     "22.00"
+    ],
+    [
+     "prime_commodities",
+     "BEEF LOAF",
+     "El Rancho – SMKT",
+     "155g",
+     "19.50"
+    ],
+    [
+     "prime_commodities",
+     "BEEF LOAF",
+     "Argentina",
+     "170g",
+     "25.00"
+    ],
+    [
+     "prime_commodities",
+     "BEEF LOAF",
+     "Purefoods",
+     "200g",
+     "24.90"
+    ],
+    [
+     "prime_commodities",
+     "VINEGAR – GIN AND PET BOTTLE",
+     "Datu Puti - White Vinegar – SMKT",
+     "350ml",
+     "18.00"
+    ],
+    [
+     "prime_commodities",
+     "VINEGAR – GIN AND PET BOTTLE",
+     "Silver Swan Sukang Puti - SMKT",
+     "350ml",
+     "18.00"
+    ],
+    [
+     "prime_commodities",
+     "VINEGAR – GIN AND PET BOTTLE",
+     "Datu Puti - White Vinegar - WMKT",
+     "350ml",
+     "18.75"
+    ],
+    [
+     "prime_commodities",
+     "VINEGAR – DOY / REFILL PACK",
+     "Silver Swan Sukang Puti Doy Pack - SMKT",
+     "200ml",
+     "8.25"
+    ],
+    [
+     "prime_commodities",
+     "VINEGAR – DOY / REFILL PACK",
+     "Silver Swan Sukang Puti Doy Pack - WMKT",
+     "200ml",
+     "8.50"
+    ],
+    [
+     "prime_commodities",
+     "PATIS – GIN / PET BOTTLE",
+     "Lorins PET Bottle",
+     "350ml",
+     "25.00"
+    ],
+    [
+     "prime_commodities",
+     "PATIS – GIN / PET BOTTLE",
+     "Silver Swan Special",
+     "350ml",
+     "24.50"
+    ],
+    [
+     "prime_commodities",
+     "PATIS – GIN / PET BOTTLE",
+     "Datu Puti – SMKT",
+     "350ml",
+     "27.00"
+    ],
+    [
+     "prime_commodities",
+     "PATIS – GIN / PET BOTTLE",
+     "Datu Puti – WMKT",
+     "350ml",
+     "28.25"
+    ],
+    [
+     "prime_commodities",
+     "PATIS – GIN / PET BOTTLE",
+     "Nelicom Special – SMKT",
+     "350ml",
+     "30.50"
+    ],
+    [
+     "prime_commodities",
+     "PATIS – GIN / PET BOTTLE",
+     "Nelicom Special – WMKT",
+     "350ml",
+     "31.75"
+    ],
+    [
+     "prime_commodities",
+     "PATIS – DOY PACK / BUDGET PACK",
+     "Lorins – Pouch",
+     "150ml",
+     "12.50"
+    ],
+    [
+     "prime_commodities",
+     "PATIS – DOY PACK / BUDGET PACK",
+     "Lorins – Budget Pouch",
+     "350ml",
+     "22.50"
+    ],
+    [
+     "prime_commodities",
+     "SOY SAUCE – GIN / PET BOTTLE",
+     "Datu Puti – SMKT",
+     "350ml",
+     "19.75"
+    ],
+    [
+     "prime_commodities",
+     "SOY SAUCE – GIN / PET BOTTLE",
+     "Datu Puti – WMKT",
+     "350ml",
+     "20.50"
+    ],
+    [
+     "prime_commodities",
+     "SOY SAUCE – GIN / PET BOTTLE",
+     "Silver Swan - SMKT",
+     "350ml",
+     "20.75"
+    ],
+    [
+     "prime_commodities",
+     "SOY SAUCE – DOY PACK / REFILL PACK",
+     "Silver Swan Doy Pack – SMKT",
+     "200ml",
+     "11.00"
+    ],
+    [
+     "prime_commodities",
+     "SOY SAUCE – DOY PACK / REFILL PACK",
+     "Silver Swan Doy Pack - WMKT",
+     "200ml",
+     "11.50"
+    ],
+    [
+     "prime_commodities",
+     "TOILET SOAP",
+     "Green Cross (Pure Care)",
+     "55g",
+     "15.00"
+    ],
+    [
+     "prime_commodities",
+     "TOILET SOAP",
+     "Palmolive Naturals - Pinkish Glow (pink), Hydrating Glow (green), White with Natural Papaya, and White with Natural Milk",
+     "55g",
+     "17.00"
+    ],
+    [
+     "prime_commodities",
+     "TOILET SOAP",
+     "Safeguard Pure White",
+     "55g",
+     "22.00"
+    ],
+    [
+     "prime_commodities",
+     "TOILET SOAP",
+     "Green Cross (Pure Care)",
+     "85g",
+     "25.75"
+    ],
+    [
+     "prime_commodities",
+     "TOILET SOAP",
+     "Safeguard Pure White",
+     "82g",
+     "31.25"
+    ],
+    [
+     "prime_commodities",
+     "TOILET SOAP",
+     "Green Cross (Pure Care)",
+     "125g",
+     "37.25"
+    ],
+    [
+     "prime_commodities",
+     "TOILET SOAP",
+     "Safeguard Pure White",
+     "119g",
+     "49.00"
+    ],
+    [
+     "prime_commodities",
+     "BATTERIES",
+     "Eveready Heavy Duty Small Red - Pack of 2",
+     "AA",
+     "27.00"
+    ],
+    [
+     "prime_commodities",
+     "BATTERIES",
+     "Eveready Heavy Duty Red - Blister Pack of 4",
+     "AA",
+     "48.00"
+    ],
+    [
+     "prime_commodities",
+     "BATTERIES",
+     "Eveready Super Heavy Duty Small Black - Pack of 2",
+     "AA",
+     "39.95"
+    ],
+    [
+     "prime_commodities",
+     "BATTERIES",
+     "Energizer Max – Blister Pack of 4",
+     "AA",
+     "206.25"
+    ],
+    [
+     "prime_commodities",
+     "BATTERIES",
+     "Eveready Heavy Duty Red – Blister Pack of 2",
+     "D",
+     "51.25"
+    ],
+    [
+     "prime_commodities",
+     "BATTERIES",
+     "Eveready Super Heavy Duty Black – Blister Pack of 2",
+     "D",
+     "77.75"
+    ]
+   ]
+  },
+  "dti-srp-2026-05-11": {
+   "filename": "BNPC SRP BULLETIN.11 MAY 2026.0010.PSU [CLEAN A3-final].pdf",
+   "url": "https://dtiwebfiles.s3-ap-southeast-1.amazonaws.com/e-Presyo/SRP%20Basic%20Necessities%20and%20Prime%20Commodities/2026/BNPC%20SRP%20BULLETIN.11%20MAY%202026.0010.PSU%20%5BCLEAN%20A3-final%5D.pdf",
+   "effective_from": "2026-05-11",
+   "effective_until": null,
+   "rows": [
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Saba Philippines Sardines",
+     "155g",
+     "21.50"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Atami Regular Lid",
+     "155g",
+     "22.50"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Mikado Regular Lid",
+     "155g",
+     "22.50"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "King Cup Regular Lid",
+     "155g",
+     "18.00"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Mariko Regular Lid",
+     "155g",
+     "23.75"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Sallenas Regular Lid",
+     "155g",
+     "24.75"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Atami EOC",
+     "155g",
+     "23.25"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Mikado EOC",
+     "155g",
+     "23.25"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "555 Bonus Pack",
+     "155g",
+     "20.50"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Lucky 7",
+     "155g",
+     "20.50"
+    ],
+    [
+     "basic_necessities",
+     "CANNED SARDINES IN TOMATO SAUCE",
+     "Toyo Bonus Green EOC",
+     "155g",
+     "20.00"
+    ],
+    [
+     "basic_necessities",
+     "CONDENSED MILK",
+     "Jersey Sweetened Condensed Creamer",
+     "390g",
+     "44.50"
+    ],
+    [
+     "basic_necessities",
+     "EVAPORATED MILK",
+     "Angel Filled Milk",
+     "370mL",
+     "48.00"
+    ],
+    [
+     "basic_necessities",
+     "POWDERED MILK",
+     "Bear Brand",
+     "135g",
+     "50.00"
+    ],
+    [
+     "basic_necessities",
+     "POWDERED MILK",
+     "Birch Tree Full Cream Milk",
+     "150g",
+     "70.75"
+    ],
+    [
+     "basic_necessities",
+     "POWDERED MILK",
+     "Jersey Fortified Instant Powdered Milk Drink",
+     "300g",
+     "96.25"
+    ],
+    [
+     "basic_necessities",
+     "COFFEE 3-in-1 ORIGINAL",
+     "Café Puro",
+     "17g",
+     "4.70"
+    ],
+    [
+     "basic_necessities",
+     "COFFEE 3-in-1 ORIGINAL",
+     "Blend 45 3-in-1 Original",
+     "18g",
+     "5.50"
+    ],
+    [
+     "basic_necessities",
+     "COFFEE 3-in-1 ORIGINAL",
+     "San Mig Coffee 3-in-1 Original",
+     "20g",
+     "7.50"
+    ],
+    [
+     "basic_necessities",
+     "COFFEE 3-in-1 ORIGINAL",
+     "Nescafe Original",
+     "20g",
+     "7.75"
+    ],
+    [
+     "basic_necessities",
+     "COFFEE 3-in-1 ORIGINAL",
+     "Kopiko Black",
+     "30g",
+     "8.50"
+    ],
+    [
+     "basic_necessities",
+     "COFFEE 3-in-1 ORIGINAL",
+     "Great Taste Original Twin Pack",
+     "33g",
+     "10.00"
+    ],
+    [
+     "basic_necessities",
+     "BREAD",
+     "Pinoy Pandesal (10pcs./pack)",
+     "250g",
+     "27.25"
+    ],
+    [
+     "basic_necessities",
+     "BREAD",
+     "Pinoy Tasty",
+     "450g",
+     "44.00"
+    ],
+    [
+     "basic_necessities",
+     "INSTANT MAMI NOODLES CHICKEN & BEEF FLAVOR",
+     "Payless (Chicken Espesyal and Beef Paborito Flavor)",
+     "55g",
+     "7.50"
+    ],
+    [
+     "basic_necessities",
+     "INSTANT MAMI NOODLES CHICKEN & BEEF FLAVOR",
+     "Quick Chow (Instant Mami Beef and Instant Mami Chicken)",
+     "55g",
+     "7.75"
+    ],
+    [
+     "basic_necessities",
+     "INSTANT MAMI NOODLES CHICKEN & BEEF FLAVOR",
+     "Ho-Mi (Instant Mami Chicken & Garlic, Instant Mami Beef Brisket)",
+     "55g",
+     "9.00"
+    ],
+    [
+     "basic_necessities",
+     "INSTANT MAMI NOODLES CHICKEN & BEEF FLAVOR",
+     "Lucky Me! (Instant Mami Chicken na Chicken and Instant Mami Beef na Beef)",
+     "55g",
+     "9.00"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED ROCK SALT",
+     "Lasap Rock Salt",
+     "250g",
+     "7.50"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED ROCK SALT",
+     "Fidel Coarse (Red) - Luzon",
+     "250g",
+     "11.00"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED ROCK SALT",
+     "Fidel Coarse (Red) - Visayas / Mindanao",
+     "250g",
+     "11.75"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED ROCK SALT",
+     "Lasap Rock Salt",
+     "500g",
+     "13.50"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED ROCK SALT",
+     "Fidel Coarse (Red) - Luzon",
+     "500g",
+     "21.25"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED ROCK SALT",
+     "Fidel Coarse (Red) - Visayas/ Mindanao",
+     "500g",
+     "22.50"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED ROCK SALT",
+     "Lasap Rock Salt",
+     "1kg",
+     "25.00"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Lasap Iodized Salt",
+     "100g",
+     "4.75"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Lasap Iodized Salt",
+     "250g",
+     "9.75"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Fidel Refined (Blue) - Luzon",
+     "250g",
+     "11.75"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Fidel Refined (Blue) - Visayas / Mindanao",
+     "250g",
+     "12.25"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Fidel Free Flowing (Green) - Luzon",
+     "250g",
+     "12.75"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Fidel Free Flowing (Green) - Visayas & Mindanao",
+     "250g",
+     "13.50"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Lasap Iodized Salt",
+     "500g",
+     "17.25"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Fidel Refined (Blue) - Luzon",
+     "500g",
+     "23.00"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Fidel Refined (Blue) - Visayas & Mindanao",
+     "500g",
+     "23.25"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Fidel Free Flowing (Green) - Luzon",
+     "500g",
+     "25.00"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Fidel Free Flowing (Green) - Visayas & Mindanao",
+     "500g",
+     "25.50"
+    ],
+    [
+     "basic_necessities",
+     "IODIZED SALT",
+     "Lasap Iodized Salt",
+     "1kg",
+     "31.50"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "SM Bonus",
+     "325mL",
+     "6.50"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "Wilkins",
+     "330mL",
+     "12.00"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "Absolute",
+     "350mL",
+     "12.00"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "SM Bonus",
+     "500mL",
+     "8.50"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "Absolute",
+     "500mL",
+     "16.75"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "Wilkins",
+     "500mL",
+     "17.00"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "Wilkins",
+     "1L",
+     "25.00"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "Absolute",
+     "1L",
+     "25.00"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "Absolute",
+     "6L",
+     "83.00"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "SM Bonus",
+     "6.6L",
+     "54.50"
+    ],
+    [
+     "basic_necessities",
+     "DISTILLED WATER",
+     "Wilkins",
+     "7L",
+     "90.00"
+    ],
+    [
+     "basic_necessities",
+     "PURIFIED WATER",
+     "SM Bonus",
+     "300mL",
+     "5.00"
+    ],
+    [
+     "basic_necessities",
+     "PURIFIED WATER",
+     "Magnolia Pure",
+     "355mL",
+     "8.50"
+    ],
+    [
+     "basic_necessities",
+     "PURIFIED WATER",
+     "Refresh",
+     "500mL",
+     "6.75"
+    ],
+    [
+     "basic_necessities",
+     "PURIFIED WATER",
+     "Natures Spring",
+     "500mL",
+     "10.50"
+    ],
+    [
+     "basic_necessities",
+     "PURIFIED WATER",
+     "Magnolia Pure",
+     "500mL",
+     "10.50"
+    ],
+    [
+     "basic_necessities",
+     "PURIFIED WATER",
+     "Wilkins Pure",
+     "500mL",
+     "11.00"
+    ],
+    [
+     "basic_necessities",
+     "PURIFIED WATER",
+     "Natures Spring",
+     "1L",
+     "16.50"
+    ],
+    [
+     "basic_necessities",
+     "PURIFIED WATER",
+     "Wilkins Pure",
+     "1L",
+     "18.00"
+    ],
+    [
+     "basic_necessities",
+     "PURIFIED WATER",
+     "Magnolia Pure",
+     "1L",
+     "19.50"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Supersavers Nature’s Pure",
+     "330mL",
+     "7.15"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Hidden Spring",
+     "330mL",
+     "8.80"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Viva - Nationwide",
+     "330mL",
+     "10.00"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Refresh",
+     "350mL",
+     "6.60"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Summit",
+     "350mL",
+     "10.00"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Refresh",
+     "500mL",
+     "9.15"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Supersavers Nature’s Pure",
+     "500mL",
+     "8.70"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Robinsons Mall",
+     "500mL",
+     "10.45"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Hidden Spring",
+     "500mL",
+     "12.10"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Viva - Nationwide",
+     "500mL",
+     "13.00"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Summit",
+     "500mL",
+     "12.00"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Viva - Nationwide",
+     "1L",
+     "19.00"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Summit",
+     "1L",
+     "19.50"
+    ],
+    [
+     "basic_necessities",
+     "MINERALIZED WATER",
+     "Summit",
+     "6L",
+     "75.00"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Sulit Bar (BLUE, WHITE, KALAMANSI, SPECKLED BLUE) - Visayas / Mindanao",
+     "330g",
+     "21.00"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Bareta Bar (BLUE, SPECKLED BLUE, WHITE, KALAMANSI) - Visayas / Mindanao",
+     "330g",
+     "21.75"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Budget Bar (WHITE ANTI BAC, FABCON, KALAMANSI, POWER BLUE, SPECKLED BLUE) - Luzon",
+     "330g",
+     "21.00"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Bareta Bar FABCON - Visayas / Mindanao",
+     "330g",
+     "23.25"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Speed Long Bar (WHITE, BLUE, SPECKLED BLUE, KALAMANSI)",
+     "370g",
+     "25.75"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Surf Detergent Bar Active Clean Power Bula Power Puti - BLUE",
+     "360g",
+     "23.25"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Surf Detergent Bar Active Clean Power Bula Power Puti (KALAMANSI, TAWAS)",
+     "360g",
+     "24.50"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Champion Bar (SUPRA CLEAN, CITRUS FRESH)",
+     "370g",
+     "25.00"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Bonux (FLOWER FIESTA, KALAMANSI ZEST)",
+     "380g",
+     "21.00"
+    ],
+    [
+     "basic_necessities",
+     "DETERGENT SOAP/LAUNDRY SOAP",
+     "Tide Bar ORIGINAL SCENT",
+     "380g",
+     "24.00"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Vigil Candles White/Yellow (12pcs./pack)",
+     "#01",
+     "60.50"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Manila Wax Votive White/Yellow (6pcs./pack)",
+     "#01",
+     "82.76"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Manila Wax Sperma White (10pcs./pack)",
+     "#02",
+     "54.11"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Manila Wax Votive White/Yellow (6pcs./pack)",
+     "#02",
+     "71.09"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (20pcs./pack)",
+     "#03",
+     "39.00"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "5-Star Esperma White (20pcs./pack)",
+     "#03",
+     "54.25"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Manila Wax Votive White/Yellow (6pcs./pack)",
+     "#03",
+     "59.41"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Manila Wax Sperma White (20pcs./pack)",
+     "#03",
+     "64.72"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Liwanag Esperma Candle White (20pcs./pack)",
+     "#03",
+     "81.00"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Manila Wax Sperma White (20pcs./pack)",
+     "#04",
+     "47.74"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (20pcs./pack)",
+     "#05",
+     "60.50"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Liwanag Esperma Candle White (20pcs./pack)",
+     "#05",
+     "109.75"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (20pcs./pack)",
+     "#06",
+     "85.00"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "5-Star Esperma White (25pcs./pack)",
+     "#06",
+     "115.50"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (12pcs./pack)",
+     "#08",
+     "60.50"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "5-Star Esperma White (5pcs./pack)",
+     "#08",
+     "150.25"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (10pcs./pack)",
+     "#10",
+     "72.75"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (10pcs./pack)",
+     "#12",
+     "72.75"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "5-Star Esperma White (4pcs./pack)",
+     "#14",
+     "36.25"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Manila Wax Sperma White (4pcs./pack)",
+     "#14",
+     "54.10"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (8pcs./pack)",
+     "#14",
+     "72.75"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (4pcs./pack)",
+     "#16",
+     "36.25"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Liwanag Esperma Candle White (4pcs./pack)",
+     "#16",
+     "57.75"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Manila Wax Sperma White (2pcs./pack)",
+     "#16",
+     "59.41"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (4pcs./pack)",
+     "#18",
+     "48.50"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Liwanag Esperma Candle White (4pcs./pack)",
+     "#18",
+     "94.75"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (4pcs./pack)",
+     "#19",
+     "97.00"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (2pcs./pack)",
+     "#20x2",
+     "66.75"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Candles White (4pcs./pack)",
+     "#20x4",
+     "121.50"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "5-Star Esperma White (2pcs./pack)",
+     "#22",
+     "117.75"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Liwanag Esperma Candle White (2pcs./pack)",
+     "#24",
+     "220.00"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Vigil Candles White/Yellow (4pcs./pack)",
+     "#2x4",
+     "54.50"
+    ],
+    [
+     "basic_necessities",
+     "CANDLES",
+     "Export Vigil Candles White/Yellow (6pcs./pack)",
+     "#2x6",
+     "85.00"
+    ],
+    [
+     "prime_commodities",
+     "LUNCHEON MEAT",
+     "Purefoods Chinese Style",
+     "165g",
+     "40.00"
+    ],
+    [
+     "prime_commodities",
+     "LUNCHEON MEAT",
+     "CDO Chinese Style",
+     "165g",
+     "41.00"
+    ],
+    [
+     "prime_commodities",
+     "MEAT LOAF",
+     "Winner - Supermarket (SMKT)",
+     "150g",
+     "18.00"
+    ],
+    [
+     "prime_commodities",
+     "MEAT LOAF",
+     "555",
+     "150g",
+     "19.50"
+    ],
+    [
+     "prime_commodities",
+     "MEAT LOAF",
+     "CDO",
+     "150g",
+     "21.75"
+    ],
+    [
+     "prime_commodities",
+     "MEAT LOAF",
+     "Argentina",
+     "150g",
+     "23.75"
+    ],
+    [
+     "prime_commodities",
+     "MEAT LOAF",
+     "Argentina",
+     "170g",
+     "25.25"
+    ],
+    [
+     "prime_commodities",
+     "CORNED BEEF",
+     "Bingo",
+     "150g",
+     "23.00"
+    ],
+    [
+     "prime_commodities",
+     "CORNED BEEF",
+     "El Rancho - SMKT",
+     "150g",
+     "31.25"
+    ],
+    [
+     "prime_commodities",
+     "CORNED BEEF",
+     "Winner - SMKT",
+     "150g",
+     "33.75"
+    ],
+    [
+     "prime_commodities",
+     "CORNED BEEF",
+     "Star Corned Beef",
+     "150g",
+     "34.00"
+    ],
+    [
+     "prime_commodities",
+     "CORNED BEEF",
+     "Young’s Town Premium",
+     "150g",
+     "34.25"
+    ],
+    [
+     "prime_commodities",
+     "CORNED BEEF",
+     "Argentina",
+     "150g",
+     "36.75"
+    ],
+    [
+     "prime_commodities",
+     "CORNED BEEF",
+     "Argentina",
+     "175g",
+     "41.75"
+    ],
+    [
+     "prime_commodities",
+     "BEEF LOAF",
+     "Purefoods",
+     "150g",
+     "18.15"
+    ],
+    [
+     "prime_commodities",
+     "BEEF LOAF",
+     "Bingo",
+     "150g",
+     "19.50"
+    ],
+    [
+     "prime_commodities",
+     "BEEF LOAF",
+     "555",
+     "150g",
+     "19.50"
+    ],
+    [
+     "prime_commodities",
+     "BEEF LOAF",
+     "CDO",
+     "150g",
+     "21.75"
+    ],
+    [
+     "prime_commodities",
+     "BEEF LOAF",
+     "Argentina",
+     "150g",
+     "22.00"
+    ],
+    [
+     "prime_commodities",
+     "BEEF LOAF",
+     "El Rancho – SMKT",
+     "155g",
+     "19.50"
+    ],
+    [
+     "prime_commodities",
+     "BEEF LOAF",
+     "Argentina",
+     "170g",
+     "25.00"
+    ],
+    [
+     "prime_commodities",
+     "BEEF LOAF",
+     "Purefoods",
+     "200g",
+     "24.90"
+    ],
+    [
+     "prime_commodities",
+     "VINEGAR – GIN AND PET BOTTLE",
+     "Datu Puti - White Vinegar",
+     "350ml",
+     "19.25"
+    ],
+    [
+     "prime_commodities",
+     "VINEGAR – GIN AND PET BOTTLE",
+     "Silver Swan Sukang Puti",
+     "350ml",
+     "19.25"
+    ],
+    [
+     "prime_commodities",
+     "VINEGAR – DOY / REFILL PACK",
+     "Silver Swan Sukang Puti Doy Pack",
+     "200ml",
+     "8.75"
+    ],
+    [
+     "prime_commodities",
+     "PATIS – GIN / PET BOTTLE",
+     "Lorins PET Bottle",
+     "350ml",
+     "27.50"
+    ],
+    [
+     "prime_commodities",
+     "PATIS – GIN / PET BOTTLE",
+     "Silver Swan Special",
+     "350ml",
+     "26.00"
+    ],
+    [
+     "prime_commodities",
+     "PATIS – GIN / PET BOTTLE",
+     "Datu Puti",
+     "350ml",
+     "28.50"
+    ],
+    [
+     "prime_commodities",
+     "PATIS – GIN / PET BOTTLE",
+     "Nelicom Special",
+     "350ml",
+     "32.75"
+    ],
+    [
+     "prime_commodities",
+     "PATIS – DOY PACK / BUDGET PACK",
+     "Lorins – Pouch",
+     "150ml",
+     "13.25"
+    ],
+    [
+     "prime_commodities",
+     "PATIS – DOY PACK / BUDGET PACK",
+     "Lorins – Budget Pouch",
+     "350ml",
+     "23.75"
+    ],
+    [
+     "prime_commodities",
+     "SOY SAUCE – GIN / PET BOTTLE",
+     "Datu Puti",
+     "350ml",
+     "21.25"
+    ],
+    [
+     "prime_commodities",
+     "SOY SAUCE – GIN / PET BOTTLE",
+     "Silver Swan",
+     "350ml",
+     "22.25"
+    ],
+    [
+     "prime_commodities",
+     "SOY SAUCE – DOY PACK / REFILL PACK",
+     "Silver Swan Doy Pack",
+     "200ml",
+     "12.00"
+    ],
+    [
+     "prime_commodities",
+     "TOILET SOAP",
+     "Green Cross (Pure Care)",
+     "55g",
+     "15.00"
+    ],
+    [
+     "prime_commodities",
+     "TOILET SOAP",
+     "Palmolive Naturals - Pinkish Glow (pink), Hydrating Glow (green), White with Natural Papaya, and White with Natural Milk",
+     "55g",
+     "17.00"
+    ],
+    [
+     "prime_commodities",
+     "TOILET SOAP",
+     "Safeguard Pure White",
+     "55g",
+     "22.00"
+    ],
+    [
+     "prime_commodities",
+     "TOILET SOAP",
+     "Green Cross (Pure Care)",
+     "85g",
+     "25.75"
+    ],
+    [
+     "prime_commodities",
+     "TOILET SOAP",
+     "Safeguard Pure White",
+     "82g",
+     "31.25"
+    ],
+    [
+     "prime_commodities",
+     "TOILET SOAP",
+     "Green Cross (Pure Care)",
+     "125g",
+     "37.25"
+    ],
+    [
+     "prime_commodities",
+     "TOILET SOAP",
+     "Safeguard Pure White",
+     "119g",
+     "49.00"
+    ],
+    [
+     "prime_commodities",
+     "BATTERIES",
+     "Energizer Max – Blister Pack of 4",
+     "AA",
+     "216.75"
+    ],
+    [
+     "prime_commodities",
+     "BATTERIES",
+     "Eveready Super Heavy Duty Black – Blister Pack of 2",
+     "D",
+     "81.75"
+    ]
+   ]
+  }
+ }
+}
