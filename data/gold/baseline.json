@@ -1,0 +1,10 @@
+{
+  "day": 8,
+  "gold_documents": 30,
+  "gold_rows": 1353,
+  "row_recall": 0.969,
+  "price_accuracy": 1.0,
+  "exact_accuracy": 0.969,
+  "tolerance": 0.01,
+  "note": "Committed baseline for the extraction accuracy gate. A change in accuracy must be visible in reports/extraction.md. Raise or lower these numbers only with an ADR amendment."
+}

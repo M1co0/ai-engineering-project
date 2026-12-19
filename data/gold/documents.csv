@@ -1,0 +1,31 @@
+doc_id,source,file,sha256,page_count,gold_rows,notes
+2026-11-18,da,data/raw/da/2026-11-18.pdf,62bac2f8964ec7c27c500ab08c74eec8bbc6ceaca2c7de1fb3b96ddecda46eeb,12,29,
+2026-11-19,da,data/raw/da/2026-11-19.pdf,c6e6a1d2a4f17ed26e982e8110052ebcf4bece6817eb3b40026e19b7134e644f,12,30,
+2026-11-20,da,data/raw/da/2026-11-20.pdf,1073226fce46b4700f56ae0be2391f2faa9a178ab1e121094fd4b1a9b8283767,12,29,
+2026-11-21,da,data/raw/da/2026-11-21.pdf,4f1b33eacb990474f3e528b52654a24eb0c65c607675417befd5ae1a2d82a59a,12,30,
+2026-11-22,da,data/raw/da/2026-11-22.pdf,3480a3790ffa17630d6ee228d416f442870cb3f4f59a433a0ed0353854b7a989,12,30,
+2026-11-23,da,data/raw/da/2026-11-23.pdf,2cf3ecb76b68112c14273d5b2768b4c5d7fa179b002d359ae4c1c110fac6e573,12,33,5-column tables on pages 1 and 3; parser skips those pages
+2026-11-24,da,data/raw/da/2026-11-24.pdf,928b1375aab9ba807e7a50b9e8533a5da1df415fd3e07210d0c31569ef06dacb,12,33,5-column tables on pages 1 and 3; parser skips those pages
+2026-11-25,da,data/raw/da/2026-11-25.pdf,e01ac56f1d6b90fb405f2945ca8dc484487c4129c9dc714f6954899fd0711e2a,12,32,"5-column tables on pages 1 and 3; parser skips those pages; file name says 2026-11-25; page 1 prints Wednesday, November 13, 2026"
+2026-11-26,da,data/raw/da/2026-11-26.pdf,7b03726e45dea83d44227646868b7dae0a44159ea885911d6890461116404fe0,12,34,5-column tables on pages 1 and 3; parser skips those pages
+2026-11-27,da,data/raw/da/2026-11-27.pdf,177c1b7cd8ef001ec20a8c6dc79b29e652b62119fcbd09c856b11ae590993733,12,33,5-column tables on pages 1 and 3; parser skips those pages
+2026-11-28,da,data/raw/da/2026-11-28.pdf,356881c42295e06e301e622073c1719d70715618907366249c4cb7beca5c5011,12,33,5-column tables on pages 1 and 3; parser skips those pages
+2026-11-29,da,data/raw/da/2026-11-29.pdf,0a464edce8b2e2e5b528b7727e55031f7af40ded2ea9567666c6da295e1144ba,12,29,
+2026-11-30,da,data/raw/da/2026-11-30.pdf,d55c0d800a3fb5139682f20545f4686927dc77c3a15ae0b22429ddef87bd8248,12,30,5-column tables on pages 1 and 3; parser skips those pages
+2026-12-01,da,data/raw/da/2026-12-01.pdf,728cf73cf41136503590205713d434f4733c287d630be0c81acf464c6902e45e,12,30,
+2026-12-03,da,data/raw/da/2026-12-03.pdf,7ac99d80e20b5aa2513fc4e303d3efa497d4cb9ca8a0ee77fac1548f750f8334,12,29,
+2026-12-05,da,data/raw/da/2026-12-05.pdf,04d0632d587155043fe4c70e471264f30e11da8dfd9ee7b979255ce4f89658f6,12,30,
+2026-12-07,da,data/raw/da/2026-12-07.pdf,abea0f37b110d52f454d75de500f31c87574b6af3d39ee86b1afd93c9f5f5cc4,12,28,
+2026-12-09,da,data/raw/da/2026-12-09.pdf,e79885f079c7433d4618b40ea4aac7396890f1a174c7903685c59be1af3f3efb,12,30,
+2026-12-10,da,data/raw/da/2026-12-10.pdf,351cd1b93278dda01bd8b491aa532cab719e41b86975e6bf85801fa19d1eaed0,12,30,
+2026-12-11,da,data/raw/da/2026-12-11.pdf,3318c807958fdc48c52032bcae8d4e24f467fde6921a95e1556aa2514414e9c0,12,29,
+2026-12-12,da,data/raw/da/2026-12-12.pdf,597b230b6c48a34991d8dcabe1a781e9f2feb55dbe6ea87ee4e7ee725564aa99,12,30,
+2026-12-13,da,data/raw/da/2026-12-13.pdf,8f203d23e1730137e164db3ad03eb16b05538bd98326cb2ec970c82ca291aee5,12,30,
+2026-12-14,da,data/raw/da/2026-12-14.pdf,39023d7a3b1cfd410a73582ae59173bfee9c074cf34b946e2cb1090dc3c293fc,12,29,
+2026-12-15,da,data/raw/da/2026-12-15.pdf,8d8434789e0978b041f1cb4a66057bcd4156124aa54f71d99545a135425c775b,12,30,
+2026-12-17,da,data/raw/da/2026-12-17.pdf,021df4b8f4ecb8992cd16adfccb0d884222d98ae43eb85e31e48ea9c9dc64987,12,30,
+2026-12-18,da,data/raw/da/2026-12-18.pdf,ef923d39aa00dfb7efba138b839517a7985bb0673f4ccb7d1c4ec947ae8f40d5,12,30,
+2026-12-19,da,data/raw/da/2026-12-19.pdf,746e6da741e8d2b8549d8303c448a9c6d98a39f8c22545bb6bc91f792d12450b,12,30,
+dti-srp-2026-05-11,dti,data/raw/dti/BNPC SRP BULLETIN.11 MAY 2026.0010.PSU [CLEAN A3-final].pdf,ef9ecbfbcf19215e74bac76512e0acb272e6e3c62cc30391e97402755c15c6ae,1,167,all rows labelled; February 2025 file name holds the 2026 extended bulletin
+dti-srp-2026-02-02-extended,dti,data/raw/dti/BNPC SRP BULLETIN 01 FEBRUARY 2025.002.pdf,c9dafc7dd6c837b679006e32bb004bbf78d893d8002b2ac3dd37c1769440d84c,1,183,all rows labelled; February 2025 file name holds the 2026 extended bulletin
+dti-srp-2026-02-02,dti,data/raw/dti/BNPC SRP BULLETIN.FEBRUARY 2026.FINAL_FINAL 2.pdf,85a7aa54ce4c71ae01d92759b5a485550f08d96f8fcb3f25f62a2fa0f8bda311,1,183,all rows labelled; February 2025 file name holds the 2026 extended bulletin

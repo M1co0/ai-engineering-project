@@ -229,6 +229,62 @@ Rules:
   three bulletins. `tests/test_dti_srp.py` compares the parser output against it
   when the PDFs are cached, and fails on any difference.
 
+## Extraction gold set and accuracy (Day 8)
+
+Code: `src/palengke/evaluate/extraction.py`. Gold labels are in
+`data/gold/extraction_gold.csv`, the labelled PDF list in `data/gold/documents.csv`,
+and the accuracy baseline for the gate in `data/gold/baseline.json`. Run it with
+`python -m palengke.evaluate.extraction --report reports/extraction.md`.
+
+The gold set has 30 PDFs: 27 DA daily price PDFs (2026-11-18 to 2026-12-19) and the 3
+DTI SRP bulletins. Raw PDFs stay out of git, so `documents.csv` stores the SHA-256 hash
+of each source PDF instead.
+
+What is labelled:
+
+- DTI bulletins: every row (533 labels), checked against the poster text.
+- DA PDFs: about 24 to 34 labels per document. On each page, the first row, the last
+  row and the first `n/a` row. Every label is checked against the text of that page.
+
+### Gold columns (`extraction_gold.csv`)
+
+| Column | Example | Notes |
+|---|---|---|
+| `doc_id` | `2026-11-23` or `dti-srp-2026-05-11` | File stem for DA, bulletin id for DTI |
+| `source` | `da` or `dti` | Which parser to score |
+| `page` | `1` | 1-based page number |
+| `commodity` | `Mungbean` or `Atami Regular Lid` | As printed |
+| `specification` | `Dried, Green` | DA only, empty for DTI |
+| `unit` | `155g` | DTI only, empty for DA |
+| `price` | `145.04` | Empty when the DA printed `n/a` |
+| `price_status` | `observed` or `missing` | `missing` when `price` is empty |
+
+### How accuracy is scored
+
+A gold row matches a parsed row when the page, the commodity and the third field
+(specification for DA, unit for DTI) are equal. Then the price is compared.
+
+| Metric | Definition | Result |
+|---|---|---|
+| Row recall | Gold rows with a parsed row on the same page | 96.90% (1311 of 1353) |
+| Price accuracy | Found rows with the right price | 100.00% (1311 of 1311) |
+| Exact accuracy | Gold rows found with the right price | 96.90% (1311 of 1353) |
+
+The 42 missing rows show one parser gap. Seven DA PDFs (2026-11-23, 24, 25, 26, 27,
+28 and 30) use a 5-column table on pages 1 and 3. The parser only accepts 3-column
+tables and skips those pages without a warning. As a result each of those files has
+262 parsed rows instead of 308. Fixing this is the next parser task.
+
+The file `2026-11-25.pdf` is also unusual: page 1 prints `(Wednesday, November 13,
+2026)`. The parser keeps the printed date (`doc_date = 2026-11-13`) and the file stem
+as `source_document_id`. The gold set follows the printed page content.
+
+The full per-document table and the mismatch list are in
+[reports/extraction.md](../reports/extraction.md). `tests/test_extraction_gold.py`
+checks the gold files, the gate (accuracy must stay within 1 point of the committed
+baseline) and that the committed report matches the current parse, when the PDFs are
+cached.
+
 ## Current parse result
 
 Five cached PDFs, 2026-12-09 to 2026-12-13, each 12 pages:
