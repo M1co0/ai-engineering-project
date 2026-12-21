@@ -348,9 +348,34 @@ document, then inserts the new ones in one connection. A re-run never duplicates
 a row, and a parse fix cannot leave stale rows behind. The PSA monthly table
 keeps its own key and is not touched.
 
+## DA history backfill and the older layouts
+
+Day 9 needs more than 30 days of history for the 30-day median and the later
+forecast, so the fetcher pulled the newest 190 DA PDFs
+(`python -m palengke.ingest.da_prices --limit 190`): 158 fetched, 32 cached,
+0 failed, 159 requests. The cache now covers 2026-06-14 to 2026-12-20.
+
+The older files showed a second layout family:
+
+| Files | Pages | Table widths | Rows each |
+|---|---|---|---|
+| 2026-06-14 to 2026-11-01 | 8 | 3, 7 and 9 columns | 203 to 208 |
+| 2026-11-02 to 2026-12-20 | 12 | 3 and 5 columns | 308 |
+
+At first the parser skipped the 7- and 9-column tables, which lost about 80 rows
+per old file. `rows_from_tables` now reads the SPECIFICATION column and the price
+column from the header row and accepts 3-, 5-, 7- and 9-column tables. The
+columns between COMMODITY and SPECIFICATION hold the wrapped category header.
+All 190 cached PDFs parse with zero warnings, and the 30-PDF gold set stays at
+100% on all three metrics.
+
+Warehouse build after the backfill: 43,914 rows from 190 DA documents (34,178
+with a price) and 533 rows from the 3 DTI SRP bulletins. The printed-date
+anomaly in `2026-11-25` (`doc_date = 2026-11-13`) stays as printed.
+
 ## Current parse result
 
-Five cached PDFs, 2026-12-09 to 2026-12-13, each 12 pages:
+Sample of five cached PDFs, 2026-12-09 to 2026-12-13, each 12 pages:
 
 | Date | Rows | With a price |
 |---|---|---|

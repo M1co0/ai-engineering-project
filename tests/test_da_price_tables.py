@@ -307,3 +307,107 @@ def test_five_column_real_pdfs_parse_308_rows_when_cached():
         doc = parse_pdf(path)
         assert len(doc.rows) == 308, path.name
         assert doc.warnings == (), path.name
+
+
+# --------------------------------------------------------------------------- #
+# Older 8-page layout: 7- and 9-column tables
+# --------------------------------------------------------------------------- #
+SEVEN_COLUMN_TABLE = [
+    ["COMMODITY", "", "", "SPECIFICATION", "", "", "PREVAILING RETAIL PRICE PER UNIT (P/UNIT)"],
+    ["Pork Loin, Local", "", "", "", "", "", "395.91"],
+    ["", "OTHER LIVESTOCK MEAT", "", "", "", "", ""],
+    ["", "PRODUCTS", "", "", "", "", ""],
+    ["Carabeef Forequarter, Local", "", "", "", "", "", "326.67"],
+    ["", "POULTRY PRODUCTS", "", "", "", "", ""],
+    ["Chicken Breast, Local", "", "", "Magnolia", "", "", "213.75"],
+]
+
+NINE_COLUMN_TABLE = [
+    [
+        "COMMODITY",
+        "",
+        "",
+        "SPECIFICATION",
+        "",
+        "",
+        "PREVAILING RETAIL PRICE PER UNIT (P/UNIT)",
+        "",
+        "",
+    ],
+    ["", "IMPORTED COMMERCIAL RICE", "", "", "", "", "", "", ""],
+    ["Basmati Rice", "", "", "", "", "", "n/a", "", ""],
+    ["Other Special Rice", "", "", "White Rice", "", "", "59.67", "", ""],
+    ["LOCAL COMMERCIAL RICE", "", "", "", "", "", "", "", ""],
+    ["Glutinous Rice", "", "", "", "", "", "70.00", "", ""],
+]
+
+
+def test_seven_column_table_reads_spec_and_price_from_the_header():
+    warnings: list[str] = []
+    rows = rows_from_tables(
+        [SEVEN_COLUMN_TABLE],
+        source_document_id="2026-06-14",
+        doc_date=DOC_DATE,
+        region="NCR",
+        warnings=warnings,
+    )
+
+    assert [row.commodity for row in rows] == [
+        "Pork Loin, Local",
+        "Carabeef Forequarter, Local",
+        "Chicken Breast, Local",
+    ]
+    assert [row.price_php for row in rows] == [
+        Decimal("395.91"),
+        Decimal("326.67"),
+        Decimal("213.75"),
+    ]
+    assert rows[0].category is None
+    assert rows[1].category == "OTHER LIVESTOCK MEAT PRODUCTS"
+    assert rows[2].category == "POULTRY PRODUCTS"
+    assert rows[2].specification == "Magnolia"
+    assert warnings == []
+
+
+def test_nine_column_table_reads_the_price_before_the_trailing_empty_cells():
+    rows = rows_from_tables(
+        [NINE_COLUMN_TABLE],
+        source_document_id="2026-06-14",
+        doc_date=DOC_DATE,
+        region="NCR",
+    )
+
+    assert [row.commodity for row in rows] == [
+        "Basmati Rice",
+        "Other Special Rice",
+        "Glutinous Rice",
+    ]
+    assert [row.category for row in rows] == [
+        "IMPORTED COMMERCIAL RICE",
+        "IMPORTED COMMERCIAL RICE",
+        "LOCAL COMMERCIAL RICE",
+    ]
+    assert rows[0].price_status is PriceStatus.MISSING
+    assert rows[0].price_php is None
+    assert rows[1].specification == "White Rice"
+    assert rows[1].price_php == Decimal("59.67")
+    assert rows[2].price_php == Decimal("70.00")
+
+
+def test_old_eight_page_pdf_parses_wide_pages_when_cached():
+    cache_dir: Path = get_settings().price_cache_dir
+    path = cache_dir / "2026-06-14.pdf"
+    if not path.is_file():
+        pytest.skip("old 8-page gold PDF is not cached; run the DA fetcher first")
+
+    doc = parse_pdf(path)
+    assert len(doc.rows) > 200
+    assert doc.warnings == ()
+    basmati = next(row for row in doc.rows if row.commodity == "Basmati Rice")
+    assert basmati.source_page == 1
+    assert basmati.category == "IMPORTED COMMERCIAL RICE"
+    chicken = next(
+        row for row in doc.rows if row.commodity == "Chicken Breast, Local" and row.source_page == 4
+    )
+    assert chicken.category == "POULTRY PRODUCTS"
+    assert chicken.specification == "Magnolia"

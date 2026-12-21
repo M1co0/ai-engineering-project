@@ -1,8 +1,11 @@
 """Parse the DA Daily Price Index PDFs into typing rows.
 
-The PDF is a three-column Word table repeated across 12 pages: COMMODITY,
-SPECIFICATION, PRICE PER UNIT. Section headers appear as rows with an empty
-specification and an empty price.
+The PDF is a Word table of COMMODITY, SPECIFICATION and PRICE PER UNIT. The
+newest files use 3-column tables with a 5-column layout on two pages. The older
+8-page files use 3-column tables with 7- or 9-column tables on three pages. The
+wide layouts spread COMMODITY over several cells and put the price in the column
+named by the header. Section headers appear as rows with an empty specification
+and an empty price.
 
 Run it on the cached PDFs:
 
@@ -124,7 +127,12 @@ def rows_from_tables(
         if not table:
             continue
         width = len(table[0])
-        if width not in {3, 5}:
+        header = [normalize_cell(cell).upper() for cell in table[0]]
+        price_col = next(
+            (index for index, cell in enumerate(header) if "PREVAILING" in cell or "PRICE" in cell),
+            None,
+        )
+        if width not in {3, 5, 7, 9} or price_col is None:
             # Pages 2 and up repeat the "PREVAILING RETAIL" header as a one-column table.
             flat = " ".join(normalize_cell(cell) for row in table for cell in row).upper()
             if "PREVAILING" in flat or "COMMODITY" in flat:
@@ -132,6 +140,10 @@ def rows_from_tables(
             elif warnings is not None:
                 warnings.append(f"page {page_number}: table with {width} columns skipped")
             continue
+        spec_col = next(
+            (index for index, cell in enumerate(header) if cell.startswith("SPECIFICATION")),
+            1 if width == 3 else 3,
+        )
         seen_columns = True
         previous_was_header = False
 
@@ -141,16 +153,18 @@ def rows_from_tables(
                 if warnings is not None:
                     warnings.append(f"page {page_number}: short row skipped: {raw_row!r}")
                 continue
-            if width == 5:
-                # Seven PDFs split COMMODITY over three cells: the name is in cell 1,
-                # a wrapped category piece in cell 2 or 3, the specification in cell 4
-                # and the price in cell 5.
-                commodity = cells[0]
-                wrapper = cells[1] or cells[2]
-                specification, price_cell = cells[3], cells[4]
-            else:
+            if width == 3:
                 commodity, specification, price_cell = cells[0], cells[1], cells[2]
                 wrapper = ""
+            else:
+                # Wide layouts spread COMMODITY over several cells: the name in cell 1,
+                # an optional wrapped category piece next, then SPECIFICATION and the
+                # price in the column the header names. In the 9-cell layout two empty
+                # cells follow the price.
+                commodity = cells[0]
+                wrapper = " ".join(cell for cell in cells[1:spec_col] if cell)
+                specification = cells[spec_col]
+                price_cell = cells[price_col]
 
             if commodity.upper() == "COMMODITY" or price_cell.upper().startswith("PREVAILING"):
                 continue
