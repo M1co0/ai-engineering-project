@@ -373,6 +373,49 @@ Warehouse build after the backfill: 43,914 rows from 190 DA documents (34,178
 with a price) and 533 rows from the 3 DTI SRP bulletins. The printed-date
 anomaly in `2026-11-25` (`doc_date = 2026-11-13`) stays as printed.
 
+## Data quality (Day 9)
+
+Code: `src/palengke/evaluate/quality.py`. Run it after the facts build:
+`python -m palengke.evaluate.quality --report reports/quality.md`. The report is
+committed as [reports/quality.md](../reports/quality.md).
+
+Every run reads `da_price_facts` from DuckDB, checks the four items of ADR-003,
+and stores the result in `dq_runs` (one row per run) and `dq_document_scores`
+(one row per document per run). The run id is a UTC timestamp.
+
+| Check | Weight | Rule |
+|---|---:|---|
+| Completeness | 40 | Rows found divided by the previous document's row count, capped at 1 |
+| Duplicates | 20 | Rows that repeat the same category, commodity and specification in one document |
+| Outliers | 20 | Price more than 3x the median of the same commodity, specification and unit over the prior 30 days |
+| Unit conflicts | 20 | One commodity reported in two known units (`kg`, `pc`, `liter`) on the same day |
+
+The score is `40*completeness + 20*(1-dup share) + 20*(1-outlier share) +
+20*(1-conflict share)`, from 0 to 100. The run score uses the totals across all
+documents; each document also gets its own score. A commodity printed in two
+categories, like `Glutinous` under imported and local rice, is not a duplicate.
+DTI SRP rows are a price cap list, not a daily series, so they are checked for
+duplicate item/market rows only.
+
+### Result on the 190 cached DA PDFs
+
+| Metric | Value |
+|---|---|
+| Documents, rows | 190, 43,914 (34,178 with a price) |
+| Completeness | 100.00% (43,914 of 43,810 expected; capped at 1) |
+| Duplicate rows | 0 |
+| Outlier rows | 1 (0.003% of priced rows) |
+| Unit-conflict commodities | 0 of 18,555 |
+| DQ score | 100.00 / 100 |
+| DTI SRP duplicate rows | 0 of 533 |
+
+The single outlier is `2026-09-10`: `Chicken Egg (White, Medium)`, `56-60
+grams/pc`, printed as 200.00 against a 30-day median of 8.03. It stays in the
+table as printed and is listed in the report; the check flags it, it does not
+change the value. One outlier in 34,178 priced rows costs 0.0018 points, so the
+score still rounds to 100.00. The two clean documents just under 100 are
+`2026-07-08` (203 rows against 204) and `2026-10-19` (207 against 208).
+
 ## Current parse result
 
 Sample of five cached PDFs, 2026-12-09 to 2026-12-13, each 12 pages:

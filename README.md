@@ -8,7 +8,7 @@ scattered PDFs and statistical tables into one price warehouse, flags prices abo
 the suggested retail price, detects price spikes, forecasts the next period, and
 explains each movement with a citation to the source document.
 
-**Status:** Phase 1 (Day 8 of 15). DA PDF fetch, parse and normalise, PSA OpenSTAT monthly series in DuckDB, DTI SRP bulletins parsed with alias matching, and a 30-PDF extraction gold set with an accuracy report.
+**Status:** Phase 1 (Day 9 of 15). DA PDF fetch, parse and normalise, PSA OpenSTAT monthly series in DuckDB, DTI SRP bulletins parsed with alias matching, a 30-PDF extraction gold set with an accuracy report, and the DA and DTI facts loaded into DuckDB with a data-quality score per run.
 
 ## The problem
 
@@ -113,7 +113,11 @@ the DTI SRP fetcher (`python -m palengke.ingest.dti_srp`) and parser
 (`python -m palengke.extract.dti_srp`); see [docs/schema.md](docs/schema.md). Day 8
 adds the 30-PDF extraction gold set under `data/gold/` and the accuracy report in
 [reports/extraction.md](reports/extraction.md), written by
-`python -m palengke.evaluate.extraction`.
+`python -m palengke.evaluate.extraction`. Day 9 loads 190 DA daily PDFs and the
+3 DTI SRP bulletins into DuckDB (`python -m palengke.warehouse.facts`) and scores
+the DA facts against the four ADR-003 checks
+(`python -m palengke.evaluate.quality --report reports/quality.md`); see
+[reports/quality.md](reports/quality.md) and [docs/schema.md](docs/schema.md).
 
 ## Disclaimer
 

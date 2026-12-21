@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help install dev lint fmt typecheck test check fetch parse normalize psa srp srp-parse facts gold gold-check up down logs
+.PHONY: help install dev lint fmt typecheck test check fetch parse normalize psa srp srp-parse facts gold gold-check quality up down logs
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "%-12s %s\n", $$1, $$2}'
@@ -48,6 +48,9 @@ gold: ## Score the parsers against the gold set and write the report
 
 gold-check: ## Score the parsers against the gold set and apply the baseline gate
 	uv run python -m palengke.evaluate.extraction
+
+quality: ## Score the DA daily facts and write the data-quality report
+	uv run python -m palengke.evaluate.quality --report reports/quality.md
 
 check: lint typecheck test ## Run every check that CI runs
 
