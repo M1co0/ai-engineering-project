@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help install dev lint fmt typecheck test check fetch parse normalize psa srp srp-parse gold gold-check up down logs
+.PHONY: help install dev lint fmt typecheck test check fetch parse normalize psa srp srp-parse facts gold gold-check up down logs
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "%-12s %s\n", $$1, $$2}'
@@ -39,6 +39,9 @@ srp: ## Fetch the DTI SRP bulletins into data/raw/dti
 
 srp-parse: ## Parse the cached DTI SRP bulletins and print sample rows
 	uv run python -m palengke.extract.dti_srp --sample 15
+
+facts: ## Load the normalised DA and DTI rows into DuckDB
+	uv run python -m palengke.warehouse.facts
 
 gold: ## Score the parsers against the gold set and write the report
 	uv run python -m palengke.evaluate.extraction --report reports/extraction.md

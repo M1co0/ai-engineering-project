@@ -295,6 +295,59 @@ checks the gold files, the gate (accuracy must stay within 1 point of the commit
 baseline) and that the committed report matches the current parse, when the PDFs are
 cached.
 
+## Price warehouse facts
+
+Code: `src/palengke/warehouse/facts.py`, store methods in
+`src/palengke/warehouse/duckdb_store.py`. Run it with
+`python -m palengke.warehouse.facts`. It reads every cached DA PDF and the three
+cached DTI SRP bulletins, normalises them, and writes two fact tables to
+`data/palengke.duckdb`.
+
+### `da_price_facts`
+
+One row per normalised DA daily price row.
+
+| Column | Type | Notes |
+|---|---|---|
+| `source_document_id` | VARCHAR | PDF file stem, `2026-12-13` |
+| `row_index` | INTEGER | Printed order inside the document, from 1 |
+| `doc_date` | DATE | Printed date |
+| `region` | VARCHAR | Region named on page 1 |
+| `source_page` | INTEGER | 1-based page number |
+| `category` | VARCHAR | Section header, nullable |
+| `commodity` | VARCHAR | Printed name |
+| `specification` | VARCHAR | Printed specification, nullable |
+| `commodity_id` | VARCHAR | Stable id from the alias table |
+| `canonical_name` | VARCHAR | Display name |
+| `origin` | VARCHAR | `local`, `imported` or `unspecified` |
+| `brand` | VARCHAR | Brand suffix, nullable |
+| `alias_matched` | BOOLEAN | True when the alias table knows the name |
+| `price_php` | DECIMAL(10,2) | Null when the DA printed `n/a` |
+| `price_status` | VARCHAR | `observed` or `missing` |
+| `unit` | VARCHAR | `kg`, `pc`, `liter` or `unknown` |
+| `unit_basis` | VARCHAR | What decided the unit |
+| `unit_note` | VARCHAR | Short reason, nullable |
+| `fetched_at` | TIMESTAMPTZ | Time of the write |
+
+The primary key is `(source_document_id, row_index)`. `row_index` is needed
+because one printed line (for example `Glutinous`) can appear in two categories
+on the same page, so page and commodity alone are not unique.
+
+### `dti_srp_facts`
+
+One row per normalised DTI SRP bulletin row: `bulletin_id`, `row_index`,
+`effective_from`, `effective_until`, `section`, `category`, `category_id`,
+`canonical_category`, `commodity_id`, `item`, `item_id`, `product`, `market`,
+`unit`, `srp_php`, `alias_matched`, `brand_matched`, `source_url`, `source_page`
+and `fetched_at`. The primary key is `(bulletin_id, row_index)`.
+
+### How a re-run behaves
+
+Each document replaces its own rows: the store deletes the rows for the
+document, then inserts the new ones in one connection. A re-run never duplicates
+a row, and a parse fix cannot leave stale rows behind. The PSA monthly table
+keeps its own key and is not touched.
+
 ## Current parse result
 
 Five cached PDFs, 2026-12-09 to 2026-12-13, each 12 pages:
