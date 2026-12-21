@@ -20,13 +20,14 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import csv
 import hashlib
 import json
 import logging
 import re
 import sys
 import time
-from collections.abc import AsyncIterator, Awaitable, Callable, Sequence
+from collections.abc import AsyncIterator, Awaitable, Callable, Collection, Sequence
 from contextlib import asynccontextmanager
 from dataclasses import asdict, dataclass
 from datetime import UTC, date, datetime, timedelta
@@ -367,12 +368,21 @@ class DaPriceFetcher:
                 results.append(await self._attempt(client, document.doc_date, document.url))
             return results
 
-    async def sync_from_index(self, *, limit: int | None = None) -> list[FetchResult]:
-        """Fetch the newest PDFs listed on the index page, up to ``limit``."""
+    async def sync_from_index(
+        self, *, limit: int | None = None, only: Collection[date] | None = None
+    ) -> list[FetchResult]:
+        """Fetch the newest PDFs listed on the index page, up to ``limit``.
+
+        With ``only`` the fetcher downloads just those dates, at the URLs the
+        index page lists. The CLI uses it to fetch the gold set for the gate.
+        """
         async with self.session() as client:
             documents = await self._discover(client)
             if limit is not None:
                 documents = documents[:limit]
+            if only is not None:
+                wanted = set(only)
+                documents = [document for document in documents if document.doc_date in wanted]
             results: list[FetchResult] = []
             for document in documents:
                 hit = self.cached(document.doc_date)
@@ -477,6 +487,20 @@ def _recent_days(count: int, *, today: date | None = None) -> list[date]:
     return [end - timedelta(days=offset) for offset in range(count)]
 
 
+def gold_da_dates(data_dir: Path) -> list[date]:
+    """Return the DA document dates listed in the committed gold set, oldest first."""
+    path = data_dir / "gold" / "documents.csv"
+    if not path.is_file():
+        return []
+    with path.open(encoding="utf-8", newline="") as handle:
+        days = [
+            date.fromisoformat(raw["doc_id"].strip())
+            for raw in csv.DictReader(handle)
+            if raw["source"].strip() == "da"
+        ]
+    return sorted(set(days))
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """Run the fetcher from the command line."""
     parser = argparse.ArgumentParser(
@@ -495,6 +519,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         help="Try date-pattern URLs for this many recent days, instead of the index page.",
     )
     parser.add_argument("--date", help="Fetch one date, for example 2026-11-30.")
+    parser.add_argument(
+        "--gold",
+        action="store_true",
+        help="Fetch only the DA PDFs named in the committed gold set (data/gold/documents.csv).",
+    )
     args = parser.parse_args(argv)
 
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
@@ -505,11 +534,21 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 
 async def _run(args: argparse.Namespace) -> int:
-    fetcher = DaPriceFetcher(get_settings())
+    settings = get_settings()
+    fetcher = DaPriceFetcher(settings)
     if args.date:
         results = await fetcher.fetch([date.fromisoformat(args.date)])
     elif args.days:
         results = await fetcher.fetch(_recent_days(args.days))
+    elif args.gold:
+        days = gold_da_dates(settings.data_dir)
+        if not days:
+            print("no gold documents found in data/gold/documents.csv")
+            return 1
+        results = await fetcher.sync_from_index(only=days)
+        missing = sorted(set(days) - {result.doc_date for result in results})
+        if missing:
+            print(f"not listed on the index page: {', '.join(d.isoformat() for d in missing)}")
     else:
         results = await fetcher.sync_from_index(limit=args.limit)
 

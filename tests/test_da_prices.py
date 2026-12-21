@@ -15,6 +15,7 @@ from palengke.ingest.da_prices import (
     ManifestEntry,
     RateLimiter,
     date_pattern_urls,
+    gold_da_dates,
     parse_index_html,
 )
 
@@ -329,3 +330,36 @@ async def test_rate_limiter_waits_between_requests() -> None:
     now[0] += 5.0
     await limiter.wait()
     assert slept == [1.5]
+
+
+def test_gold_da_dates_reads_the_committed_gold_list() -> None:
+    days = gold_da_dates(Path("data"))
+
+    assert len(days) == 27
+    assert days == sorted(set(days))
+    assert days[0] == date(2026, 11, 18)
+    assert days[-1] == date(2026, 12, 19)
+
+
+def test_gold_da_dates_without_a_gold_file(tmp_path: Path) -> None:
+    assert gold_da_dates(tmp_path) == []
+
+
+@pytest.mark.asyncio
+async def test_sync_from_index_fetches_only_the_given_dates(tmp_path: Path) -> None:
+    pdf_calls: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path.endswith("/price-monitoring/"):
+            return httpx.Response(200, text=INDEX_HTML)
+        pdf_calls.append(str(request.url))
+        return httpx.Response(200, content=PDF_BYTES)
+
+    settings = make_settings(tmp_path)
+    fetcher = DaPriceFetcher(settings, client=make_client(httpx.MockTransport(handler)))
+
+    results = await fetcher.sync_from_index(only=[date(2025, 12, 1)])
+
+    assert [result.doc_date for result in results] == [date(2025, 12, 1)]
+    assert results[0].status == "fetched"
+    assert len(pdf_calls) == 1

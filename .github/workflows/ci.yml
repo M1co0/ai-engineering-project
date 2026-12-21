@@ -34,3 +34,40 @@ jobs:
 
       - name: Tests
         run: uv run pytest
+
+  # The gold gate needs the source PDFs, which are not committed. This job fetches
+  # the 27 DA PDFs and 3 DTI bulletins of the gold set with the polite fetchers,
+  # then runs the full test suite and the extraction gate from ADR-003.
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PALENGKE_CRAWL_MIN_DELAY_SECONDS: "1.0"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Cache the source PDFs
+        uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: raw-pdfs-${{ hashFiles('data/gold/documents.csv') }}
+
+      - name: Fetch the gold-set DA PDFs
+        run: uv run python -m palengke.ingest.da_prices --gold
+
+      - name: Fetch the DTI SRP bulletins
+        run: uv run python -m palengke.ingest.dti_srp
+
+      - name: Extraction gate on the gold set
+        run: uv run python -m palengke.evaluate.extraction
+
+      - name: Tests against the cached PDFs
+        run: uv run pytest

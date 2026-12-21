@@ -82,6 +82,11 @@ uv run uvicorn palengke.main:app --reload --host 127.0.0.1 --port 8000
 `make check` runs the same three checks as CI. On Windows, use the `uv run` commands
 directly if `make` is not installed.
 
+CI has two jobs. `quality` runs lint, format, types and unit tests. `eval` fetches
+the 27 DA PDFs and 3 DTI bulletins of the gold set with the polite fetchers, then
+runs the extraction gate and the full test suite on them. The raw PDFs stay out of
+git and are restored from the Actions cache when the gold list does not change.
+
 | Endpoint | Purpose |
 |---|---|
 | `GET /health` | Liveness. No database call. |
@@ -95,7 +100,7 @@ tests/              pytest suite
 docs/               proposal and architecture decision records
 docs/adr/           one file per important technical decision
 infra/initdb/       Postgres bootstrap SQL
-.github/workflows/  CI: lint, format, types, tests
+.github/workflows/  CI: lint, format, types, tests, gold gate
 ```
 
 ## Roadmap
