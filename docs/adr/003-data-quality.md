@@ -49,6 +49,14 @@ Negative:
 - Extra compute in CI. Small: the gold set is 30 files and the forecast is a few
   thousand rows.
 
+## Amendment: 2026-12-21
+
+The extraction baseline in `data/gold/baseline.json` was raised from 96.90% to
+100.00% for row recall and exact accuracy (price accuracy was already 100.00%,
+tolerance stays 0.01). Cause: the parser now reads the 5-column table layout used
+on pages 1 and 3 of seven DA PDFs, which closes all 42 missing gold rows. The CI
+eval job now fetches the gold-set PDFs and applies this gate on every push.
+
 ## Alternatives considered
 
 - **No gold set, trust the LLM output.** Rejected: not measurable.

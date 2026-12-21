@@ -266,18 +266,28 @@ A gold row matches a parsed row when the page, the commodity and the third field
 
 | Metric | Definition | Result |
 |---|---|---|
-| Row recall | Gold rows with a parsed row on the same page | 96.90% (1311 of 1353) |
-| Price accuracy | Found rows with the right price | 100.00% (1311 of 1311) |
-| Exact accuracy | Gold rows found with the right price | 96.90% (1311 of 1353) |
+| Row recall | Gold rows with a parsed row on the same page | 100.00% (1353 of 1353) |
+| Price accuracy | Found rows with the right price | 100.00% (1353 of 1353) |
+| Exact accuracy | Gold rows found with the right price | 100.00% (1353 of 1353) |
 
-The 42 missing rows show one parser gap. Seven DA PDFs (2026-11-23, 24, 25, 26, 27,
-28 and 30) use a 5-column table on pages 1 and 3. The parser only accepts 3-column
-tables and skips those pages without a warning. As a result each of those files has
-262 parsed rows instead of 308. Fixing this is the next parser task.
+### The five-column layout
+
+Seven DA PDFs (2026-11-23, 24, 25, 26, 27, 28 and 30) use a 5-column table on
+pages 1 and 3. Cells 1, 2 and 3 hold the commodity name and a wrapped category
+header (`IMPORTED COMMERCIAL` then `RICE`), cell 4 holds the specification and
+cell 5 holds the price. The parser first skipped these pages, which lost 42 gold
+rows. `rows_from_tables` now accepts 3-column and 5-column tables, joins the
+wrapped header, and treats an all-caps header in cell 1 (`BEEF`) as a new
+category. Each of the seven files now parses 308 rows, and the gold set has zero
+mismatches.
 
 The file `2026-11-25.pdf` is also unusual: page 1 prints `(Wednesday, November 13,
 2026)`. The parser keeps the printed date (`doc_date = 2026-11-13`) and the file stem
 as `source_document_id`. The gold set follows the printed page content.
+
+The 5-column layout was fixed after Day 8. The committed baseline is now 100% on
+all three metrics, with the same 0.01 tolerance. `baseline.json` records the new
+numbers; the change is a measured improvement, not a lowered gate.
 
 The full per-document table and the mismatch list are in
 [reports/extraction.md](../reports/extraction.md). `tests/test_extraction_gold.py`

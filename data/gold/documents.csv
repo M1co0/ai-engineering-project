@@ -4,14 +4,14 @@ doc_id,source,file,sha256,page_count,gold_rows,notes
 2026-11-20,da,data/raw/da/2026-11-20.pdf,1073226fce46b4700f56ae0be2391f2faa9a178ab1e121094fd4b1a9b8283767,12,29,
 2026-11-21,da,data/raw/da/2026-11-21.pdf,4f1b33eacb990474f3e528b52654a24eb0c65c607675417befd5ae1a2d82a59a,12,30,
 2026-11-22,da,data/raw/da/2026-11-22.pdf,3480a3790ffa17630d6ee228d416f442870cb3f4f59a433a0ed0353854b7a989,12,30,
-2026-11-23,da,data/raw/da/2026-11-23.pdf,2cf3ecb76b68112c14273d5b2768b4c5d7fa179b002d359ae4c1c110fac6e573,12,33,5-column tables on pages 1 and 3; parser skips those pages
-2026-11-24,da,data/raw/da/2026-11-24.pdf,928b1375aab9ba807e7a50b9e8533a5da1df415fd3e07210d0c31569ef06dacb,12,33,5-column tables on pages 1 and 3; parser skips those pages
-2026-11-25,da,data/raw/da/2026-11-25.pdf,e01ac56f1d6b90fb405f2945ca8dc484487c4129c9dc714f6954899fd0711e2a,12,32,"5-column tables on pages 1 and 3; parser skips those pages; file name says 2026-11-25; page 1 prints Wednesday, November 13, 2026"
-2026-11-26,da,data/raw/da/2026-11-26.pdf,7b03726e45dea83d44227646868b7dae0a44159ea885911d6890461116404fe0,12,34,5-column tables on pages 1 and 3; parser skips those pages
-2026-11-27,da,data/raw/da/2026-11-27.pdf,177c1b7cd8ef001ec20a8c6dc79b29e652b62119fcbd09c856b11ae590993733,12,33,5-column tables on pages 1 and 3; parser skips those pages
-2026-11-28,da,data/raw/da/2026-11-28.pdf,356881c42295e06e301e622073c1719d70715618907366249c4cb7beca5c5011,12,33,5-column tables on pages 1 and 3; parser skips those pages
+2026-11-23,da,data/raw/da/2026-11-23.pdf,2cf3ecb76b68112c14273d5b2768b4c5d7fa179b002d359ae4c1c110fac6e573,12,33,5-column tables on pages 1 and 3
+2026-11-24,da,data/raw/da/2026-11-24.pdf,928b1375aab9ba807e7a50b9e8533a5da1df415fd3e07210d0c31569ef06dacb,12,33,5-column tables on pages 1 and 3
+2026-11-25,da,data/raw/da/2026-11-25.pdf,e01ac56f1d6b90fb405f2945ca8dc484487c4129c9dc714f6954899fd0711e2a,12,32,"5-column tables on pages 1 and 3; file name says 2026-11-25; page 1 prints Wednesday, November 13, 2026"
+2026-11-26,da,data/raw/da/2026-11-26.pdf,7b03726e45dea83d44227646868b7dae0a44159ea885911d6890461116404fe0,12,34,5-column tables on pages 1 and 3
+2026-11-27,da,data/raw/da/2026-11-27.pdf,177c1b7cd8ef001ec20a8c6dc79b29e652b62119fcbd09c856b11ae590993733,12,33,5-column tables on pages 1 and 3
+2026-11-28,da,data/raw/da/2026-11-28.pdf,356881c42295e06e301e622073c1719d70715618907366249c4cb7beca5c5011,12,33,5-column tables on pages 1 and 3
 2026-11-29,da,data/raw/da/2026-11-29.pdf,0a464edce8b2e2e5b528b7727e55031f7af40ded2ea9567666c6da295e1144ba,12,29,
-2026-11-30,da,data/raw/da/2026-11-30.pdf,d55c0d800a3fb5139682f20545f4686927dc77c3a15ae0b22429ddef87bd8248,12,30,5-column tables on pages 1 and 3; parser skips those pages
+2026-11-30,da,data/raw/da/2026-11-30.pdf,d55c0d800a3fb5139682f20545f4686927dc77c3a15ae0b22429ddef87bd8248,12,30,5-column tables on pages 1 and 3
 2026-12-01,da,data/raw/da/2026-12-01.pdf,728cf73cf41136503590205713d434f4733c287d630be0c81acf464c6902e45e,12,30,
 2026-12-03,da,data/raw/da/2026-12-03.pdf,7ac99d80e20b5aa2513fc4e303d3efa497d4cb9ca8a0ee77fac1548f750f8334,12,29,
 2026-12-05,da,data/raw/da/2026-12-05.pdf,04d0632d587155043fe4c70e471264f30e11da8dfd9ee7b979255ce4f89658f6,12,30,

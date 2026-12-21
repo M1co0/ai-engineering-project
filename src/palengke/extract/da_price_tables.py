@@ -123,31 +123,50 @@ def rows_from_tables(
         page_number = page_offset + table_index
         if not table:
             continue
-        if len(table[0]) != 3:
+        width = len(table[0])
+        if width not in {3, 5}:
             # Pages 2 and up repeat the "PREVAILING RETAIL" header as a one-column table.
             flat = " ".join(normalize_cell(cell) for row in table for cell in row).upper()
             if "PREVAILING" in flat or "COMMODITY" in flat:
                 saw_repeated_header = True
             elif warnings is not None:
-                warnings.append(f"page {page_number}: table with {len(table[0])} columns skipped")
+                warnings.append(f"page {page_number}: table with {width} columns skipped")
             continue
         seen_columns = True
+        previous_was_header = False
 
         for raw_row in table:
             cells = [normalize_cell(cell) for cell in raw_row]
-            if len(cells) < 3:
+            if len(cells) < width:
                 if warnings is not None:
                     warnings.append(f"page {page_number}: short row skipped: {raw_row!r}")
                 continue
-            commodity, specification, price_cell = cells[0], cells[1], cells[2]
+            if width == 5:
+                # Seven PDFs split COMMODITY over three cells: the name is in cell 1,
+                # a wrapped category piece in cell 2 or 3, the specification in cell 4
+                # and the price in cell 5.
+                commodity = cells[0]
+                wrapper = cells[1] or cells[2]
+                specification, price_cell = cells[3], cells[4]
+            else:
+                commodity, specification, price_cell = cells[0], cells[1], cells[2]
+                wrapper = ""
 
             if commodity.upper() == "COMMODITY" or price_cell.upper().startswith("PREVAILING"):
                 continue
+            if wrapper and not commodity and not specification and not price_cell:
+                # A category header that wraps onto a second row: "IMPORTED COMMERCIAL"
+                # then "RICE". Join the pieces; a header in cell 1 starts a new category.
+                category = f"{category} {wrapper}" if previous_was_header and category else wrapper
+                previous_was_header = True
+                continue
             if is_section_header(commodity, specification, price_cell):
                 category = commodity
+                previous_was_header = True
                 continue
             if not commodity and not specification:
                 continue
+            previous_was_header = False
 
             price, status = parse_price(price_cell)
             unreadable = (

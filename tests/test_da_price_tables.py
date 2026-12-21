@@ -1,4 +1,7 @@
-"""Tests for the DA price table parser."""
+"""Tests for the DA price table parser.
+
+The 5-column layout appears on pages 1 and 3 of 7 gold-set PDFs.
+"""
 
 from datetime import date
 from decimal import Decimal
@@ -38,6 +41,16 @@ TABLE = [
     ["Other Special Rice", "White Rice", "61.31"],
     ["LEGUMES", "", ""],
     ["Mungbean", "Dried,\nGreen", "1,145.04"],
+]
+
+FIVE_COLUMN_TABLE = [
+    ["COMMODITY", None, None, "SPECIFICATION", "PREVAILING RETAIL PRICE PER\nUNIT (P/UNIT)"],
+    ["", "IMPORTED COMMERCIAL", "", "", ""],
+    [None, "RICE", None, None, None],
+    ["Basmati", None, None, "", "196.00"],
+    ["Other Special Rice", None, None, "White Rice", "61.73"],
+    ["LOCAL COMMERCIAL RICE", "", "", "", ""],
+    ["Glutinous", None, None, None, "80.60"],
 ]
 
 
@@ -218,3 +231,79 @@ def test_parses_real_cached_pdf_when_available():
     assert doc.observed_count > 100
     assert all(row.price_php is None or row.price_php > 0 for row in doc.rows)
     assert "Milkfish" in " ".join(row.commodity for row in doc.rows)
+
+
+# --------------------------------------------------------------------------- #
+# Five-column layout (pages 1 and 3 of 7 gold-set PDFs)
+# --------------------------------------------------------------------------- #
+def test_five_column_table_reads_spec_and_price_and_joins_wrapped_header():
+    warnings: list[str] = []
+    rows = rows_from_tables(
+        [FIVE_COLUMN_TABLE],
+        source_document_id="2026-11-23",
+        doc_date=DOC_DATE,
+        region="NCR",
+        warnings=warnings,
+    )
+
+    assert [row.commodity for row in rows] == ["Basmati", "Other Special Rice", "Glutinous"]
+    assert [row.specification for row in rows] == [None, "White Rice", None]
+    assert [row.price_php for row in rows] == [
+        Decimal("196.00"),
+        Decimal("61.73"),
+        Decimal("80.60"),
+    ]
+    assert rows[0].category == "IMPORTED COMMERCIAL RICE"
+    assert rows[1].category == "IMPORTED COMMERCIAL RICE"
+    assert rows[2].category == "LOCAL COMMERCIAL RICE"
+    assert warnings == []
+
+
+def test_five_column_table_header_in_cell_one_starts_a_new_category():
+    table = [
+        ["COMMODITY", "", "", "SPECIFICATION", "PREVAILING RETAIL PRICE PER UNIT (P/UNIT)"],
+        ["Tilapia", "", "", "Fresh", "156.64"],
+        ["", "LIVESTOCK & POULTRY", "", "", ""],
+        ["", "PRODUCTS", "", "", ""],
+        ["BEEF", "", "", "", ""],
+        ["Brisket (Punta y Pecho), Local", "", "", "Fresh", "448.99"],
+    ]
+    rows = rows_from_tables(
+        [table],
+        source_document_id="2026-11-23",
+        doc_date=DOC_DATE,
+        region="NCR",
+        initial_category="FISHERIES AND SEAFOOD",
+    )
+
+    assert [row.commodity for row in rows] == ["Tilapia", "Brisket (Punta y Pecho), Local"]
+    assert rows[0].category == "FISHERIES AND SEAFOOD"
+    assert rows[1].category == "BEEF"
+    assert rows[1].price_php == Decimal("448.99")
+
+
+def test_five_column_table_keeps_a_missing_price():
+    table = [
+        ["COMMODITY", "", "", "SPECIFICATION", "PRICE"],
+        ["Yellow-Fin Tuna (Tambakol), Imported", "", "", "Frozen", "n/a"],
+    ]
+    rows = rows_from_tables(
+        [table],
+        source_document_id="x",
+        doc_date=DOC_DATE,
+        region="NCR",
+    )
+    assert rows[0].price_status is PriceStatus.MISSING
+    assert rows[0].price_php is None
+    assert rows[0].specification == "Frozen"
+
+
+def test_five_column_real_pdfs_parse_308_rows_when_cached():
+    cache_dir: Path = get_settings().price_cache_dir
+    paths = [cache_dir / f"{day}.pdf" for day in ("2026-11-23", "2026-11-24", "2026-11-25")]
+    if not all(path.is_file() for path in paths):
+        pytest.skip("5-column gold PDFs are not cached; run the DA fetcher first")
+    for path in paths:
+        doc = parse_pdf(path)
+        assert len(doc.rows) == 308, path.name
+        assert doc.warnings == (), path.name
