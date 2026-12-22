@@ -18,9 +18,10 @@ htmlcov/
 !.env.example
 
 # Data: raw PDFs and parquet files are never committed.
-# The hand-checked gold labels under data/gold are the one exception.
+# The hand-checked labels under data/gold and data/alerts are the one exception.
 data/*
 !data/gold/
+!data/alerts/
 *.parquet
 *.duckdb
 *.db

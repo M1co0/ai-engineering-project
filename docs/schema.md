@@ -387,7 +387,7 @@ and stores the result in `dq_runs` (one row per run) and `dq_document_scores`
 |---|---:|---|
 | Completeness | 40 | Rows found divided by the previous document's row count, capped at 1 |
 | Duplicates | 20 | Rows that repeat the same category, commodity and specification in one document |
-| Outliers | 20 | Price more than 3x the median of the same commodity, specification and unit over the prior 30 days |
+| Outliers | 20 | Price more than 3x the median of the same commodity, origin, brand, specification and unit over the prior 30 days |
 | Unit conflicts | 20 | One commodity reported in two known units (`kg`, `pc`, `liter`) on the same day |
 
 The score is `40*completeness + 20*(1-dup share) + 20*(1-outlier share) +
@@ -415,6 +415,55 @@ table as printed and is listed in the report; the check flags it, it does not
 change the value. One outlier in 34,178 priced rows costs 0.0018 points, so the
 score still rounds to 100.00. The two clean documents just under 100 are
 `2026-07-08` (203 rows against 204) and `2026-10-19` (207 against 208).
+
+## Alerts (Day 10)
+
+Code: `src/palengke/evaluate/alerts.py`. Run it after the facts build:
+`python -m palengke.evaluate.alerts --report reports/alerts.md`. The report is
+committed as [reports/alerts.md](../reports/alerts.md); the hand-check verdicts are
+in `data/alerts/handcheck.csv`.
+
+### SRP check
+
+A DA daily row joins a DTI SRP row when both share a `commodity_id`. Only the two
+salt commodities join. The DA reports loose salt per kilo, while the DTI SRP lists
+branded packs, so the SRP is converted to PHP per kilo with the printed pack size
+(`250g` is 0.25 kg) and only the bulletins in force on the document's date are used.
+A row is flagged as an SRP breach when its price per kilo is above the highest SRP
+per kilo of its commodity. Rows above the cheapest SRP per kilo are counted as a
+watch figure only, because loose salt and a branded pack are not like-for-like
+goods.
+
+| Commodity | DA rows | DA price/kg | SRP per kg | Days above cheapest | Days above dearest |
+|---|---:|---|---|---:|---:|
+| `salt_iodized` | 190 | P36.73 to P47.44 | P31.50 to P54.00 | 190 | 0 |
+| `salt_rock` | 190 | P20.00 to P24.46 | P25.00 to P47.00 | 0 | 0 |
+
+SRP breach flags: 0.
+
+### Spike alerts
+
+A series is one printed line: commodity id, origin, brand, specification and unit.
+Local and imported garlic, for example, stay apart. A day is flagged when the price
+is at least 1.3x the median of the previous 14 days of the series and above every
+price of those 14 days (a new 14-day high). The series needs at least 5 priced days
+in the window. Nearby flagged days form one event with a start, an end and a peak.
+
+On the 190 cached DA PDFs the rule gives 32 events. Every event was checked against
+its source PDF page and the daily series. A verdict of `confirmed` means the price
+is printed on the page, on the same table row as the commodity, and is a plausible
+market price. One event is rejected: on 2026-09-10 the egg row prints 200.00 per
+piece against a series of 7.84 to 8.31, treated as a source data-entry error.
+Precision: 31 of 32 = 96.88%.
+
+### Note on the Day 9 outlier key
+
+Day 10 found that the Day 9 outlier check grouped rows by commodity id,
+specification and unit, which mixed the local and imported series of the same
+commodity (`bawang` at P380/kg and P151/kg share an id and an empty specification).
+The check now keys on commodity id, origin, brand, specification and unit. The result
+on the 190 documents is unchanged: the same single outlier (the egg row above) and
+the same score of 100.00.
 
 ## Current parse result
 

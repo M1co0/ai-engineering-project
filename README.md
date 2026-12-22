@@ -8,7 +8,7 @@ scattered PDFs and statistical tables into one price warehouse, flags prices abo
 the suggested retail price, detects price spikes, forecasts the next period, and
 explains each movement with a citation to the source document.
 
-**Status:** Phase 1 (Day 9 of 15). DA PDF fetch, parse and normalise, PSA OpenSTAT monthly series in DuckDB, DTI SRP bulletins parsed with alias matching, a 30-PDF extraction gold set with an accuracy report, and the DA and DTI facts loaded into DuckDB with a data-quality score per run.
+**Status:** Phase 1 (Day 10 of 15). DA PDF fetch, parse and normalise, PSA OpenSTAT monthly series in DuckDB, DTI SRP bulletins parsed with alias matching, a 30-PDF extraction gold set with an accuracy report, the DA and DTI facts in DuckDB with a data-quality score per run, and SRP flags and price-spike alerts with 32 hand-checked events.
 
 ## The problem
 
@@ -117,7 +117,11 @@ adds the 30-PDF extraction gold set under `data/gold/` and the accuracy report i
 3 DTI SRP bulletins into DuckDB (`python -m palengke.warehouse.facts`) and scores
 the DA facts against the four ADR-003 checks
 (`python -m palengke.evaluate.quality --report reports/quality.md`); see
-[reports/quality.md](reports/quality.md) and [docs/schema.md](docs/schema.md).
+[reports/quality.md](reports/quality.md) and [docs/schema.md](docs/schema.md). Day 10
+adds the SRP check and the price-spike alerts
+(`python -m palengke.evaluate.alerts --report reports/alerts.md`): 32 spike events
+were checked against their source pages and 31 were confirmed, precision 96.88%.
+See [reports/alerts.md](reports/alerts.md).
 
 ## Disclaimer
 

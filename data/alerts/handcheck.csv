@@ -1,0 +1,33 @@
+event_id,start_doc_id,commodity,specification,unit,first_price,baseline_median,ratio,source_page,verdict,reason
+2026-06-23|sibuyas_pula|imported||Large|kg,2026-06-23,"Red Onion, Imported",Large,kg,166.67,85.00,1.96,7,confirmed,"page 7 prints 166.67 on the Red Onion, Imported Large row; one-day peak, back to 100.00 the next day"
+2026-07-05|kamatis|unspecified||15-18 pcs/kg|kg,2026-07-05,Tomato,15-18 pcs/kg,kg,104.05,72.86,1.43,6,confirmed,page 6 prints 104.05; rise to 120.00 over 4 days and the price stays near 119 after
+2026-08-11|highland_vegetables_lettuce_green_ice|unspecified|||kg,2026-08-11,Lettuce (Green Ice),,kg,231.79,167.14,1.39,6,confirmed,page 6 prints 231.79; 5 days rising to 311.03 and on to 495.00 by Aug 27
+2026-08-12|ampalaya|unspecified||4-5 pcs/kg|kg,2026-08-12,Ampalaya,4-5 pcs/kg,kg,130.43,99.59,1.31,5,confirmed,page 5 prints 130.43; 4 days rising to 158.90 and 179.55 by Aug 22
+2026-08-12|highland_vegetables_lettuce_romaine|unspecified|||kg,2026-08-12,Lettuce (Romaine),,kg,247.65,183.65,1.35,6,confirmed,"page 6 prints 247.65; 2 days rising to 256.92, higher again from Aug 15"
+2026-08-14|highland_vegetables_habichuelas_baguio_beans|local|||kg,2026-08-14,"Habichuelas/Baguio Beans, Local",,kg,170.12,125.74,1.35,6,confirmed,page 6 prints 170.12; 6 days rising to 200.98 and stays near 195 after
+2026-08-15|highland_vegetables_lettuce_romaine|unspecified|||kg,2026-08-15,Lettuce (Romaine),,kg,294.85,204.90,1.44,6,confirmed,page 6 prints 294.85; 11 days rising to 449.07
+2026-08-17|highland_vegetables_lettuce_green_ice|unspecified|||kg,2026-08-17,Lettuce (Green Ice),,kg,345.27,208.42,1.66,6,confirmed,page 6 prints 345.27; 3 days rising to 455.48
+2026-08-18|ampalaya|unspecified||4-5 pcs/kg|kg,2026-08-18,Ampalaya,4-5 pcs/kg,kg,162.89,112.32,1.45,5,confirmed,page 5 prints 162.89; 2 days rising to 170.38
+2026-08-23|highland_vegetables_lettuce_green_ice|unspecified|||kg,2026-08-23,Lettuce (Green Ice),,kg,462.61,309.68,1.49,6,confirmed,page 6 prints 462.61; continues to 467.50 and 495.00
+2026-08-30|highland_vegetables_cauliflower|imported|||kg,2026-08-30,"Cauliflower, Imported",,kg,350.00,233.33,1.50,6,confirmed,"page 6 prints 350.00; one-day peak, settles at 275.00 to 293.33"
+2026-09-02|highland_vegetables_chayote|unspecified||Medium (301-400 g)|kg,2026-09-02,Chayote,Medium (301-400 g),kg,102.99,69.22,1.49,6,confirmed,page 6 prints 102.99; 5 days rising to 115.88
+2026-09-02|pechay_baguio|unspecified|||kg,2026-09-02,Pechay Baguio,,kg,166.61,121.62,1.37,6,confirmed,page 6 prints 166.61; 11 days rising to 234.89
+2026-09-07|highland_vegetables_celery|unspecified||Medium (501-800 g)|kg,2026-09-07,Celery,Medium (501-800 g),kg,319.78,242.99,1.32,6,confirmed,"page 6 prints 319.78; 3 days rising to 365.54, 402.02 by Sep 16"
+2026-09-08|highland_vegetables_chayote|unspecified||Medium (301-400 g)|kg,2026-09-08,Chayote,Medium (301-400 g),kg,118.34,81.16,1.46,6,confirmed,page 6 prints 118.34; continues to 120.08
+2026-09-10|poultry_products_chicken_egg_white_medium|unspecified||56-60 grams/pc|pc,2026-09-10,"Chicken Egg (White, Medium)",56-60 grams/pc,pc,200.00,8.09,24.72,5,rejected,"page 5 prints 200.00 but every other day prints 7.84 to 8.31 per piece; 24.7x the median, treated as a source data-entry error"
+2026-09-12|highland_vegetables_celery|unspecified||Medium (501-800 g)|kg,2026-09-12,Celery,Medium (501-800 g),kg,368.75,282.72,1.30,6,confirmed,page 6 prints 368.75; 2 days rising to 385.49
+2026-10-13|corn_products_corn_grits_yellow_food_grade|unspecified|||kg,2026-10-13,"Corn Grits (Yellow, Food Grade)",,kg,105.00,70.00,1.50,1,confirmed,page 1 prints 105.00; two more days at 105.00 and 103.33 before 76.67
+2026-10-17|sibuyas_puti|imported||Large|kg,2026-10-17,"White Onion, Imported",Large,kg,311.00,120.00,2.59,7,confirmed,page 7 prints 311.00; stays at 231.56 to 279.62 for 8 days
+2026-10-17|sili_pula|local||Tingala|kg,2026-10-17,"Chilli (Red), Local",Tingala,kg,311.90,234.10,1.33,7,confirmed,page 7 prints 311.90; 2 days rising to 312.94 and 343.36 by Oct 20
+2026-10-18|sibuyas_puti|imported||Medium|kg,2026-10-18,"White Onion, Imported",Medium,kg,244.00,130.00,1.88,7,confirmed,page 7 prints 244.00; stays at 237.07 to 255.63 for 7 days
+2026-10-21|sibuyas_pula|imported||Medium|kg,2026-10-21,"Red Onion, Imported",Medium,kg,120.00,90.00,1.33,7,confirmed,page 7 prints 120.00; holds at 120.00 for 7 days after 90.00
+2026-11-07|fruits_strawberry|unspecified||Ripe|kg,2026-11-07,Strawberry,Ripe,kg,721.43,490.80,1.47,11,confirmed,"page 11 prints 721.43; peak of a rise from 490.80, falls back to 636.77 and 611.11"
+2026-11-10|beef_offals_honeycomb_tripe_reticulum_tuwalya|imported||Frozen; Honeycomb pattern|kg,2026-11-10,"Honeycomb Tripe (Reticulum)/Tuwalya, Imported",Frozen; Honeycomb pattern,kg,280.00,200.00,1.40,4,confirmed,page 4 prints 280.00; stays at 226.67 to 249.29 after
+"2026-11-16|corn_products_corn_grits_yellow_feed_grade_no_10|unspecified||Particle size from 1.69 mm to 2.00 mm, passed through US Sieve No. 10 but are retained in US Sieve No. 12|kg",2026-11-16,"Corn Grits (Yellow, Feed Grade) No. 10","Particle size from 1.69 mm to 2.00 mm, passed through US Sieve No. 10 but are retained in US Sieve No. 12",kg,90.00,47.00,1.91,1,confirmed,page 1 prints 90.00; one-day peak in a volatile series that runs 46.00 to 73.00
+2026-11-16|pork_rind_skin|local||Fresh or Chilled|kg,2026-11-16,"Rind/Skin, Local",Fresh or Chilled,kg,170.00,104.30,1.63,5,confirmed,"page 5 prints 170.00; series runs 83.64 to 260.00, back to 97.37 the next day"
+"2026-11-16|tamban|local||Medium, Fresh or Chilled|kg",2026-11-16,"Sardines (Tamban), Local","Medium, Fresh or Chilled",kg,290.56,212.82,1.37,2,confirmed,page 2 prints 290.56; falls back to 249.00 and 210.83
+2026-11-20|sibuyas_pula|imported||Medium (13-15 pcs/kg)|kg,2026-11-20,"Red Onion, Imported",Medium (13-15 pcs/kg),kg,130.00,100.00,1.30,10,confirmed,page 10 prints 130.00; next prints 120.00 and 115.00
+"2026-11-28|hiwas|imported||Medium, Frozen|kg",2026-11-28,"Hiwas, Imported","Medium, Frozen",kg,280.00,185.00,1.51,2,confirmed,page 2 prints 280.00; falls back to 200.00 and 177.50
+2026-11-30|buffalo_trimmings|local||Fresh or Chilled|kg,2026-11-30,"Trimmings, Local",Fresh or Chilled,kg,245.00,150.00,1.63,5,confirmed,"page 5 prints 245.00; the series alternates 150.00 and 197.50, so 245.00 is a clear one-day peak"
+2026-12-08|pork_rind_skin|local||Fresh or Chilled|kg,2026-12-08,"Rind/Skin, Local",Fresh or Chilled,kg,127.86,96.10,1.33,5,confirmed,page 5 prints 127.86; returns to 84.62 to 99.12
+2026-12-20|tambakol|imported||Frozen|kg,2026-12-20,"Yellow-Fin Tuna (Tambakol), Imported",Frozen,kg,320.00,210.00,1.52,3,confirmed,"page 3 prints 320.00; the newest day in the archive, no later days yet"
