@@ -146,6 +146,49 @@ def test_same_commodity_in_two_categories_is_not_a_duplicate(tmp_path: Path) -> 
     assert report.score == 100.0
 
 
+def test_local_and_imported_rows_of_one_commodity_do_not_share_a_median(
+    tmp_path: Path,
+) -> None:
+    settings = Settings(data_dir=tmp_path)
+
+    def garlic(day: date, origin: Origin, price: str) -> NormalizedPriceRow:
+        name = "Garlic, Native/Local" if origin is Origin.LOCAL else "Garlic, Imported"
+        return NormalizedPriceRow(
+            doc_date=day,
+            region="National Capital Region (NCR)",
+            category="SPICES",
+            commodity=name,
+            commodity_id="bawang",
+            canonical_name="Garlic",
+            origin=origin,
+            alias_matched=True,
+            price_php=Decimal(price),
+            price_status=PriceStatus.OBSERVED,
+            unit=Unit.KILOGRAM,
+            unit_basis=UnitBasis.CATEGORY,
+            source_document_id=day.isoformat(),
+            source_page=7,
+        )
+
+    write_day(
+        settings,
+        DAY_ONE,
+        (garlic(DAY_ONE, Origin.LOCAL, "100.00"), garlic(DAY_ONE, Origin.IMPORTED, "1000.00")),
+    )
+    next_day = DAY_ONE + timedelta(days=1)
+    write_day(
+        settings,
+        next_day,
+        (garlic(next_day, Origin.LOCAL, "500.00"), garlic(next_day, Origin.IMPORTED, "1000.00")),
+    )
+
+    report = run_quality(settings)
+
+    assert report.outlier_rows == 1
+    assert report.outliers[0].commodity == "Garlic, Native/Local"
+    assert report.outliers[0].median_php == Decimal("100.00")
+
+
 def test_price_above_three_times_the_30_day_median_is_an_outlier(tmp_path: Path) -> None:
     settings = Settings(data_dir=tmp_path)
     write_day(settings, DAY_ONE, base_rows())

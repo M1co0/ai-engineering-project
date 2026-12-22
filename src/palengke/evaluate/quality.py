@@ -7,7 +7,7 @@ Every run reads the DA facts from DuckDB and checks four things:
 * **Duplicates** (20 points): rows that repeat the same category, commodity and
   specification inside one document.
 * **Outliers** (20 points): prices more than 3x the 30-day median of the same
-  commodity, specification and unit.
+  commodity, origin, brand, specification and unit.
 * **Unit conflicts** (20 points): one commodity reported in two known units on
   the same day.
 
@@ -55,8 +55,20 @@ class DaFact:
     commodity: str
     specification: str
     commodity_id: str
+    origin: str
+    brand: str
     price_php: Decimal | None
     unit: str
+    source_page: int
+
+
+def series_key(row: DaFact) -> tuple[str, str, str, str, str]:
+    """Identify one printed line across days: commodity, origin, brand, spec and unit.
+
+    Local and imported garlic, for example, share a commodity id and an empty
+    specification but they are two different series with very different prices.
+    """
+    return (row.commodity_id, row.origin, row.brand, row.specification, row.unit)
 
 
 @dataclass(frozen=True, slots=True)
@@ -200,7 +212,8 @@ def load_da_facts(settings: Settings) -> list[DaFact]:
             rows = con.execute(
                 """
                 SELECT source_document_id, doc_date, COALESCE(category, ''), commodity,
-                       COALESCE(specification, ''), commodity_id, price_php, unit
+                       COALESCE(specification, ''), commodity_id, origin,
+                       COALESCE(brand, ''), price_php, unit, source_page
                 FROM da_price_facts
                 ORDER BY source_document_id, row_index
                 """
@@ -216,8 +229,11 @@ def load_da_facts(settings: Settings) -> list[DaFact]:
             commodity=row[3],
             specification=row[4],
             commodity_id=row[5],
-            price_php=row[6],
-            unit=row[7],
+            origin=row[6],
+            brand=row[7],
+            price_php=row[8],
+            unit=row[9],
+            source_page=row[10],
         )
         for row in rows
     ]
@@ -254,7 +270,7 @@ def check_documents(facts: Sequence[DaFact]) -> tuple[list[DocumentQuality], lis
 
     scores: list[DocumentQuality] = []
     outliers: list[OutlierRow] = []
-    history: dict[tuple[str, str, str], list[tuple[date, Decimal]]] = defaultdict(list)
+    history: dict[tuple[str, str, str, str, str], list[tuple[date, Decimal]]] = defaultdict(list)
     previous_rows = 0
 
     for doc_id in sorted(grouped):
@@ -272,7 +288,7 @@ def check_documents(facts: Sequence[DaFact]) -> tuple[list[DocumentQuality], lis
         for row in priced:
             if row.unit == Unit.UNKNOWN.value or row.price_php is None:
                 continue
-            key = (row.commodity_id, row.specification, row.unit)
+            key = series_key(row)
             prior = [price for day, price in history[key] if window_start <= day < doc_date]
             if not prior:
                 continue
@@ -316,8 +332,7 @@ def check_documents(facts: Sequence[DaFact]) -> tuple[list[DocumentQuality], lis
         for row in priced:
             if row.unit == Unit.UNKNOWN.value or row.price_php is None:
                 continue
-            key = (row.commodity_id, row.specification, row.unit)
-            history[key].append((doc_date, row.price_php))
+            history[series_key(row)].append((doc_date, row.price_php))
 
     return scores, outliers
 
