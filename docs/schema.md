@@ -465,6 +465,41 @@ The check now keys on commodity id, origin, brand, specification and unit. The r
 on the 190 documents is unchanged: the same single outlier (the egg row above) and
 the same score of 100.00.
 
+## Forecast and backtest (Day 11)
+
+Code: `src/palengke/evaluate/forecast.py`. Run it after the PSA ingest:
+`python -m palengke.evaluate.forecast --report reports/forecast.md`.
+
+It scores the one-month-ahead forecast of the 8 PSA monthly series (national,
+geolocation `00`, 2015-01 to 2021-01, 73 priced months each) per ADR-002. The PSA
+tables print no value for 2021-02 to 2021-12, so those months are left out.
+
+| Item | Value |
+|---|---|
+| Horizon | 1 month ahead |
+| Backtest | Rolling origin: train on every row with target month at or before the origin, forecast the next month, roll forward |
+| Origins | 49 (target months 2017-01 to 2021-01) |
+| Forecasts | 392 (8 commodities x 49 origins) |
+| Baseline | Seasonal naive with recent level: `price[t-12] * price[t-1] / price[t-13]` |
+| Model | LightGBM on lags 1, 2, 3 and 12, year-over-year ratio, 3- and 6-month rolling means, month sine and cosine, one-hot commodity id; 300 trees, 7 leaves, learning rate 0.05, seed 42 |
+| Metrics | WAPE (sum of absolute errors / sum of actuals) and MAPE, per commodity and pooled |
+
+Result: baseline WAPE 7.13% (MAPE 6.52%), LightGBM WAPE 6.19% (MAPE 5.65%).
+The model ships. Per commodity the model is better on 4 of 8 (`ampalaya`, `cabbage`,
+`carrots`, `garlic`) and worse on 4 (`corn_yellow`, `eggplant`,
+`rice_regular_milled`, `rice_well_milled`). The full table is in
+[reports/forecast.md](../reports/forecast.md).
+
+Committed files under `data/forecast/`:
+
+- `series.csv`: the observed monthly series (585 rows including the header). It lets
+the forecast gate run in CI without the warehouse or the network.
+- `baseline.json`: the shipped WAPE (6.19%) and the tolerance (0.02) for the gate.
+
+`python -m palengke.evaluate.forecast --check` applies the gate against the
+warehouse: the shipped WAPE must not be more than 0.02 above the committed value.
+`--write-series` and `--write-baseline` regenerate the two committed files.
+
 ## Current parse result
 
 Sample of five cached PDFs, 2026-12-09 to 2026-12-13, each 12 pages:

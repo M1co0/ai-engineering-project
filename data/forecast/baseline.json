@@ -1,0 +1,14 @@
+{
+  "day": 11,
+  "metric": "wape",
+  "shipped": "model",
+  "geolocation": "00",
+  "horizon_months": 1,
+  "origins": 49,
+  "forecasts": 392,
+  "baseline_wape": 0.0713,
+  "model_wape": 0.0619,
+  "shipped_wape": 0.0619,
+  "tolerance": 0.02,
+  "note": "Committed baseline for the forecast gate (ADR-002, ADR-003). The shipped WAPE must not get worse than shipped_wape by more than tolerance. Change these numbers only with an ADR amendment."
+}

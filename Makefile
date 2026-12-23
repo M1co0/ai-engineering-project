@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help install dev lint fmt typecheck test check fetch parse normalize psa srp srp-parse facts gold gold-check quality alerts up down logs
+.PHONY: help install dev lint fmt typecheck test check fetch parse normalize psa srp srp-parse facts gold gold-check quality alerts forecast forecast-check up down logs
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "%-12s %s\n", $$1, $$2}'
@@ -54,6 +54,12 @@ quality: ## Score the DA daily facts and write the data-quality report
 
 alerts: ## Run the SRP check and the price-spike alerts, then write the report
 	uv run python -m palengke.evaluate.alerts --report reports/alerts.md
+
+forecast: ## Backtest the one-month forecast and write the forecast report
+	uv run python -m palengke.evaluate.forecast --report reports/forecast.md
+
+forecast-check: ## Apply the forecast WAPE gate against the committed baseline
+	uv run python -m palengke.evaluate.forecast --check
 
 check: lint typecheck test ## Run every check that CI runs
 

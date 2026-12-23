@@ -8,7 +8,7 @@ scattered PDFs and statistical tables into one price warehouse, flags prices abo
 the suggested retail price, detects price spikes, forecasts the next period, and
 explains each movement with a citation to the source document.
 
-**Status:** Phase 1 (Day 10 of 15). DA PDF fetch, parse and normalise, PSA OpenSTAT monthly series in DuckDB, DTI SRP bulletins parsed with alias matching, a 30-PDF extraction gold set with an accuracy report, the DA and DTI facts in DuckDB with a data-quality score per run, and SRP flags and price-spike alerts with 32 hand-checked events.
+**Status:** Phase 1 (Day 11 of 15). DA PDF fetch, parse and normalise, PSA OpenSTAT monthly series in DuckDB, DTI SRP bulletins parsed with alias matching, a 30-PDF extraction gold set with an accuracy report, the DA and DTI facts in DuckDB with a data-quality score per run, SRP flags and price-spike alerts with 32 hand-checked events, and a rolling-origin forecast backtest that compares a seasonal-naive baseline with LightGBM.
 
 ## The problem
 
@@ -82,7 +82,8 @@ uv run uvicorn palengke.main:app --reload --host 127.0.0.1 --port 8000
 `make check` runs the same three checks as CI. On Windows, use the `uv run` commands
 directly if `make` is not installed.
 
-CI has two jobs. `quality` runs lint, format, types and unit tests. `eval` fetches
+CI has two jobs. `quality` runs lint, format, types, unit tests and the forecast WAPE
+gate on the committed monthly series. `eval` fetches
 the 27 DA PDFs and 3 DTI bulletins of the gold set with the polite fetchers, then
 runs the extraction gate and the full test suite on them. The raw PDFs stay out of
 git and are restored from the Actions cache when the gold list does not change.
@@ -121,7 +122,11 @@ the DA facts against the four ADR-003 checks
 adds the SRP check and the price-spike alerts
 (`python -m palengke.evaluate.alerts --report reports/alerts.md`): 32 spike events
 were checked against their source pages and 31 were confirmed, precision 96.88%.
-See [reports/alerts.md](reports/alerts.md).
+See [reports/alerts.md](reports/alerts.md). Day 11 backtests the one-month-ahead
+forecast of the 8 PSA monthly series over 49 rolling origins
+(`python -m palengke.evaluate.forecast --report reports/forecast.md`): the
+seasonal-naive baseline has WAPE 7.13% and LightGBM 6.19%, so the model ships.
+See [reports/forecast.md](reports/forecast.md).
 
 ## Disclaimer
 
