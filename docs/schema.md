@@ -500,6 +500,41 @@ the forecast gate run in CI without the warehouse or the network.
 warehouse: the shipped WAPE must not be more than 0.02 above the committed value.
 `--write-series` and `--write-baseline` regenerate the two committed files.
 
+## Pipeline runs (Day 12)
+
+Code: `src/palengke/pipeline/graph.py`. Run it with
+`python -m palengke.pipeline run` (add `--skip-fetch` to use the local cache).
+One LangGraph `StateGraph` runs seven steps in order, each a wrapper around the
+existing command of that step:
+
+| Step | Calls | What it reports |
+|---|---|---|
+| `ingest_da` | `palengke.ingest.da_prices --limit 7` | `exit_code` |
+| `ingest_dti` | `palengke.ingest.dti_srp` | `exit_code` |
+| `ingest_psa` | `palengke.ingest.psa_openstat --since 2015` | `exit_code` |
+| `build_facts` | `build_price_facts` | DA documents and rows, SRP bulletins and rows |
+| `check_quality` | `run_quality` + `save_run` | `dq_run_id`, documents, rows, `score` |
+| `run_alerts` | `run_alerts` | `srp_flags`, `spike_events`, `checked`, `confirmed`, `precision` |
+| `run_forecast` | `load_monthly_series` + `run_backtest` | `shipped`, `shipped_wape`, `baseline_wape`, `origins`, `forecasts` |
+
+### Checkpoint and resume (ADR-004)
+
+State is `run_id`, `steps` (one record per step) and `completed`. After each
+step LangGraph saves the state with `SqliteSaver` to
+`data/checkpoints/pipeline.sqlite` (gitignored), under thread id = run id.
+
+- A step that raises stops the run with exit code 1 and prints the step name.
+- `python -m palengke.pipeline run --run-id <id>` resumes at that step. Finished
+  steps stay in the checkpoint and are not called again.
+- A finished run id does nothing; the command prints that the run is complete.
+- A new run id runs every step again. The steps are idempotent (cached fetch,
+  row replace, new quality run), so a rerun does not duplicate price rows.
+- `python -m palengke.pipeline status --run-id <id>` shows the saved state, with
+  `pending` for steps that did not run yet.
+
+`tests/test_pipeline.py` covers the resume and rerun behaviour with fake steps
+and a temporary SQLite file, so it runs in CI without network or warehouse.
+
 ## Current parse result
 
 Sample of five cached PDFs, 2026-12-09 to 2026-12-13, each 12 pages:

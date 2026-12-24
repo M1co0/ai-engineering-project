@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help install dev lint fmt typecheck test check fetch parse normalize psa srp srp-parse facts gold gold-check quality alerts forecast forecast-check up down logs
+.PHONY: help install dev lint fmt typecheck test check fetch parse normalize psa srp srp-parse facts gold gold-check quality alerts forecast forecast-check pipeline pipeline-status up down logs
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "%-12s %s\n", $$1, $$2}'
@@ -60,6 +60,12 @@ forecast: ## Backtest the one-month forecast and write the forecast report
 
 forecast-check: ## Apply the forecast WAPE gate against the committed baseline
 	uv run python -m palengke.evaluate.forecast --check
+
+pipeline: ## Run the resumable LangGraph pipeline (fetch, facts, quality, alerts, forecast)
+	uv run python -m palengke.pipeline run
+
+pipeline-status: ## Show the saved state of a pipeline run (RUN_ID=...)
+	uv run python -m palengke.pipeline status --run-id $(RUN_ID)
 
 check: lint typecheck test ## Run every check that CI runs
 

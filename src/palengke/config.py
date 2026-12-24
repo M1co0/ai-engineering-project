@@ -59,6 +59,11 @@ class Settings(BaseSettings):
         """DuckDB file that holds the price warehouse."""
         return self.data_dir / "palengke.duckdb"
 
+    @property
+    def checkpoint_path(self) -> Path:
+        """SQLite file that holds the LangGraph pipeline checkpoints."""
+        return self.data_dir / "checkpoints" / "pipeline.sqlite"
+
 
 @lru_cache
 def get_settings() -> Settings:

@@ -8,7 +8,7 @@ scattered PDFs and statistical tables into one price warehouse, flags prices abo
 the suggested retail price, detects price spikes, forecasts the next period, and
 explains each movement with a citation to the source document.
 
-**Status:** Phase 1 (Day 11 of 15). DA PDF fetch, parse and normalise, PSA OpenSTAT monthly series in DuckDB, DTI SRP bulletins parsed with alias matching, a 30-PDF extraction gold set with an accuracy report, the DA and DTI facts in DuckDB with a data-quality score per run, SRP flags and price-spike alerts with 32 hand-checked events, and a rolling-origin forecast backtest that compares a seasonal-naive baseline with LightGBM.
+**Status:** Phase 1 (Day 12 of 15). DA PDF fetch, parse and normalise, PSA OpenSTAT monthly series in DuckDB, DTI SRP bulletins parsed with alias matching, a 30-PDF extraction gold set with an accuracy report, the DA and DTI facts in DuckDB with a data-quality score per run, SRP flags and price-spike alerts with 32 hand-checked events, a rolling-origin forecast backtest that compares a seasonal-naive baseline with LightGBM, and a resumable LangGraph pipeline over the whole run.
 
 ## The problem
 
@@ -126,7 +126,10 @@ See [reports/alerts.md](reports/alerts.md). Day 11 backtests the one-month-ahead
 forecast of the 8 PSA monthly series over 49 rolling origins
 (`python -m palengke.evaluate.forecast --report reports/forecast.md`): the
 seasonal-naive baseline has WAPE 7.13% and LightGBM 6.19%, so the model ships.
-See [reports/forecast.md](reports/forecast.md).
+See [reports/forecast.md](reports/forecast.md). Day 12 puts the fetch, facts,
+quality, alerts and forecast steps in one LangGraph graph with a SQLite checkpoint
+(`python -m palengke.pipeline run`). A failed run resumes on the same `--run-id`
+and does not repeat finished steps; see [docs/adr/004-pipeline-checkpoints.md](docs/adr/004-pipeline-checkpoints.md).
 
 ## Disclaimer
 
