@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help install dev lint fmt typecheck test check fetch parse normalize psa srp srp-parse facts gold gold-check quality alerts forecast forecast-check pipeline pipeline-status up down logs
+.PHONY: help install dev lint fmt typecheck test check fetch parse normalize psa srp srp-parse facts gold gold-check quality alerts forecast forecast-check pipeline pipeline-status rag explain explain-ask up down logs
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "%-12s %s\n", $$1, $$2}'
@@ -66,6 +66,15 @@ pipeline: ## Run the resumable LangGraph pipeline (fetch, facts, quality, alerts
 
 pipeline-status: ## Show the saved state of a pipeline run (RUN_ID=...)
 	uv run python -m palengke.pipeline status --run-id $(RUN_ID)
+
+rag: ## Fetch missing RAG sources and rebuild the committed corpus
+	uv run python -m palengke.explain.rag build
+
+explain: ## Answer the 10 sample questions and write reports/explain.md
+	uv run python -m palengke.explain.rag report --report reports/explain.md
+
+explain-ask: ## Ask one question with citations (QUESTION="...")
+	uv run python -m palengke.explain.rag ask "$(QUESTION)"
 
 check: lint typecheck test ## Run every check that CI runs
 

@@ -64,6 +64,21 @@ class Settings(BaseSettings):
         """SQLite file that holds the LangGraph pipeline checkpoints."""
         return self.data_dir / "checkpoints" / "pipeline.sqlite"
 
+    @property
+    def rag_cache_dir(self) -> Path:
+        """Folder for the cached RA 7581 and DA advisory source files."""
+        return self.data_dir / "raw" / "rag"
+
+    @property
+    def rag_corpus_path(self) -> Path:
+        """Committed JSON Lines file that holds the RAG corpus chunks."""
+        return self.data_dir / "rag" / "corpus.jsonl"
+
+    @property
+    def rag_questions_path(self) -> Path:
+        """Committed JSON file that holds the sample explanation questions."""
+        return self.data_dir / "rag" / "questions.json"
+
 
 @lru_cache
 def get_settings() -> Settings:

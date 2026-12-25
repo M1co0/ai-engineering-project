@@ -51,6 +51,8 @@ class FakeStore:
             return {"srp_flags": 0, "spike_events": 32, "precision": 96.88}
         if name == "run_forecast":
             return {"shipped": "model", "shipped_wape": 6.19}
+        if name == "explain":
+            return {"questions": 10, "answered": 10, "grounded": 100.0}
         return {"exit_code": 0}
 
 
@@ -114,7 +116,12 @@ def test_resume_continues_from_the_failed_step(tmp_path: Path) -> None:
     assert store.calls["run_alerts"] == 2
     assert store.calls["run_forecast"] == 1
     # Event log: steps up to the failure, then the failed step again and the rest.
-    assert store.events == [*STEP_ORDER[:-1], "run_alerts", "run_forecast"]
+    assert store.events == [
+        *STEP_ORDER[:6],
+        "run_alerts",
+        "run_forecast",
+        "explain",
+    ]
 
 
 def test_completed_run_is_not_executed_again(tmp_path: Path) -> None:

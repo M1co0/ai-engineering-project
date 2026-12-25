@@ -504,8 +504,9 @@ warehouse: the shipped WAPE must not be more than 0.02 above the committed value
 
 Code: `src/palengke/pipeline/graph.py`. Run it with
 `python -m palengke.pipeline run` (add `--skip-fetch` to use the local cache).
-One LangGraph `StateGraph` runs seven steps in order, each a wrapper around the
-existing command of that step:
+One LangGraph `StateGraph` runs eight steps in order, each a wrapper around the
+existing command of that step (the `explain` step runs the ten sample questions
+from Day 13 and does not need the network):
 
 | Step | Calls | What it reports |
 |---|---|---|
@@ -516,6 +517,7 @@ existing command of that step:
 | `check_quality` | `run_quality` + `save_run` | `dq_run_id`, documents, rows, `score` |
 | `run_alerts` | `run_alerts` | `srp_flags`, `spike_events`, `checked`, `confirmed`, `precision` |
 | `run_forecast` | `load_monthly_series` + `run_backtest` | `shipped`, `shipped_wape`, `baseline_wape`, `origins`, `forecasts` |
+| `explain` | `rag.answer_samples` (committed corpus, no network) | `questions`, `answered`, `grounded` |
 
 ### Checkpoint and resume (ADR-004)
 
@@ -534,6 +536,81 @@ step LangGraph saves the state with `SqliteSaver` to
 
 `tests/test_pipeline.py` covers the resume and rerun behaviour with fake steps
 and a temporary SQLite file, so it runs in CI without network or warehouse.
+
+## Explanations (Day 13)
+
+Code: `src/palengke/explain/rag.py`. Build the corpus with
+`python -m palengke.explain.rag build`, ask one question with
+`python -m palengke.explain.rag ask "<question>"`, and write the report with
+`python -m palengke.explain.rag report --report reports/explain.md`. The report
+is committed as [reports/explain.md](../reports/explain.md). See
+[docs/adr/005-rag-explanations.md](adr/005-rag-explanations.md) for why the
+retrieval is lexical.
+
+### Corpus
+
+The corpus is `data/rag/corpus.jsonl` (committed, JSON Lines, one chunk per
+line). Raw sources are cached under `data/raw/rag` and `data/raw/dti`. The
+corpus has 8 documents and 109 chunks:
+
+| Source | Type | Chunks |
+|---|---|---:|
+| Republic Act No. 7581 (Price Act), LawPhil text | `statute` | 24 |
+| Four DA news advisories (2020-11-27, 2026-05-17, 2026-05-19, 2026-12-16) | `da_advisory` | 4 |
+| Three DTI SRP bulletins | `dti_srp_bulletin` | 81 |
+
+A DTI bulletin gives one validity chunk (effective dates, row and category
+counts) and one chunk per SRP category, built from the parsed SRP rows, not from
+the PDF text. Each chunk has these fields:
+
+| Field | Example | Notes |
+|---|---|---|
+| `chunk_id` | `ra7581-s16` | Stable id |
+| `label` | `RA 7581, Sec. 16` | Unique citation label used in answer markers |
+| `source_id` | `ra7581`, `da-advisory-2026-05-19`, `dti-srp-2026-05-11` | Source document |
+| `source_kind` | `statute`, `da_advisory`, `dti_srp_bulletin` | Document family |
+| `title` | `Republic Act No. 7581 (Price Act)` | Display title |
+| `locator` | `Sec. 16`, `Article`, `p.1, Canned Sardines in Tomato Sauce` | Place inside the source |
+| `url` | `https://lawphil.net/...` | Public source link |
+| `text` | the passage | One section, one advisory article, or one SRP category |
+
+### Retrieval and answers
+
+- Retrieval is Okapi BM25 (`Bm25Index`, k1 1.5, b 0.75) over lowercase words and
+  numbers, a stopword list and a light suffix stemmer. The top 5 chunks go to
+  answer selection.
+- Sentence selection scores each sentence of those chunks by the summed IDF of
+  the question terms it contains. A `What is ...?` question gives a 1.5x bonus
+  to a sentence with a definition cue (`which is`, `means`, `is defined as`,
+  `refers to`) and then quotes only that sentence.
+- An answer is 1 or 2 sentences, each a verbatim sentence from a chunk and
+  followed by `[label]`. The second sentence must come from another chunk and
+  score at least 60% of the first.
+- A question with no matching chunk is refused with `The corpus has no passage
+  that answers this question.`
+- `check_grounding` verifies that every marker resolves to a corpus chunk, the
+  chunk id matches the label, the sentence is inside that chunk, and the chunk has
+  a URL.
+
+### Result on the 10 sample questions
+
+Questions are in `data/rag/questions.json`. Each has an `expected_chunk`.
+
+| Metric | Value |
+|---|---:|
+| Sample questions | 10 |
+| Answered with a citation | 10 |
+| Cite the expected source chunk | 10 |
+| Grounded answer sentences | 100.00% (15 of 15) |
+
+The 10 questions cover 5 RA 7581 sections (Sec. 3, 5, 6, 7, 16), 3 DA
+advisories, and 2 DTI SRP chunks (one item price, one validity line). See the
+full answers and citations in [reports/explain.md](../reports/explain.md).
+
+Known limits: BM25 matches words, not meaning; a paraphrased question with no
+shared word will not find the passage. Answers are quoted from the source, so a
+statute answer can be long. This is general information from public documents,
+not legal advice.
 
 ## Current parse result
 

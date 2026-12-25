@@ -31,6 +31,12 @@ database server. The pipeline must run with zero cost and no Docker.
   `SqliteSaver` for the Postgres checkpointer in `open_saver`; the graph and the
   step code do not change.
 
+## Amendment (Day 13)
+
+An eighth step, `explain`, appends the cited answers for the ten sample questions
+(`palengke.explain.rag`). It reads the committed corpus and does not use the
+network. The graph, checkpoint and resume behaviour do not change.
+
 ## Consequences
 
 Positive:

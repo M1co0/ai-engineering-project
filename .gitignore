@@ -18,12 +18,14 @@ htmlcov/
 !.env.example
 
 # Data: raw PDFs and parquet files are never committed.
-# The hand-checked labels under data/gold and data/alerts and the small committed
-# forecast inputs under data/forecast are the one exception.
+# The hand-checked labels under data/gold and data/alerts, the small committed
+# forecast inputs under data/forecast and the RAG corpus under data/rag are the
+# exceptions.
 data/*
 !data/gold/
 !data/alerts/
 !data/forecast/
+!data/rag/
 *.parquet
 *.duckdb
 *.db

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "q01",
+    "question": "Which agency implements the Price Act for agricultural crops, fish and fresh meat?",
+    "expected_chunk": "ra7581-s3"
+  },
+  {
+    "id": "q02",
+    "question": "What is hoarding under the Price Act?",
+    "expected_chunk": "ra7581-s5"
+  },
+  {
+    "id": "q03",
+    "question": "When are prices automatically frozen under the Price Act?",
+    "expected_chunk": "ra7581-s6"
+  },
+  {
+    "id": "q04",
+    "question": "When may the President impose a price ceiling?",
+    "expected_chunk": "ra7581-s7"
+  },
+  {
+    "id": "q05",
+    "question": "What is the penalty for violating a price ceiling?",
+    "expected_chunk": "ra7581-s16"
+  },
+  {
+    "id": "q06",
+    "question": "What did the DA say about the P53 per kilo SRP for local rice?",
+    "expected_chunk": "da-advisory-2026-05-19"
+  },
+  {
+    "id": "q07",
+    "question": "What did the DA warn rice retailers about the price ceiling on imported rice?",
+    "expected_chunk": "da-advisory-2026-05-17"
+  },
+  {
+    "id": "q08",
+    "question": "What should families do to prepare for Noche Buena prices according to the DA?",
+    "expected_chunk": "da-advisory-2026-12-16"
+  },
+  {
+    "id": "q09",
+    "question": "What is the SRP for Atami Regular Lid 155g?",
+    "expected_chunk": "dti-srp-2026-05-11-canned_sardines"
+  },
+  {
+    "id": "q10",
+    "question": "What are the validity dates of the 11 May 2026 DTI SRP bulletin?",
+    "expected_chunk": "dti-srp-2026-05-11-validity"
+  }
+]

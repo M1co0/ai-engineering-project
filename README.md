@@ -8,7 +8,7 @@ scattered PDFs and statistical tables into one price warehouse, flags prices abo
 the suggested retail price, detects price spikes, forecasts the next period, and
 explains each movement with a citation to the source document.
 
-**Status:** Phase 1 (Day 12 of 15). DA PDF fetch, parse and normalise, PSA OpenSTAT monthly series in DuckDB, DTI SRP bulletins parsed with alias matching, a 30-PDF extraction gold set with an accuracy report, the DA and DTI facts in DuckDB with a data-quality score per run, SRP flags and price-spike alerts with 32 hand-checked events, a rolling-origin forecast backtest that compares a seasonal-naive baseline with LightGBM, and a resumable LangGraph pipeline over the whole run.
+**Status:** Phase 1 (Day 13 of 15). DA PDF fetch, parse and normalise, PSA OpenSTAT monthly series in DuckDB, DTI SRP bulletins parsed with alias matching, a 30-PDF extraction gold set with an accuracy report, the DA and DTI facts in DuckDB with a data-quality score per run, SRP flags and price-spike alerts with 32 hand-checked events, a rolling-origin forecast backtest that compares a seasonal-naive baseline with LightGBM, a resumable LangGraph pipeline over the whole run, and cited answers over RA 7581 and DA/DTI advisories for 10 sample questions (groundedness 100%, 15 of 15 answer sentences).
 
 ## The problem
 
@@ -129,7 +129,8 @@ seasonal-naive baseline has WAPE 7.13% and LightGBM 6.19%, so the model ships.
 See [reports/forecast.md](reports/forecast.md). Day 12 puts the fetch, facts,
 quality, alerts and forecast steps in one LangGraph graph with a SQLite checkpoint
 (`python -m palengke.pipeline run`). A failed run resumes on the same `--run-id`
-and does not repeat finished steps; see [docs/adr/004-pipeline-checkpoints.md](docs/adr/004-pipeline-checkpoints.md).
+and does not repeat finished steps; see [docs/adr/004-pipeline-checkpoints.md](docs/adr/004-pipeline-checkpoints.md). Day 13 adds the explanation layer over 8 public documents (RA 7581, four DA advisories and three DTI SRP bulletins, 109 chunks) with BM25 retrieval and extractive answers that carry a citation on every sentence
+(`python -m palengke.explain.rag ask "..."` or `report --report reports/explain.md`). All 10 sample questions get a cited answer that resolves to the expected chunk; see [reports/explain.md](reports/explain.md) and [docs/adr/005-rag-explanations.md](docs/adr/005-rag-explanations.md).
 
 ## Disclaimer
 

@@ -3,7 +3,7 @@
 The graph is one straight line of steps:
 
     ingest_da -> ingest_dti -> ingest_psa -> build_facts -> check_quality
-              -> run_alerts -> run_forecast
+              -> run_alerts -> run_forecast -> explain
 
 Every step calls the same code as its own command line tool. Each finished step
 is saved to a SQLite checkpoint file (ADR-004). When a step raises, the run stops
@@ -34,6 +34,7 @@ from langgraph.graph import END, START, StateGraph
 
 from palengke.config import Settings, get_settings
 from palengke.evaluate import alerts, forecast, quality
+from palengke.explain import rag
 from palengke.ingest import da_prices, dti_srp, psa_openstat
 from palengke.warehouse.facts import build_price_facts
 
@@ -49,6 +50,7 @@ STEP_ORDER: tuple[str, ...] = (
     "check_quality",
     "run_alerts",
     "run_forecast",
+    "explain",
 )
 """The steps of the graph, in order."""
 
@@ -84,6 +86,7 @@ class PipelineSteps:
     check_quality: Callable[[], StepResult]
     run_alerts: Callable[[], StepResult]
     run_forecast: Callable[[], StepResult]
+    explain: Callable[[], StepResult]
 
 
 class PipelineStepError(RuntimeError):
@@ -105,6 +108,7 @@ def step_functions(steps: PipelineSteps) -> dict[str, Callable[[], StepResult]]:
         "check_quality": steps.check_quality,
         "run_alerts": steps.run_alerts,
         "run_forecast": steps.run_forecast,
+        "explain": steps.explain,
     }
 
 
@@ -176,6 +180,15 @@ def default_steps(settings: Settings, options: PipelineOptions) -> PipelineSteps
             "forecasts": result.forecast_count,
         }
 
+    def explain() -> StepResult:
+        _, results = rag.answer_samples(settings)
+        summary = rag.sample_summary(results)
+        return {
+            "questions": summary["questions"],
+            "answered": summary["answered"],
+            "grounded": summary["grounded"],
+        }
+
     return PipelineSteps(
         ingest_da=ingest_da,
         ingest_dti=ingest_dti,
@@ -184,6 +197,7 @@ def default_steps(settings: Settings, options: PipelineOptions) -> PipelineSteps
         check_quality=check_quality,
         run_alerts=run_alerts,
         run_forecast=run_forecast,
+        explain=explain,
     )
 
 
