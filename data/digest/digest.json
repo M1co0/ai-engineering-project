@@ -1,0 +1,917 @@
+{
+  "day": 14,
+  "week_start": "2026-12-14",
+  "week_end": "2026-12-20",
+  "week_days": [
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20"
+  ],
+  "previous_days": [
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13"
+  ],
+  "generated_at": "2026-12-26T12:43:02+00:00",
+  "documents_in_week": 7,
+  "claims": [
+    {
+      "claim_id": "c01",
+      "kind": "price_up",
+      "commodity_id": "highland_vegetables_lettuce_romaine",
+      "text_en": "Lettuce (Romaine), Local (kg) rose 6.8% week on week, from P156.54 to P167.13 on average across DA daily prices.",
+      "text_tl": "Umakyat ng 6.8% ang presyo ng Lettuce (Romaine), Local (kg) kumpara sa nakaraang linggo: P156.54 naging P167.13 (average ng araw-araw na presyo ng DA).",
+      "value": {
+        "week_avg": "167.13",
+        "prev_avg": "156.54",
+        "change_pct": "6.77",
+        "unit": "kg"
+      },
+      "evidence": [
+        {
+          "doc_id": "2026-12-14",
+          "doc_date": "2026-12-14",
+          "source_page": 10,
+          "commodity": "Lettuce (Romaine), Local",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "156.07"
+        },
+        {
+          "doc_id": "2026-12-15",
+          "doc_date": "2026-12-15",
+          "source_page": 10,
+          "commodity": "Lettuce (Romaine), Local",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "167.57"
+        },
+        {
+          "doc_id": "2026-12-16",
+          "doc_date": "2026-12-16",
+          "source_page": 10,
+          "commodity": "Lettuce (Romaine), Local",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "157.87"
+        },
+        {
+          "doc_id": "2026-12-17",
+          "doc_date": "2026-12-17",
+          "source_page": 10,
+          "commodity": "Lettuce (Romaine), Local",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "171.57"
+        },
+        {
+          "doc_id": "2026-12-18",
+          "doc_date": "2026-12-18",
+          "source_page": 10,
+          "commodity": "Lettuce (Romaine), Local",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "170.19"
+        },
+        {
+          "doc_id": "2026-12-19",
+          "doc_date": "2026-12-19",
+          "source_page": 10,
+          "commodity": "Lettuce (Romaine), Local",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "173.73"
+        },
+        {
+          "doc_id": "2026-12-20",
+          "doc_date": "2026-12-20",
+          "source_page": 10,
+          "commodity": "Lettuce (Romaine), Local",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "172.88"
+        },
+        {
+          "doc_id": "2026-12-07",
+          "doc_date": "2026-12-07",
+          "source_page": 10,
+          "commodity": "Lettuce (Romaine), Local",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "147.31"
+        },
+        {
+          "doc_id": "2026-12-08",
+          "doc_date": "2026-12-08",
+          "source_page": 10,
+          "commodity": "Lettuce (Romaine), Local",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "158.97"
+        },
+        {
+          "doc_id": "2026-12-09",
+          "doc_date": "2026-12-09",
+          "source_page": 10,
+          "commodity": "Lettuce (Romaine), Local",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "145.27"
+        },
+        {
+          "doc_id": "2026-12-10",
+          "doc_date": "2026-12-10",
+          "source_page": 10,
+          "commodity": "Lettuce (Romaine), Local",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "153.77"
+        },
+        {
+          "doc_id": "2026-12-11",
+          "doc_date": "2026-12-11",
+          "source_page": 10,
+          "commodity": "Lettuce (Romaine), Local",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "158.20"
+        },
+        {
+          "doc_id": "2026-12-12",
+          "doc_date": "2026-12-12",
+          "source_page": 10,
+          "commodity": "Lettuce (Romaine), Local",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "163.73"
+        },
+        {
+          "doc_id": "2026-12-13",
+          "doc_date": "2026-12-13",
+          "source_page": 10,
+          "commodity": "Lettuce (Romaine), Local",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "168.52"
+        }
+      ]
+    },
+    {
+      "claim_id": "c02",
+      "kind": "price_up",
+      "commodity_id": "lowland_vegetables_cucumber",
+      "text_en": "Cucumber, Native/Local (kg) rose 6.8% week on week, from P81.53 to P87.05 on average across DA daily prices.",
+      "text_tl": "Umakyat ng 6.8% ang presyo ng Cucumber, Native/Local (kg) kumpara sa nakaraang linggo: P81.53 naging P87.05 (average ng araw-araw na presyo ng DA).",
+      "value": {
+        "week_avg": "87.05",
+        "prev_avg": "81.53",
+        "change_pct": "6.77",
+        "unit": "kg"
+      },
+      "evidence": [
+        {
+          "doc_id": "2026-12-14",
+          "doc_date": "2026-12-14",
+          "source_page": 9,
+          "commodity": "Cucumber, Native/Local",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "84.88"
+        },
+        {
+          "doc_id": "2026-12-15",
+          "doc_date": "2026-12-15",
+          "source_page": 9,
+          "commodity": "Cucumber, Native/Local",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "89.08"
+        },
+        {
+          "doc_id": "2026-12-16",
+          "doc_date": "2026-12-16",
+          "source_page": 9,
+          "commodity": "Cucumber, Native/Local",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "78.91"
+        },
+        {
+          "doc_id": "2026-12-17",
+          "doc_date": "2026-12-17",
+          "source_page": 9,
+          "commodity": "Cucumber, Native/Local",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "83.95"
+        },
+        {
+          "doc_id": "2026-12-18",
+          "doc_date": "2026-12-18",
+          "source_page": 9,
+          "commodity": "Cucumber, Native/Local",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "89.55"
+        },
+        {
+          "doc_id": "2026-12-19",
+          "doc_date": "2026-12-19",
+          "source_page": 9,
+          "commodity": "Cucumber, Native/Local",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "91.96"
+        },
+        {
+          "doc_id": "2026-12-20",
+          "doc_date": "2026-12-20",
+          "source_page": 9,
+          "commodity": "Cucumber, Native/Local",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "91.03"
+        },
+        {
+          "doc_id": "2026-12-07",
+          "doc_date": "2026-12-07",
+          "source_page": 9,
+          "commodity": "Cucumber, Native/Local",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "81.90"
+        },
+        {
+          "doc_id": "2026-12-08",
+          "doc_date": "2026-12-08",
+          "source_page": 9,
+          "commodity": "Cucumber, Native/Local",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "77.42"
+        },
+        {
+          "doc_id": "2026-12-09",
+          "doc_date": "2026-12-09",
+          "source_page": 9,
+          "commodity": "Cucumber, Native/Local",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "80.97"
+        },
+        {
+          "doc_id": "2026-12-10",
+          "doc_date": "2026-12-10",
+          "source_page": 9,
+          "commodity": "Cucumber, Native/Local",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "81.07"
+        },
+        {
+          "doc_id": "2026-12-11",
+          "doc_date": "2026-12-11",
+          "source_page": 9,
+          "commodity": "Cucumber, Native/Local",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "80.86"
+        },
+        {
+          "doc_id": "2026-12-12",
+          "doc_date": "2026-12-12",
+          "source_page": 9,
+          "commodity": "Cucumber, Native/Local",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "83.17"
+        },
+        {
+          "doc_id": "2026-12-13",
+          "doc_date": "2026-12-13",
+          "source_page": 9,
+          "commodity": "Cucumber, Native/Local",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "85.34"
+        }
+      ]
+    },
+    {
+      "claim_id": "c03",
+      "kind": "price_up",
+      "commodity_id": "spices_tiger_chillies",
+      "text_en": "Tiger Chillies, Imported (kg) rose 6.6% week on week, from P343.89 to P366.67 on average across DA daily prices.",
+      "text_tl": "Umakyat ng 6.6% ang presyo ng Tiger Chillies, Imported (kg) kumpara sa nakaraang linggo: P343.89 naging P366.67 (average ng araw-araw na presyo ng DA).",
+      "value": {
+        "week_avg": "366.67",
+        "prev_avg": "343.89",
+        "change_pct": "6.62",
+        "unit": "kg"
+      },
+      "evidence": [
+        {
+          "doc_id": "2026-12-14",
+          "doc_date": "2026-12-14",
+          "source_page": 10,
+          "commodity": "Tiger Chillies, Imported",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "350.00"
+        },
+        {
+          "doc_id": "2026-12-16",
+          "doc_date": "2026-12-16",
+          "source_page": 10,
+          "commodity": "Tiger Chillies, Imported",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "350.00"
+        },
+        {
+          "doc_id": "2026-12-18",
+          "doc_date": "2026-12-18",
+          "source_page": 10,
+          "commodity": "Tiger Chillies, Imported",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "400.00"
+        },
+        {
+          "doc_id": "2026-12-07",
+          "doc_date": "2026-12-07",
+          "source_page": 10,
+          "commodity": "Tiger Chillies, Imported",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "345.00"
+        },
+        {
+          "doc_id": "2026-12-09",
+          "doc_date": "2026-12-09",
+          "source_page": 10,
+          "commodity": "Tiger Chillies, Imported",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "336.67"
+        },
+        {
+          "doc_id": "2026-12-11",
+          "doc_date": "2026-12-11",
+          "source_page": 10,
+          "commodity": "Tiger Chillies, Imported",
+          "specification": "",
+          "unit": "kg",
+          "price_php": "350.00"
+        }
+      ]
+    },
+    {
+      "claim_id": "c04",
+      "kind": "price_down",
+      "commodity_id": "kamatis",
+      "text_en": "Tomato (kg) fell 7.8% week on week, from P84.69 to P78.12 on average across DA daily prices.",
+      "text_tl": "Bumaba ng 7.8% ang presyo ng Tomato (kg) kumpara sa nakaraang linggo: P84.69 naging P78.12 (average ng araw-araw na presyo ng DA).",
+      "value": {
+        "week_avg": "78.12",
+        "prev_avg": "84.69",
+        "change_pct": "-7.76",
+        "unit": "kg"
+      },
+      "evidence": [
+        {
+          "doc_id": "2026-12-14",
+          "doc_date": "2026-12-14",
+          "source_page": 9,
+          "commodity": "Tomato",
+          "specification": "Ripe, 15-18 pcs/kg",
+          "unit": "kg",
+          "price_php": "79.75"
+        },
+        {
+          "doc_id": "2026-12-15",
+          "doc_date": "2026-12-15",
+          "source_page": 9,
+          "commodity": "Tomato",
+          "specification": "Ripe, 15-18 pcs/kg",
+          "unit": "kg",
+          "price_php": "81.70"
+        },
+        {
+          "doc_id": "2026-12-16",
+          "doc_date": "2026-12-16",
+          "source_page": 9,
+          "commodity": "Tomato",
+          "specification": "Ripe, 15-18 pcs/kg",
+          "unit": "kg",
+          "price_php": "76.93"
+        },
+        {
+          "doc_id": "2026-12-17",
+          "doc_date": "2026-12-17",
+          "source_page": 9,
+          "commodity": "Tomato",
+          "specification": "Ripe, 15-18 pcs/kg",
+          "unit": "kg",
+          "price_php": "76.13"
+        },
+        {
+          "doc_id": "2026-12-18",
+          "doc_date": "2026-12-18",
+          "source_page": 9,
+          "commodity": "Tomato",
+          "specification": "Ripe, 15-18 pcs/kg",
+          "unit": "kg",
+          "price_php": "77.75"
+        },
+        {
+          "doc_id": "2026-12-19",
+          "doc_date": "2026-12-19",
+          "source_page": 9,
+          "commodity": "Tomato",
+          "specification": "Ripe, 15-18 pcs/kg",
+          "unit": "kg",
+          "price_php": "78.19"
+        },
+        {
+          "doc_id": "2026-12-20",
+          "doc_date": "2026-12-20",
+          "source_page": 9,
+          "commodity": "Tomato",
+          "specification": "Ripe, 15-18 pcs/kg",
+          "unit": "kg",
+          "price_php": "76.41"
+        },
+        {
+          "doc_id": "2026-12-07",
+          "doc_date": "2026-12-07",
+          "source_page": 9,
+          "commodity": "Tomato",
+          "specification": "Ripe, 15-18 pcs/kg",
+          "unit": "kg",
+          "price_php": "88.07"
+        },
+        {
+          "doc_id": "2026-12-08",
+          "doc_date": "2026-12-08",
+          "source_page": 9,
+          "commodity": "Tomato",
+          "specification": "Ripe, 15-18 pcs/kg",
+          "unit": "kg",
+          "price_php": "85.38"
+        },
+        {
+          "doc_id": "2026-12-09",
+          "doc_date": "2026-12-09",
+          "source_page": 9,
+          "commodity": "Tomato",
+          "specification": "Ripe, 15-18 pcs/kg",
+          "unit": "kg",
+          "price_php": "83.41"
+        },
+        {
+          "doc_id": "2026-12-10",
+          "doc_date": "2026-12-10",
+          "source_page": 9,
+          "commodity": "Tomato",
+          "specification": "Ripe, 15-18 pcs/kg",
+          "unit": "kg",
+          "price_php": "83.59"
+        },
+        {
+          "doc_id": "2026-12-11",
+          "doc_date": "2026-12-11",
+          "source_page": 9,
+          "commodity": "Tomato",
+          "specification": "Ripe, 15-18 pcs/kg",
+          "unit": "kg",
+          "price_php": "83.92"
+        },
+        {
+          "doc_id": "2026-12-12",
+          "doc_date": "2026-12-12",
+          "source_page": 9,
+          "commodity": "Tomato",
+          "specification": "Ripe, 15-18 pcs/kg",
+          "unit": "kg",
+          "price_php": "84.78"
+        },
+        {
+          "doc_id": "2026-12-13",
+          "doc_date": "2026-12-13",
+          "source_page": 9,
+          "commodity": "Tomato",
+          "specification": "Ripe, 15-18 pcs/kg",
+          "unit": "kg",
+          "price_php": "83.68"
+        }
+      ]
+    },
+    {
+      "claim_id": "c05",
+      "kind": "price_down",
+      "commodity_id": "pork_boston_shoulder_paypay",
+      "text_en": "Boston Shoulder (Paypay), Local (kg) fell 7.5% week on week, from P293.55 to P271.44 on average across DA daily prices.",
+      "text_tl": "Bumaba ng 7.5% ang presyo ng Boston Shoulder (Paypay), Local (kg) kumpara sa nakaraang linggo: P293.55 naging P271.44 (average ng araw-araw na presyo ng DA).",
+      "value": {
+        "week_avg": "271.44",
+        "prev_avg": "293.55",
+        "change_pct": "-7.53",
+        "unit": "kg"
+      },
+      "evidence": [
+        {
+          "doc_id": "2026-12-14",
+          "doc_date": "2026-12-14",
+          "source_page": 5,
+          "commodity": "Boston Shoulder (Paypay), Local",
+          "specification": "Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "315.16"
+        },
+        {
+          "doc_id": "2026-12-14",
+          "doc_date": "2026-12-14",
+          "source_page": 5,
+          "commodity": "Boston Shoulder (Paypay), Imported",
+          "specification": "Frozen",
+          "unit": "kg",
+          "price_php": "230.00"
+        },
+        {
+          "doc_id": "2026-12-15",
+          "doc_date": "2026-12-15",
+          "source_page": 5,
+          "commodity": "Boston Shoulder (Paypay), Local",
+          "specification": "Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "312.92"
+        },
+        {
+          "doc_id": "2026-12-15",
+          "doc_date": "2026-12-15",
+          "source_page": 5,
+          "commodity": "Boston Shoulder (Paypay), Imported",
+          "specification": "Frozen",
+          "unit": "kg",
+          "price_php": "230.00"
+        },
+        {
+          "doc_id": "2026-12-16",
+          "doc_date": "2026-12-16",
+          "source_page": 5,
+          "commodity": "Boston Shoulder (Paypay), Local",
+          "specification": "Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "315.16"
+        },
+        {
+          "doc_id": "2026-12-16",
+          "doc_date": "2026-12-16",
+          "source_page": 5,
+          "commodity": "Boston Shoulder (Paypay), Imported",
+          "specification": "Frozen",
+          "unit": "kg",
+          "price_php": "230.00"
+        },
+        {
+          "doc_id": "2026-12-17",
+          "doc_date": "2026-12-17",
+          "source_page": 5,
+          "commodity": "Boston Shoulder (Paypay), Local",
+          "specification": "Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "316.36"
+        },
+        {
+          "doc_id": "2026-12-17",
+          "doc_date": "2026-12-17",
+          "source_page": 5,
+          "commodity": "Boston Shoulder (Paypay), Imported",
+          "specification": "Frozen",
+          "unit": "kg",
+          "price_php": "230.00"
+        },
+        {
+          "doc_id": "2026-12-18",
+          "doc_date": "2026-12-18",
+          "source_page": 5,
+          "commodity": "Boston Shoulder (Paypay), Local",
+          "specification": "Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "312.69"
+        },
+        {
+          "doc_id": "2026-12-18",
+          "doc_date": "2026-12-18",
+          "source_page": 5,
+          "commodity": "Boston Shoulder (Paypay), Imported",
+          "specification": "Frozen",
+          "unit": "kg",
+          "price_php": "230.00"
+        },
+        {
+          "doc_id": "2026-12-19",
+          "doc_date": "2026-12-19",
+          "source_page": 5,
+          "commodity": "Boston Shoulder (Paypay), Local",
+          "specification": "Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "308.95"
+        },
+        {
+          "doc_id": "2026-12-19",
+          "doc_date": "2026-12-19",
+          "source_page": 5,
+          "commodity": "Boston Shoulder (Paypay), Imported",
+          "specification": "Frozen",
+          "unit": "kg",
+          "price_php": "230.00"
+        },
+        {
+          "doc_id": "2026-12-20",
+          "doc_date": "2026-12-20",
+          "source_page": 5,
+          "commodity": "Boston Shoulder (Paypay), Local",
+          "specification": "Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "308.95"
+        },
+        {
+          "doc_id": "2026-12-20",
+          "doc_date": "2026-12-20",
+          "source_page": 5,
+          "commodity": "Boston Shoulder (Paypay), Imported",
+          "specification": "Frozen",
+          "unit": "kg",
+          "price_php": "230.00"
+        },
+        {
+          "doc_id": "2026-12-07",
+          "doc_date": "2026-12-07",
+          "source_page": 5,
+          "commodity": "Boston Shoulder (Paypay), Local",
+          "specification": "Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "315.16"
+        },
+        {
+          "doc_id": "2026-12-07",
+          "doc_date": "2026-12-07",
+          "source_page": 5,
+          "commodity": "Boston Shoulder (Paypay), Imported",
+          "specification": "Frozen",
+          "unit": "kg",
+          "price_php": "226.67"
+        },
+        {
+          "doc_id": "2026-12-08",
+          "doc_date": "2026-12-08",
+          "source_page": 5,
+          "commodity": "Boston Shoulder (Paypay), Local",
+          "specification": "Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "315.91"
+        },
+        {
+          "doc_id": "2026-12-08",
+          "doc_date": "2026-12-08",
+          "source_page": 5,
+          "commodity": "Boston Shoulder (Paypay), Imported",
+          "specification": "Frozen",
+          "unit": "kg",
+          "price_php": "230.00"
+        },
+        {
+          "doc_id": "2026-12-09",
+          "doc_date": "2026-12-09",
+          "source_page": 5,
+          "commodity": "Boston Shoulder (Paypay), Local",
+          "specification": "Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "315.16"
+        },
+        {
+          "doc_id": "2026-12-09",
+          "doc_date": "2026-12-09",
+          "source_page": 5,
+          "commodity": "Boston Shoulder (Paypay), Imported",
+          "specification": "Frozen",
+          "unit": "kg",
+          "price_php": "226.67"
+        },
+        {
+          "doc_id": "2026-12-10",
+          "doc_date": "2026-12-10",
+          "source_page": 5,
+          "commodity": "Boston Shoulder (Paypay), Local",
+          "specification": "Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "312.86"
+        },
+        {
+          "doc_id": "2026-12-11",
+          "doc_date": "2026-12-11",
+          "source_page": 5,
+          "commodity": "Boston Shoulder (Paypay), Local",
+          "specification": "Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "312.17"
+        },
+        {
+          "doc_id": "2026-12-12",
+          "doc_date": "2026-12-12",
+          "source_page": 5,
+          "commodity": "Boston Shoulder (Paypay), Local",
+          "specification": "Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "307.50"
+        },
+        {
+          "doc_id": "2026-12-13",
+          "doc_date": "2026-12-13",
+          "source_page": 5,
+          "commodity": "Boston Shoulder (Paypay), Local",
+          "specification": "Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "307.50"
+        }
+      ]
+    },
+    {
+      "claim_id": "c06",
+      "kind": "price_down",
+      "commodity_id": "cream_dory",
+      "text_en": "Cream Dory (Pangasius) Fillet (kg) fell 7.4% week on week, from P169.94 to P157.36 on average across DA daily prices.",
+      "text_tl": "Bumaba ng 7.4% ang presyo ng Cream Dory (Pangasius) Fillet (kg) kumpara sa nakaraang linggo: P169.94 naging P157.36 (average ng araw-araw na presyo ng DA).",
+      "value": {
+        "week_avg": "157.36",
+        "prev_avg": "169.94",
+        "change_pct": "-7.40",
+        "unit": "kg"
+      },
+      "evidence": [
+        {
+          "doc_id": "2026-12-14",
+          "doc_date": "2026-12-14",
+          "source_page": 2,
+          "commodity": "Cream Dory (Pangasius) Fillet",
+          "specification": "Frozen, Fillet",
+          "unit": "kg",
+          "price_php": "159.33"
+        },
+        {
+          "doc_id": "2026-12-15",
+          "doc_date": "2026-12-15",
+          "source_page": 2,
+          "commodity": "Cream Dory (Pangasius) Fillet",
+          "specification": "Frozen, Fillet",
+          "unit": "kg",
+          "price_php": "150.00"
+        },
+        {
+          "doc_id": "2026-12-16",
+          "doc_date": "2026-12-16",
+          "source_page": 2,
+          "commodity": "Cream Dory (Pangasius) Fillet",
+          "specification": "Frozen, Fillet",
+          "unit": "kg",
+          "price_php": "157.69"
+        },
+        {
+          "doc_id": "2026-12-17",
+          "doc_date": "2026-12-17",
+          "source_page": 2,
+          "commodity": "Cream Dory (Pangasius) Fillet",
+          "specification": "Frozen, Fillet",
+          "unit": "kg",
+          "price_php": "158.75"
+        },
+        {
+          "doc_id": "2026-12-18",
+          "doc_date": "2026-12-18",
+          "source_page": 2,
+          "commodity": "Cream Dory (Pangasius) Fillet",
+          "specification": "Frozen, Fillet",
+          "unit": "kg",
+          "price_php": "156.36"
+        },
+        {
+          "doc_id": "2026-12-19",
+          "doc_date": "2026-12-19",
+          "source_page": 2,
+          "commodity": "Cream Dory (Pangasius) Fillet",
+          "specification": "Frozen, Fillet",
+          "unit": "kg",
+          "price_php": "160.91"
+        },
+        {
+          "doc_id": "2026-12-20",
+          "doc_date": "2026-12-20",
+          "source_page": 2,
+          "commodity": "Cream Dory (Pangasius) Fillet",
+          "specification": "Frozen, Fillet",
+          "unit": "kg",
+          "price_php": "158.46"
+        },
+        {
+          "doc_id": "2026-12-07",
+          "doc_date": "2026-12-07",
+          "source_page": 2,
+          "commodity": "Cream Dory (Pangasius) Fillet",
+          "specification": "Frozen, Fillet",
+          "unit": "kg",
+          "price_php": "154.62"
+        },
+        {
+          "doc_id": "2026-12-08",
+          "doc_date": "2026-12-08",
+          "source_page": 2,
+          "commodity": "Cream Dory (Pangasius) Fillet",
+          "specification": "Frozen, Fillet",
+          "unit": "kg",
+          "price_php": "167.14"
+        },
+        {
+          "doc_id": "2026-12-09",
+          "doc_date": "2026-12-09",
+          "source_page": 2,
+          "commodity": "Cream Dory (Pangasius) Fillet",
+          "specification": "Frozen, Fillet",
+          "unit": "kg",
+          "price_php": "151.25"
+        },
+        {
+          "doc_id": "2026-12-10",
+          "doc_date": "2026-12-10",
+          "source_page": 2,
+          "commodity": "Cream Dory (Pangasius) Fillet",
+          "specification": "Frozen, Fillet",
+          "unit": "kg",
+          "price_php": "178.57"
+        },
+        {
+          "doc_id": "2026-12-11",
+          "doc_date": "2026-12-11",
+          "source_page": 2,
+          "commodity": "Cream Dory (Pangasius) Fillet",
+          "specification": "Frozen, Fillet",
+          "unit": "kg",
+          "price_php": "170.00"
+        },
+        {
+          "doc_id": "2026-12-12",
+          "doc_date": "2026-12-12",
+          "source_page": 2,
+          "commodity": "Cream Dory (Pangasius) Fillet",
+          "specification": "Frozen, Fillet",
+          "unit": "kg",
+          "price_php": "184.00"
+        },
+        {
+          "doc_id": "2026-12-13",
+          "doc_date": "2026-12-13",
+          "source_page": 2,
+          "commodity": "Cream Dory (Pangasius) Fillet",
+          "specification": "Frozen, Fillet",
+          "unit": "kg",
+          "price_php": "184.00"
+        }
+      ]
+    },
+    {
+      "claim_id": "c07",
+      "kind": "spike",
+      "commodity_id": "tambakol",
+      "text_en": "DA flagged Yellow-Fin Tuna (Tambakol), Imported, Frozen (kg) at P320.00 on 2026-12-20, 1.52x the 14-day median of P210.00.",
+      "text_tl": "May mataas na presyo ang DA para sa Yellow-Fin Tuna (Tambakol), Imported, Frozen (kg) sa 2026-12-20: P320.00, 1.52x ng median ng nakaraang 14 araw.",
+      "value": {
+        "doc_id": "2026-12-20",
+        "commodity": "Yellow-Fin Tuna (Tambakol), Imported",
+        "unit": "kg",
+        "first_price": "320.00",
+        "ratio": "1.52"
+      },
+      "evidence": [
+        {
+          "doc_id": "2026-12-20",
+          "doc_date": "2026-12-20",
+          "source_page": 3,
+          "commodity": "Yellow-Fin Tuna (Tambakol), Imported",
+          "specification": "Frozen",
+          "unit": "kg",
+          "price_php": "320.00"
+        }
+      ]
+    }
+  ],
+  "sms": "Palengke Dec 14-20: Lettuce (Romaine) +6.8%, Tomato -7.8%, 1 spike alert. DA data, not official."
+}

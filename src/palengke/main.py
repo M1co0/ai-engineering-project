@@ -1,10 +1,12 @@
 """FastAPI application entry point."""
 
 from fastapi import FastAPI, Request
+from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel
 
 from palengke import __version__
 from palengke.config import Settings, get_settings
+from palengke.metrics import collect_metrics, render_prometheus
 
 
 class HealthResponse(BaseModel):
@@ -45,6 +47,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             name=active.app_name,
             version=__version__,
             environment=active.environment,
+        )
+
+    @app.get("/metrics", response_class=PlainTextResponse, tags=["meta"])
+    def metrics(request: Request) -> PlainTextResponse:
+        """Prometheus gauges: digest freshness, groundedness, DQ score and forecast WAPE."""
+        active: Settings = request.app.state.settings
+        return PlainTextResponse(
+            render_prometheus(collect_metrics(active)),
+            media_type="text/plain; version=0.0.4; charset=utf-8",
         )
 
     return app

@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help install dev lint fmt typecheck test check fetch parse normalize psa srp srp-parse facts gold gold-check quality alerts forecast forecast-check pipeline pipeline-status rag explain explain-ask up down logs
+.PHONY: help install dev lint fmt typecheck test check fetch parse normalize psa srp srp-parse facts gold gold-check quality alerts forecast forecast-check pipeline pipeline-status rag explain explain-ask digest digest-check metrics up down logs
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "%-12s %s\n", $$1, $$2}'
@@ -75,6 +75,15 @@ explain: ## Answer the 10 sample questions and write reports/explain.md
 
 explain-ask: ## Ask one question with citations (QUESTION="...")
 	uv run python -m palengke.explain.rag ask "$(QUESTION)"
+
+digest: ## Build the weekly digest (EN, TL, SMS), write data/digest/digest.json and reports/digest.md
+	uv run python -m palengke.digest.weekly --write-digest data/digest/digest.json --report reports/digest.md
+
+digest-check: ## Apply the groundedness gate to the committed weekly digest
+	uv run python -m palengke.digest.weekly --check
+
+metrics: ## Print the Prometheus metrics
+	uv run python -m palengke.metrics
 
 check: lint typecheck test ## Run every check that CI runs
 

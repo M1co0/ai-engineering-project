@@ -26,9 +26,15 @@ data/*
 !data/alerts/
 !data/forecast/
 !data/rag/
+!data/digest/
 *.parquet
 *.duckdb
 *.db
+
+# Next.js dashboard
+dashboard/node_modules/
+dashboard/.next/
+dashboard/out/
 
 # Chat attachments from the agent client
 .cloud-attachments/

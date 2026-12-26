@@ -79,6 +79,11 @@ class Settings(BaseSettings):
         """Committed JSON file that holds the sample explanation questions."""
         return self.data_dir / "rag" / "questions.json"
 
+    @property
+    def digest_path(self) -> Path:
+        """Committed JSON file that holds the weekly digest and its evidence."""
+        return self.data_dir / "digest" / "digest.json"
+
 
 @lru_cache
 def get_settings() -> Settings:

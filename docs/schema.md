@@ -612,6 +612,78 @@ shared word will not find the passage. Answers are quoted from the source, so a
 statute answer can be long. This is general information from public documents,
 not legal advice.
 
+## Weekly digest and metrics (Day 14)
+
+Code: `src/palengke/digest/weekly.py` and `src/palengke/metrics.py`.
+
+- `python -m palengke.digest.weekly --write-digest data/digest/digest.json
+  --report reports/digest.md` builds the digest from the warehouse and writes
+  the committed JSON and [reports/digest.md](../reports/digest.md).
+- `python -m palengke.digest.weekly --check` applies the groundedness gate to
+  `data/digest/digest.json`. It needs no warehouse and no network.
+- `python -m palengke.metrics` prints the Prometheus metrics; the API serves the
+  same text at `GET /metrics`.
+- `cd dashboard && npm install && npm run dev` starts the Next.js dashboard on
+  `http://127.0.0.1:3000`; `npm run build` makes a static build.
+
+### Digest file
+
+A week is the last 7 DA price editions in `da_price_facts`, compared with the
+7 editions before it (2026-12-14 to 2026-12-20 against 2026-12-07 to
+2026-12-13 in the committed file). `data/digest/digest.json` holds:
+
+| Field | Notes |
+|---|---|
+| `week_start`, `week_end`, `week_days` | The 7 edition dates of the digest week |
+| `previous_days` | The 7 edition dates before that |
+| `generated_at` | UTC time the digest was built |
+| `documents_in_week` | 7 |
+| `claims` | 7 claims: 3 price up, 3 price down, 1 spike alert |
+| `sms` | The 160-character SMS form |
+
+Each claim has `claim_id` (`c01`...), `kind` (`price_up`, `price_down`,
+`spike`), `commodity_id`, `text_en`, `text_tl`, `value` and `evidence`.
+`evidence` is the list of source rows: `doc_id`, `doc_date`, `source_page`,
+`commodity`, `specification`, `unit`, `price_php`.
+
+- A price claim compares the mean of the daily average prices of each week
+  (per commodity id and unit, at least 3 priced days in both weeks).
+- A spike claim uses the Day 10 spike rule and covers events that start in the
+  week (Yellow-Fin Tuna (Tambakol), Imported on 2026-12-20 in the committed
+  file).
+- English and Tagalog come from fixed templates. The Tagalog text is not yet
+  reviewed by a bilingual speaker.
+
+### Groundedness gate (ADR-003, ADR-006)
+
+The gate fails when a claim has no source row, a row lacks a document id, a
+page of 1 or more or a price above 0, a price claim does not match both weekly
+averages recomputed from its rows, or a spike claim has no row that repeats the
+flagged price. The committed digest has 7 of 7 claims with a source row and
+0 gate failures. The CI `quality` job runs
+`uv run python -m palengke.digest.weekly --check`.
+
+### Prometheus metrics
+
+`GET /metrics` returns the Prometheus text format (gauges only):
+
+| Metric | Meaning | Source |
+|---|---|---|
+| `palengke_digest_freshness_hours` | Hours from the latest DA edition date to the digest update time | `data/digest/digest.json` |
+| `palengke_digest_claims_total` | Claims in the digest | same |
+| `palengke_digest_claims_with_source` | Claims with at least one source row | same |
+| `palengke_digest_grounded` | 1 when the gate passes, else 0 | same |
+| `palengke_data_quality_score` | Latest DQ score (0-100) | DuckDB `dq_runs` |
+| `palengke_forecast_shipped_wape` | Shipped forecast WAPE (fraction) | `data/forecast/baseline.json` |
+
+Missing files leave their metric out, so the endpoint works on a fresh checkout.
+
+### Dashboard
+
+`dashboard/` is a Next.js 15 app. It reads the committed digest JSON at build
+time and shows the stat cards, the English digest, the Tagalog draft, the SMS
+form and the claim-to-source table, with the disclaimer and the DA attribution.
+
 ## Current parse result
 
 Sample of five cached PDFs, 2026-12-09 to 2026-12-13, each 12 pages:

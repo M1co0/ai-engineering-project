@@ -1,0 +1,15 @@
+{
+  "name": "palengke-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p 3000",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1 -p 3000"
+  },
+  "dependencies": {
+    "next": "15.5.31",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  }
+}
