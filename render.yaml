@@ -1,0 +1,13 @@
+# Render Blueprint for the Palengke API (free plan, Docker image).
+# Deploy: push this file, then in Render choose New -> Blueprint and pick this repo.
+services:
+  - type: web
+    name: palengke-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: PALENGKE_ENVIRONMENT
+        value: production

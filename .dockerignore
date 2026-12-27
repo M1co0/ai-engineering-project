@@ -1,0 +1,17 @@
+.git
+.github
+.venv
+.ruff_cache
+.pytest_cache
+.pyright
+dashboard
+data/raw
+data/palengke.duckdb
+data/checkpoints
+data/gold
+data/alerts
+data/rag
+tests
+docs
+reports
+*.parquet

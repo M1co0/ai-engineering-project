@@ -1,0 +1,21 @@
+# Fly.io config for the Palengke API. Change `app` to a name you own.
+# Deploy: fly launch --no-deploy (once, to pick the name), then fly deploy.
+app = "palengke-api"
+primary_region = "sin"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[http_service.checks]]
+  interval = "30s"
+  timeout = "5s"
+  grace_period = "5s"
+  method = "GET"
+  path = "/health"

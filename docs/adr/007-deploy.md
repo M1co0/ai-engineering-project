@@ -1,0 +1,44 @@
+# ADR-007: Deploy the dashboard as a static site and the API as one container
+
+Status: accepted (Day 15). Date: 2026-12-27.
+
+## Context
+
+Day 15 needs a public URL, a demo video and a final README. The project must
+stay at zero cost and keep the source PDFs and the DuckDB warehouse out of
+public hosting. The dashboard reads only the committed `data/digest/digest.json`.
+The API has no required database: `/`, `/health`, `/version` and `/metrics` work
+from the committed digest and forecast files.
+
+## Decision
+
+- **Dashboard: GitHub Pages, static export.** `next.config.mjs` sets
+  `output: "export"`. `next build` writes `dashboard/out/` (HTML, CSS, JS).
+  `.github/workflows/pages.yml` builds it with
+  `NEXT_PUBLIC_BASE_PATH=/ai-engineering-project` and publishes it with
+  `actions/deploy-pages`. The page reads the digest at build time, so a change
+  to `data/digest/digest.json` triggers a new deploy. No server and no account
+  beyond the repository are needed. One-time setup: in the repository, set
+  Settings -> Pages -> Build and deployment -> Source to "GitHub Actions".
+- **API: one Docker image, run on Fly.io or Render.** The root `Dockerfile`
+  installs the OpenMP runtime (`libgomp1`, needed by LightGBM), the project
+  with `uv sync --frozen --no-dev`, and starts uvicorn on
+  port 8080. `fly.toml` and `render.yaml` hold the free-tier settings and the
+  `/health` check. The image copies `data/digest` and `data/forecast`, not the
+  warehouse, so the data-quality gauge is left out on the host. Both configs
+  need the user's own account and app name.
+- **API root.** `GET /` returns the name, version, description, disclaimer and
+  the endpoint list, so the disclaimer is in the API itself (PROPOSAL section 11).
+- **Postgres + Neon.** The brief names Neon as the managed Postgres target. The
+  deployed API does not use Postgres, so this ADR does not wire Neon in. It stays
+  the target if the LangGraph checkpoints or the RAG corpus move off local files.
+
+## Limits
+
+- The dashboard shows the digest of the last commit. It does not fetch new data
+  on its own; a scheduled pipeline run is not set up.
+- The API image was built and run locally with Docker Desktop: `/`, `/health`,
+  `/version` and `/metrics` each returned 200. The API was not deployed to a
+  host. The static export was built and checked locally.
+- No secret is stored in the repository. Hosting tokens stay in the user's
+  account or in GitHub Secrets.

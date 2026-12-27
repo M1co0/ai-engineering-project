@@ -24,6 +24,24 @@ class VersionResponse(BaseModel):
     environment: str
 
 
+class RootResponse(BaseModel):
+    """Service description, disclaimer and endpoint list."""
+
+    name: str
+    version: str
+    description: str
+    disclaimer: str
+    endpoints: dict[str, str]
+
+
+DISCLAIMER = (
+    "Palengke is an independent, non-commercial research project. It is not an "
+    "official service of the Department of Agriculture, the Department of Trade "
+    "and Industry or the Philippine Statistics Authority, and it is not affiliated "
+    "with them. Prices may be delayed, incomplete or wrong."
+)
+
+
 def create_app(settings: Settings | None = None) -> FastAPI:
     """Build the ASGI application."""
     config = settings or get_settings()
@@ -33,6 +51,22 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         version=__version__,
     )
     app.state.settings = config
+
+    @app.get("/", response_model=RootResponse, tags=["meta"])
+    def root() -> RootResponse:
+        """Service description, disclaimer and the list of endpoints."""
+        return RootResponse(
+            name=config.app_name,
+            version=__version__,
+            description="Daily Philippine food price monitor, SRP watch and forecast.",
+            disclaimer=DISCLAIMER,
+            endpoints={
+                "health": "/health",
+                "version": "/version",
+                "metrics": "/metrics",
+                "docs": "/docs",
+            },
+        )
 
     @app.get("/health", response_model=HealthResponse, tags=["meta"])
     def health() -> HealthResponse:

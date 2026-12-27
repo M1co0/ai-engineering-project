@@ -1,6 +1,6 @@
 # Palengke: daily Philippine food price monitor, SRP watch and forecast
 
-Status: approved plan, Phase 1 in progress.
+Status: approved plan, Phase 1 complete (Day 15 of 15).
 Owner: solo build, 15 working days, one meaningful commit per day.
 
 ## 1. Problem
@@ -179,8 +179,8 @@ committed.
 - The forecast is statistical, not causal. It does not know about typhoons, fuel
   prices or policy changes, and it should not be read as a prediction of inflation.
 - Coverage depends on which markets DA reports on a given day.
-- The Tagalog digest is machine-generated and reviewed by one bilingual speaker, not
-  a professional translator.
+- The Tagalog digest is machine-generated from fixed templates. A bilingual
+  speaker has not reviewed it yet.
 
 ## 11. Ethics and attribution
 
