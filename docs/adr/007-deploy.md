@@ -30,12 +30,15 @@ from the committed digest and forecast files.
   the container on the free plan at https://palengke-api-ecma.onrender.com.
   `fly.toml` stays as the Fly.io alternative.
 - **Daily refresh: GitHub Actions schedule.** `.github/workflows/daily.yml` runs
-  at 22:00 UTC (06:00 Manila). It runs the LangGraph pipeline with the 14 newest
+  at 22:00 UTC (06:00 Manila). It runs the LangGraph pipeline with the 28 newest
   DA PDFs, rebuilds the digest and the report, applies the groundedness gate,
   commits `data/digest/digest.json` and `reports/digest.md`, then dispatches
   `pages.yml` with `gh workflow run`. The dispatch is needed because a commit
   made with `GITHUB_TOKEN` does not trigger push workflows. A failed run stops
-  before the commit and the dashboard keeps the last good digest.
+  before the commit and the dashboard keeps the last good digest. The first
+  version used 14 PDFs, which is enough for the week-on-week moves but not for
+  the 14-edition spike baseline, so the run missed one spike claim; 28 PDFs
+  cover both weeks and the baseline.
 - **API image check in CI.** The `docker` job in `ci.yml` builds the image,
   starts the container and requires 200 from `/`, `/health`, `/version` and
   `/metrics`. A missing runtime library such as `libgomp1` fails CI.
@@ -55,8 +58,8 @@ from the committed digest and forecast files.
 - The API image was built and run locally with Docker Desktop, and the
   `docker` job in CI does the same on every push. The live API was checked on
   2026-12-28: `/`, `/health`, `/version` and `/metrics` each returned 200, and
-  `/metrics` showed freshness 10.38 hours, 6 of 6 claims grounded and WAPE
-  0.0619. The static export was built and checked locally.
+  `/metrics` showed groundedness 1 (7 of 7 claims), freshness 12.59 hours and
+  WAPE 0.0619. The static export was built and checked locally.
 - The Render free plan sleeps the service after about 15 minutes without
   traffic. The first request after that takes about one minute; the checks
   above saw one 502 and 20 seconds of retry before the first 200. The free

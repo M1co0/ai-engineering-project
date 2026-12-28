@@ -10,7 +10,9 @@ import pytest
 
 from palengke.config import Settings, get_settings
 from palengke.digest.weekly import (
+    CLAIM_PRICE_DOWN,
     CLAIM_PRICE_UP,
+    CLAIM_SPIKE,
     SMS_LIMIT,
     Claim,
     Evidence,
@@ -153,20 +155,30 @@ def _committed() -> WeeklyDigest:
 
 
 def test_committed_digest_is_fully_grounded() -> None:
+    # The daily workflow rewrites the committed digest, so this checks its
+    # shape and grounding, not a fixed week or claim count.
     digest = _committed()
 
-    assert digest.week_start == WEEK_START
-    assert digest.week_end == WEEK_END
+    assert len(digest.week_days) == 7
+    assert len(digest.previous_days) == 7
     assert digest.documents_in_week == 7
-    assert len(digest.claims) == 7
-    assert digest.claims_with_source == 7
+    assert digest.week_start == digest.week_days[0]
+    assert digest.week_end == digest.week_days[-1]
+    assert digest.previous_days[-1] < digest.week_days[0]
+    assert len(digest.claims) >= 1
+    assert digest.claims_with_source == len(digest.claims)
     assert digest.grounded_share == 1.0
     assert grounding_failures(digest) == []
     assert len(digest.sms) <= SMS_LIMIT
     assert [claim.claim_id for claim in digest.claims] == [
         f"c{number:02d}" for number in range(1, len(digest.claims) + 1)
     ]
-    assert {claim.kind for claim in digest.claims} >= {CLAIM_PRICE_UP, "price_down", "spike"}
+    assert {claim.kind for claim in digest.claims} <= {
+        CLAIM_PRICE_UP,
+        CLAIM_PRICE_DOWN,
+        CLAIM_SPIKE,
+    }
+    assert {claim.kind for claim in digest.claims} & {CLAIM_PRICE_UP, CLAIM_PRICE_DOWN}
 
 
 def test_a_claim_without_a_source_row_fails_the_gate() -> None:
@@ -192,7 +204,7 @@ def test_a_claim_without_a_source_row_fails_the_gate() -> None:
     failures = grounding_failures(broken)
 
     assert failures == ["c99: no source row"]
-    assert broken.claims_with_source == 7
+    assert broken.claims_with_source == len(digest.claims)
     assert broken.grounded is False
 
 
@@ -224,31 +236,47 @@ def test_a_tampered_price_claim_fails_the_recompute() -> None:
 
 
 def test_a_tampered_spike_claim_fails_the_gate() -> None:
-    digest = _committed()
-    spike = next(claim for claim in digest.claims if claim.kind == "spike")
-    tampered = Claim(
-        claim_id=spike.claim_id,
-        kind=spike.kind,
-        commodity_id=spike.commodity_id,
-        text_en=spike.text_en,
-        text_tl=spike.text_tl,
-        value={**spike.value, "first_price": "1.00"},
-        evidence=spike.evidence,
+    # A week can have only price claims, so build the spike claim here instead
+    # of taking one from the committed digest.
+    row = Evidence(
+        doc_id=WEEK_END.isoformat(),
+        doc_date=WEEK_END,
+        source_page=9,
+        commodity="Tomato",
+        specification="",
+        unit="kg",
+        price_php=Decimal("78.12"),
     )
-    broken = WeeklyDigest(
-        week_days=digest.week_days,
-        previous_days=digest.previous_days,
-        generated_at=digest.generated_at,
-        documents_in_week=digest.documents_in_week,
-        claims=tuple(
-            tampered if claim.claim_id == spike.claim_id else claim for claim in digest.claims
-        ),
-        sms=digest.sms,
-    )
+    value = {
+        "doc_id": WEEK_END.isoformat(),
+        "commodity": "Tomato",
+        "unit": "kg",
+        "first_price": "78.12",
+    }
 
-    failures = grounding_failures(broken)
+    def with_first_price(first_price: str) -> WeeklyDigest:
+        claim = Claim(
+            claim_id="c01",
+            kind=CLAIM_SPIKE,
+            commodity_id="kamatis",
+            text_en="DA flagged Tomato (kg) at P78.12.",
+            text_tl="May mataas na presyo ang DA para sa Tomato (kg).",
+            value={**value, "first_price": first_price},
+            evidence=(row,),
+        )
+        return WeeklyDigest(
+            week_days=(WEEK_START, WEEK_END),
+            previous_days=(WEEK_START - timedelta(days=7),),
+            generated_at=datetime(2026, 12, 26, tzinfo=UTC),
+            documents_in_week=2,
+            claims=(claim,),
+            sms="short",
+        )
 
-    assert failures == [f"{spike.claim_id}: no source row repeats the flagged price"]
+    assert grounding_failures(with_first_price("78.12")) == []
+    failures = grounding_failures(with_first_price("1.00"))
+
+    assert failures == ["c01: no source row repeats the flagged price"]
 
 
 def test_evidence_rejects_a_missing_page() -> None:

@@ -20,7 +20,7 @@
     "2026-12-20",
     "2026-12-21"
   ],
-  "generated_at": "2026-12-28T10:22:37+00:00",
+  "generated_at": "2026-12-28T12:35:07+00:00",
   "documents_in_week": 7,
   "claims": [
     {
@@ -985,7 +985,32 @@
           "price_php": "197.50"
         }
       ]
+    },
+    {
+      "claim_id": "c07",
+      "kind": "spike",
+      "commodity_id": "pork_offals_kidney",
+      "text_en": "DA flagged Kidney, Imported, Frozen (kg) at P273.33 on 2026-12-26, 2.19x the 14-day median of P125.00.",
+      "text_tl": "May mataas na presyo ang DA para sa Kidney, Imported, Frozen (kg) sa 2026-12-26: P273.33, 2.19x ng median ng nakaraang 14 araw.",
+      "value": {
+        "doc_id": "2026-12-26",
+        "commodity": "Kidney, Imported",
+        "unit": "kg",
+        "first_price": "273.33",
+        "ratio": "2.19"
+      },
+      "evidence": [
+        {
+          "doc_id": "2026-12-26",
+          "doc_date": "2026-12-26",
+          "source_page": 6,
+          "commodity": "Kidney, Imported",
+          "specification": "Frozen",
+          "unit": "kg",
+          "price_php": "273.33"
+        }
+      ]
     }
   ],
-  "sms": "Palengke Dec 22-28: Bell Pepper (Green) +19.9%, Mango -10.0%. DA data, not official."
+  "sms": "Palengke Dec 22-28: Bell Pepper (Green) +19.9%, Mango -10.0%, 1 spike alert. DA data, not official."
 }

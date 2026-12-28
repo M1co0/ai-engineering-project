@@ -29,8 +29,8 @@ Every number below comes from a committed report. No number is a target.
 | Spike alerts, hand-checked | 31 of 32 confirmed, precision 96.88% | [reports/alerts.md](reports/alerts.md) |
 | Forecast WAPE, 49 origins, 392 forecasts | 7.13% seasonal-naive, 6.19% LightGBM | [reports/forecast.md](reports/forecast.md) |
 | Cited answers, 10 sample questions | 10 of 10 cited, 15 of 15 sentences grounded | [reports/explain.md](reports/explain.md) |
-| Weekly digest, 2026-12-22 to 2026-12-28 | 6 of 6 claims grounded, 0 gate failures | [reports/digest.md](reports/digest.md) |
-| Freshness at digest build | 10.38 hours | [reports/digest.md](reports/digest.md) |
+| Weekly digest, 2026-12-22 to 2026-12-28 | 7 of 7 claims grounded, 0 gate failures | [reports/digest.md](reports/digest.md) |
+| Freshness at digest build | 12.59 hours | [reports/digest.md](reports/digest.md) |
 
 ## Cost
 
@@ -120,7 +120,7 @@ git and are restored from the Actions cache when the gold list does not change.
 `/version` and `/metrics` return 200, so a missing runtime library fails CI.
 
 A `daily` workflow (`.github/workflows/daily.yml`) runs at 06:00 Manila time
-(22:00 UTC). It runs the whole pipeline with the 14 newest DA PDFs, rebuilds
+(22:00 UTC). It runs the whole pipeline with the 28 newest DA PDFs, rebuilds
 `data/digest/digest.json` and `reports/digest.md`, applies the groundedness gate,
 commits the new files and dispatches the Pages deploy. A failed run stops before
 the commit, so the dashboard keeps the last good digest. Start it by hand from
@@ -157,8 +157,8 @@ See [docs/adr/007-deploy.md](docs/adr/007-deploy.md). The static export was
 built and checked locally, and it is live on GitHub Pages. The Docker image was
 built and run locally with Docker Desktop. On 2026-12-28 the live API returned
 200 from `/`, `/health`, `/version` and `/metrics`. Live `/metrics` showed
-freshness 10.38 hours, 6 of 6 claims grounded and WAPE 0.0619, with no
-data-quality gauge.
+groundedness 1 (7 of 7 claims), freshness 12.59 hours and WAPE 0.0619, with
+no data-quality gauge.
 
 ## Project layout
 

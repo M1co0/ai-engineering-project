@@ -37,9 +37,10 @@ jobs:
       - name: Install dependencies
         run: uv sync --frozen
 
-      # 14 newest DA PDFs: the digest compares 7 editions with the 7 before.
+      # 28 newest DA PDFs: the digest compares 7 editions with the 7 before,
+      # and spike detection needs 14 earlier editions as its baseline.
       - name: Run the daily pipeline
-        run: uv run python -m palengke.pipeline run --da-limit 14
+        run: uv run python -m palengke.pipeline run --da-limit 28
 
       - name: Build the weekly digest
         run: >-
