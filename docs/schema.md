@@ -353,25 +353,28 @@ keeps its own key and is not touched.
 Day 9 needs more than 30 days of history for the 30-day median and the later
 forecast, so the fetcher pulled the newest 190 DA PDFs
 (`python -m palengke.ingest.da_prices --limit 190`): 158 fetched, 32 cached,
-0 failed, 159 requests. The cache now covers 2026-06-14 to 2026-12-20.
+0 failed, 159 requests. The cache now covers 2026-06-14 to 2026-12-28 after
+the daily refreshes.
 
 The older files showed a second layout family:
 
 | Files | Pages | Table widths | Rows each |
 |---|---|---|---|
 | 2026-06-14 to 2026-11-01 | 8 | 3, 7 and 9 columns | 203 to 208 |
-| 2026-11-02 to 2026-12-20 | 12 | 3 and 5 columns | 308 |
+| 2026-11-02 to 2026-12-28 | 12 | 3 and 5 columns | 308 |
 
 At first the parser skipped the 7- and 9-column tables, which lost about 80 rows
 per old file. `rows_from_tables` now reads the SPECIFICATION column and the price
 column from the header row and accepts 3-, 5-, 7- and 9-column tables. The
 columns between COMMODITY and SPECIFICATION hold the wrapped category header.
-All 190 cached PDFs parse with zero warnings, and the 30-PDF gold set stays at
+All 198 cached PDFs parse with zero warnings, and the 30-PDF gold set stays at
 100% on all three metrics.
 
 Warehouse build after the backfill: 43,914 rows from 190 DA documents (34,178
-with a price) and 533 rows from the 3 DTI SRP bulletins. The printed-date
-anomaly in `2026-11-25` (`doc_date = 2026-11-13`) stays as printed.
+with a price) and 533 rows from the 3 DTI SRP bulletins. After the daily
+refreshes the warehouse holds 46,378 rows from 198 DA documents (36,110 with a
+price). The printed-date anomaly in `2026-11-25` (`doc_date = 2026-11-13`) stays
+as printed.
 
 ## Data quality (Day 9)
 
@@ -397,23 +400,23 @@ categories, like `Glutinous` under imported and local rice, is not a duplicate.
 DTI SRP rows are a price cap list, not a daily series, so they are checked for
 duplicate item/market rows only.
 
-### Result on the 190 cached DA PDFs
+### Result on the 198 cached DA PDFs
 
 | Metric | Value |
 |---|---|
-| Documents, rows | 190, 43,914 (34,178 with a price) |
-| Completeness | 100.00% (43,914 of 43,810 expected; capped at 1) |
+| Documents, rows | 198, 46,378 (36,110 with a price) |
+| Completeness | 100.00% (46,378 of 46,274 expected; capped at 1) |
 | Duplicate rows | 0 |
 | Outlier rows | 1 (0.003% of priced rows) |
-| Unit-conflict commodities | 0 of 18,555 |
+| Unit-conflict commodities | 0 of 20,107 |
 | DQ score | 100.00 / 100 |
 | DTI SRP duplicate rows | 0 of 533 |
 
 The single outlier is `2026-09-10`: `Chicken Egg (White, Medium)`, `56-60
 grams/pc`, printed as 200.00 against a 30-day median of 8.03. It stays in the
 table as printed and is listed in the report; the check flags it, it does not
-change the value. One outlier in 34,178 priced rows costs 0.0018 points, so the
-score still rounds to 100.00. The two clean documents just under 100 are
+change the value. One outlier in 36,110 priced rows costs less than 0.001
+points, so the score still rounds to 100.00. The two clean documents just under 100 are
 `2026-07-08` (203 rows against 204) and `2026-10-19` (207 against 208).
 
 ## Alerts (Day 10)
@@ -436,8 +439,8 @@ goods.
 
 | Commodity | DA rows | DA price/kg | SRP per kg | Days above cheapest | Days above dearest |
 |---|---:|---|---|---:|---:|
-| `salt_iodized` | 190 | P36.73 to P47.44 | P31.50 to P54.00 | 190 | 0 |
-| `salt_rock` | 190 | P20.00 to P24.46 | P25.00 to P47.00 | 0 | 0 |
+| `salt_iodized` | 198 | P36.73 to P47.44 | P31.50 to P54.00 | 198 | 0 |
+| `salt_rock` | 198 | P20.00 to P24.46 | P25.00 to P47.00 | 0 | 0 |
 
 SRP breach flags: 0.
 
@@ -449,12 +452,14 @@ is at least 1.3x the median of the previous 14 days of the series and above ever
 price of those 14 days (a new 14-day high). The series needs at least 5 priced days
 in the window. Nearby flagged days form one event with a start, an end and a peak.
 
-On the 190 cached DA PDFs the rule gives 32 events. Every event was checked against
+On the 198 cached DA PDFs the rule gives 33 events. Every event was checked against
 its source PDF page and the daily series. A verdict of `confirmed` means the price
 is printed on the page, on the same table row as the commodity, and is a plausible
 market price. One event is rejected: on 2026-09-10 the egg row prints 200.00 per
 piece against a series of 7.84 to 8.31, treated as a source data-entry error.
-Precision: 31 of 32 = 96.88%.
+The newest event is confirmed: on 2026-12-26 page 6 prints 273.33 on the Kidney,
+Imported Frozen row, against a 14-day median of 125.00 (x2.19).
+Precision: 32 of 33 = 96.97%.
 
 ### Note on the Day 9 outlier key
 
@@ -462,7 +467,7 @@ Day 10 found that the Day 9 outlier check grouped rows by commodity id,
 specification and unit, which mixed the local and imported series of the same
 commodity (`bawang` at P380/kg and P151/kg share an id and an empty specification).
 The check now keys on commodity id, origin, brand, specification and unit. The result
-on the 190 documents is unchanged: the same single outlier (the egg row above) and
+on the 198 documents is unchanged: the same single outlier (the egg row above) and
 the same score of 100.00.
 
 ## Forecast and backtest (Day 11)

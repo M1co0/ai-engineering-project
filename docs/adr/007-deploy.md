@@ -33,9 +33,13 @@ from the committed digest and forecast files.
   at 22:00 UTC (06:00 Manila). It runs the LangGraph pipeline with the 28 newest
   DA PDFs, rebuilds the digest and the report, applies the groundedness gate,
   commits `data/digest/digest.json` and `reports/digest.md`, then dispatches
-  `pages.yml` with `gh workflow run`. The dispatch is needed because a commit
-  made with `GITHUB_TOKEN` does not trigger push workflows. A failed run stops
-  before the commit and the dashboard keeps the last good digest. The first
+  `pages.yml` with `gh workflow run`. The digest file carries `generated_at`, so
+  the workflow compares the new digest JSON with the committed one after it
+  removes `generated_at`. When the rest is equal, it skips the commit and the
+  Pages dispatch. When a claim, a price or a source row differs, it commits.
+  The dispatch is needed because a commit made with `GITHUB_TOKEN` does not
+  trigger push workflows. A failed run stops before the commit and the
+  dashboard keeps the last good digest. The first
   version used 14 PDFs, which is enough for the week-on-week moves but not for
   the 14-edition spike baseline, so the run missed one spike claim; 28 PDFs
   cover both weeks and the baseline.
@@ -52,7 +56,8 @@ from the committed digest and forecast files.
 
 - The dashboard shows the digest of the last commit. The daily workflow
   refreshes it at 06:00 Manila time; a scheduled run is not tested on every
-  data-source change.
+  data-source change. When only `generated_at` changed, the workflow skips the
+  commit, so the dashboard freshness time stays at the last commit.
 - The `docker` job in CI builds and runs the image locally on the runner; it
   does not push the image to a registry.
 - The API image was built and run locally with Docker Desktop, and the

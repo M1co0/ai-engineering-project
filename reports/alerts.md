@@ -1,6 +1,6 @@
 # Alerts report: SRP flags and price spikes
 
-Generated: 2026-12-22
+Generated: 2026-12-28
 
 Two alert types run on the DA daily price facts in the warehouse. Both
 point back to the source page of the DA PDF. The SRP reference is the
@@ -11,7 +11,7 @@ latest DTI SRP bulletin that is in force on the document's date.
 | Alert | Rule | Events | Hand-checked | Confirmed | Precision |
 |---|---|---:|---:|---:|---:|
 | SRP breach | DA price per kilo above the highest SRP per kilo of the same commodity | 0 | n/a | n/a | n/a |
-| Price spike | Price at least 1.3x the median of the previous 14 days and a new 14-day high | 32 | 32 | 31 | 96.88% |
+| Price spike | Price at least 1.3x the median of the previous 14 days and a new 14-day high | 33 | 33 | 32 | 96.97% |
 
 - Spike rule: a series is one printed line (commodity id, origin, brand,
   specification, unit). It needs at least 5 priced days
@@ -35,14 +35,14 @@ to PHP per kilo with the printed pack size before the comparison.
 
 | Commodity | DA rows | DA days | DA price/kg | SRP per kg | Cheapest SRP item | Dearest SRP item | Days above cheapest | Days above dearest |
 |---|---:|---:|---|---|---|---|---:|---:|
-| Salt (Iodized) (`salt_iodized`) | 190 | 190 | P36.73 to P47.44 | P31.50 to P54.00 | Lasap Iodized Salt 1kg | Fidel Free Flowing (Green) - Visayas & Mindanao 250g | 190 of 190 | 0 of 190 |
-| Salt (Rock) (`salt_rock`) | 190 | 190 | P20.00 to P24.46 | P25.00 to P47.00 | Lasap Rock Salt 1kg | Fidel Coarse (Red) - Visayas / Mindanao 250g | 0 of 190 | 0 of 190 |
+| Salt (Iodized) (`salt_iodized`) | 198 | 198 | P36.73 to P47.44 | P31.50 to P54.00 | Lasap Iodized Salt 1kg | Fidel Free Flowing (Green) - Visayas & Mindanao 250g | 198 of 198 | 0 of 198 |
+| Salt (Rock) (`salt_rock`) | 198 | 198 | P20.00 to P24.46 | P25.00 to P47.00 | Lasap Rock Salt 1kg | Fidel Coarse (Red) - Visayas / Mindanao 250g | 0 of 198 | 0 of 198 |
 
 ### SRP breach flags (0)
 
 No DA daily price is above the highest SRP per kilo of its commodity. Loose market salt and a branded SRP pack are not like-for-like goods, so a price above the cheapest branded pack is shown as a watch figure only and is not flagged as a breach.
 
-## Price spike events (32)
+## Price spike events (33)
 
 | # | Start | End | Commodity | Specification | Unit | First price | 14-day median | Ratio | Days | Page | Verdict |
 |---:|---|---|---|---|---|---:|---:|---:|---:|---:|---|
@@ -78,11 +78,12 @@ No DA daily price is above the highest SRP per kilo of its commodity. Loose mark
 | 30 | `2026-11-30` | `2026-11-30` | Trimmings, Local | Fresh or Chilled | kg | P245.00 | P150.00 | x1.63 | 1 | 5 | confirmed |
 | 31 | `2026-12-08` | `2026-12-08` | Rind/Skin, Local | Fresh or Chilled | kg | P127.86 | P96.10 | x1.33 | 1 | 5 | confirmed |
 | 32 | `2026-12-20` | `2026-12-20` | Yellow-Fin Tuna (Tambakol), Imported | Frozen | kg | P320.00 | P210.00 | x1.52 | 1 | 3 | confirmed |
+| 33 | `2026-12-26` | `2026-12-26` | Kidney, Imported | Frozen | kg | P273.33 | P125.00 | x2.19 | 1 | 6 | confirmed |
 
 ### Hand-check notes
 
-- Checked: 32 of 32 events (31 confirmed, 1 rejected).
-- Precision: 31 of 32 = 96.88%.
+- Checked: 33 of 33 events (32 confirmed, 1 rejected).
+- Precision: 32 of 33 = 96.97%.
 - Rejected events:
   - `2026-09-10`: Chicken Egg (White, Medium), 56-60 grams/pc (pc): 200.00 vs median 8.09 (x24.72, 1 day). Reason: page 5 prints 200.00 but every other day prints 7.84 to 8.31 per piece; 24.7x the median, treated as a source data-entry error
 - Confirmed events: the price is printed on the source page on the same table row as the commodity, and the level is a plausible market price. Reasons are in `data/alerts/handcheck.csv`.

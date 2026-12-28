@@ -1,7 +1,7 @@
 # Data-quality report
 
-Generated: 2026-12-21
-Run: `20261221T054613414722Z` (stored in DuckDB tables `dq_runs` and `dq_document_scores`)
+Generated: 2026-12-28
+Run: `20261228T125950767679Z` (stored in DuckDB tables `dq_runs` and `dq_document_scores`)
 
 Scores the DA daily price facts in the warehouse against the four checks of
 ADR-003. Precision of the source is not claimed here; this report measures
@@ -11,15 +11,15 @@ whether the stored table looks complete, unique, plausible and unit-consistent.
 
 | Check | Weight | What it measures | Result | Points |
 |---|---:|---|---|---:|
-| Completeness | 40 | Rows found vs the previous document's row count | 100.00% (43914 of 43810 expected) | 40.00 |
+| Completeness | 40 | Rows found vs the previous document's row count | 100.00% (46378 of 46274 expected) | 40.00 |
 | Duplicates | 20 | Rows repeating a category, commodity and specification in one document | 0 (0.00% of rows) | 20.00 |
 | Outliers | 20 | Prices more than 3x the 30-day median of the same commodity, specification and unit | 1 (0.00% of priced rows) | 20.00 |
-| Unit conflicts | 20 | Commodities reported in two known units on the same day | 0 of 18555 | 20.00 |
+| Unit conflicts | 20 | Commodities reported in two known units on the same day | 0 of 20107 | 20.00 |
 | **DQ score** | 100 | Weighted sum | **100.00 / 100** | **100.00** |
 
-- Documents scored: 190
-- Rows: 43914 (34178 with a price)
-- Run id: `20261221T054613414722Z` at 2026-12-21T05:46:13+00:00
+- Documents scored: 198
+- Rows: 46378 (36110 with a price)
+- Run id: `20261228T125950767679Z` at 2026-12-28T12:59:50+00:00
 - DTI SRP facts: 533 rows in 3 bulletins, 0 duplicate item/market rows. SRP rows are a price cap list, not a daily series, so they are checked for duplicates only.
 
 ## Worst documents
@@ -235,3 +235,11 @@ whether the stored table looks complete, unique, plausible and unit-consistent.
 | `2026-12-18` | 2026-12-18 | 308 | 248 | 308 | 100.00% | 0 | 0 | 0 | 100.00 |
 | `2026-12-19` | 2026-12-19 | 308 | 240 | 308 | 100.00% | 0 | 0 | 0 | 100.00 |
 | `2026-12-20` | 2026-12-20 | 308 | 241 | 308 | 100.00% | 0 | 0 | 0 | 100.00 |
+| `2026-12-21` | 2026-12-21 | 308 | 248 | 308 | 100.00% | 0 | 0 | 0 | 100.00 |
+| `2026-12-22` | 2026-12-22 | 308 | 242 | 308 | 100.00% | 0 | 0 | 0 | 100.00 |
+| `2026-12-23` | 2026-12-23 | 308 | 248 | 308 | 100.00% | 0 | 0 | 0 | 100.00 |
+| `2026-12-24` | 2026-12-24 | 308 | 241 | 308 | 100.00% | 0 | 0 | 0 | 100.00 |
+| `2026-12-25` | 2026-12-25 | 308 | 241 | 308 | 100.00% | 0 | 0 | 0 | 100.00 |
+| `2026-12-26` | 2026-12-26 | 308 | 227 | 308 | 100.00% | 0 | 0 | 0 | 100.00 |
+| `2026-12-27` | 2026-12-27 | 308 | 237 | 308 | 100.00% | 0 | 0 | 0 | 100.00 |
+| `2026-12-28` | 2026-12-28 | 308 | 248 | 308 | 100.00% | 0 | 0 | 0 | 100.00 |

@@ -10,7 +10,7 @@ explains each movement with a citation to the source document.
 
 **Live:** [dashboard](https://m1co0.github.io/ai-engineering-project/) and [API](https://palengke-api-ecma.onrender.com). The API runs on the Render free plan, so the first request after about 15 minutes without traffic takes about one minute.
 
-**Status:** Phase 1 complete (Day 15 of 15). DA PDF fetch, parse and normalise, PSA OpenSTAT monthly series in DuckDB, DTI SRP bulletins parsed with alias matching, a 30-PDF extraction gold set with an accuracy report, the DA and DTI facts in DuckDB with a data-quality score per run, SRP flags and price-spike alerts with 32 hand-checked events, a rolling-origin forecast backtest that compares a seasonal-naive baseline with LightGBM, a resumable LangGraph pipeline over the whole run, cited answers over RA 7581 and DA/DTI advisories for 10 sample questions, a weekly digest in English, Tagalog and SMS with a groundedness CI gate, a Next.js dashboard published on GitHub Pages, and Prometheus metrics in a Docker image.
+**Status:** Phase 1 complete (Day 15 of 15). DA PDF fetch, parse and normalise, PSA OpenSTAT monthly series in DuckDB, DTI SRP bulletins parsed with alias matching, a 30-PDF extraction gold set with an accuracy report, the DA and DTI facts in DuckDB with a data-quality score per run, SRP flags and price-spike alerts with 33 hand-checked events, a rolling-origin forecast backtest that compares a seasonal-naive baseline with LightGBM, a resumable LangGraph pipeline over the whole run, cited answers over RA 7581 and DA/DTI advisories for 10 sample questions, a weekly digest in English, Tagalog and SMS with a groundedness CI gate, a Next.js dashboard published on GitHub Pages, and Prometheus metrics in a Docker image.
 
 ## Demo
 
@@ -25,8 +25,8 @@ Every number below comes from a committed report. No number is a target.
 | Metric | Value | Report |
 |---|---|---|
 | Extraction on 30 PDFs (1353 gold rows) | row recall 100.00%, price accuracy 100.00% | [reports/extraction.md](reports/extraction.md) |
-| Data quality, 190 DA documents, 43,914 rows | 100.00 / 100 | [reports/quality.md](reports/quality.md) |
-| Spike alerts, hand-checked | 31 of 32 confirmed, precision 96.88% | [reports/alerts.md](reports/alerts.md) |
+| Data quality, 198 DA documents, 46,378 rows | 100.00 / 100 | [reports/quality.md](reports/quality.md) |
+| Spike alerts, hand-checked | 32 of 33 confirmed, precision 96.97% | [reports/alerts.md](reports/alerts.md) |
 | Forecast WAPE, 49 origins, 392 forecasts | 7.13% seasonal-naive, 6.19% LightGBM | [reports/forecast.md](reports/forecast.md) |
 | Cited answers, 10 sample questions | 10 of 10 cited, 15 of 15 sentences grounded | [reports/explain.md](reports/explain.md) |
 | Weekly digest, 2026-12-22 to 2026-12-28 | 7 of 7 claims grounded, 0 gate failures | [reports/digest.md](reports/digest.md) |
@@ -122,9 +122,11 @@ git and are restored from the Actions cache when the gold list does not change.
 A `daily` workflow (`.github/workflows/daily.yml`) runs at 06:00 Manila time
 (22:00 UTC). It runs the whole pipeline with the 28 newest DA PDFs, rebuilds
 `data/digest/digest.json` and `reports/digest.md`, applies the groundedness gate,
-commits the new files and dispatches the Pages deploy. A failed run stops before
-the commit, so the dashboard keeps the last good digest. Start it by hand from
-Actions -> daily -> Run workflow.
+commits the new files and dispatches the Pages deploy. When the claims and
+prices match the committed digest, and only `generated_at` changed, it skips the
+commit and the Pages dispatch. A failed run stops before the commit, so the
+dashboard keeps the last good digest. Start it by hand from Actions -> daily ->
+Run workflow.
 
 | Endpoint | Purpose |
 |---|---|
@@ -186,14 +188,14 @@ the DTI SRP fetcher (`python -m palengke.ingest.dti_srp`) and parser
 (`python -m palengke.extract.dti_srp`); see [docs/schema.md](docs/schema.md). Day 8
 adds the 30-PDF extraction gold set under `data/gold/` and the accuracy report in
 [reports/extraction.md](reports/extraction.md), written by
-`python -m palengke.evaluate.extraction`. Day 9 loads 190 DA daily PDFs and the
-3 DTI SRP bulletins into DuckDB (`python -m palengke.warehouse.facts`) and scores
+`python -m palengke.evaluate.extraction`. Day 9 loads the DA daily PDFs (198 at
+the latest refresh) and the 3 DTI SRP bulletins into DuckDB (`python -m palengke.warehouse.facts`) and scores
 the DA facts against the four ADR-003 checks
 (`python -m palengke.evaluate.quality --report reports/quality.md`); see
 [reports/quality.md](reports/quality.md) and [docs/schema.md](docs/schema.md). Day 10
 adds the SRP check and the price-spike alerts
-(`python -m palengke.evaluate.alerts --report reports/alerts.md`): 32 spike events
-were checked against their source pages and 31 were confirmed, precision 96.88%.
+(`python -m palengke.evaluate.alerts --report reports/alerts.md`): 33 spike events
+were checked against their source pages and 32 were confirmed, precision 96.97%.
 See [reports/alerts.md](reports/alerts.md). Day 11 backtests the one-month-ahead
 forecast of the 8 PSA monthly series over 49 rolling origins
 (`python -m palengke.evaluate.forecast --report reports/forecast.md`): the
@@ -223,9 +225,10 @@ published on GitHub Pages, the API `Dockerfile` with `fly.toml` and
 - The Tagalog digest comes from fixed templates and is not yet reviewed by a
   bilingual speaker.
 - The digest does not forecast; the PSA monthly series end at 2021-01.
-- The daily workflow refreshes the digest at 06:00 Manila time. If a data source
-  fails, the run stops before the commit and the dashboard keeps the last good
-  digest.
+- The daily workflow refreshes the digest at 06:00 Manila time. It commits
+  only when the digest content changed, not when only the build time changed. If
+  a data source fails, the run stops before the commit and the dashboard keeps
+  the last good digest.
 - SRP matching is approximate: an SRP applies to a brand and pack size, not to a
   loose market good.
 - Prices are DA market observations. They can be delayed, incomplete or wrong.
