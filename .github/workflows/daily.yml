@@ -51,23 +51,43 @@ jobs:
       - name: Apply the groundedness gate
         run: uv run python -m palengke.digest.weekly --check
 
+      # generated_at changes on every run. Compare the rest of the digest JSON
+      # with the committed file, so the workflow commits only when a claim, a
+      # price or a source row changed.
+      - name: Check if the digest content changed
+        id: diff
+        run: |
+          uv run python - <<'PY'
+          import json
+          import os
+          import subprocess
+
+          with open("data/digest/digest.json", encoding="utf-8") as handle:
+              new = json.load(handle)
+          old = json.loads(
+              subprocess.check_output(
+                  ["git", "show", "HEAD:data/digest/digest.json"], text=True
+              )
+          )
+          new.pop("generated_at", None)
+          old.pop("generated_at", None)
+          changed = new != old
+          print(f"digest content changed: {changed}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"changed={'true' if changed else 'false'}\n")
+          PY
+
       - name: Commit the new digest
-        id: commit
+        if: steps.diff.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/digest/digest.json reports/digest.md
-          if git diff --cached --quiet; then
-            echo "digest is unchanged; nothing to commit"
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          else
-            git commit -m "chore: refresh the weekly digest from the daily pipeline"
-            git push
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          fi
+          git commit -m "chore: refresh the weekly digest from the daily pipeline"
+          git push
 
       - name: Deploy the dashboard
-        if: steps.commit.outputs.changed == 'true'
+        if: steps.diff.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run pages.yml --ref main
