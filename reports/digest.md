@@ -17,7 +17,7 @@ fails when any claim has no resolvable source row (ADR-003, ADR-006).
 | Claims without a source row | 0 |
 | Groundedness gate | pass |
 | SMS length | 99 of 160 characters |
-| Freshness | 12.59 hours from the latest DA edition to this digest |
+| Freshness | 12.75 hours from the latest DA edition to this digest |
 
 ## English digest
 
