@@ -186,8 +186,10 @@ export default function Page() {
           affiliated with DA, DTI or PSA.
         </p>
         <p>
-          Digest built {digest.generated_at}. Freshness is the time from the latest
-          DA edition date to this digest.
+          Digest built {digest.generated_at}. The daily workflow rebuilds the
+          digest every day at 06:00 Manila time and commits only when a claim or a
+          price changed, so this time shows the last content change. Freshness is
+          the time from the latest DA edition date to this digest.
         </p>
       </footer>
     </main>

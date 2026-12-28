@@ -57,7 +57,8 @@ from the committed digest and forecast files.
 - The dashboard shows the digest of the last commit. The daily workflow
   refreshes it at 06:00 Manila time; a scheduled run is not tested on every
   data-source change. When only `generated_at` changed, the workflow skips the
-  commit, so the dashboard freshness time stays at the last commit.
+  commit, so the dashboard freshness time stays at the last content change. The
+  dashboard footer says this in plain words.
 - The `docker` job in CI builds and runs the image locally on the runner; it
   does not push the image to a registry.
 - The API image was built and run locally with Docker Desktop, and the

@@ -124,7 +124,8 @@ A `daily` workflow (`.github/workflows/daily.yml`) runs at 06:00 Manila time
 `data/digest/digest.json` and `reports/digest.md`, applies the groundedness gate,
 commits the new files and dispatches the Pages deploy. When the claims and
 prices match the committed digest, and only `generated_at` changed, it skips the
-commit and the Pages dispatch. A failed run stops before the commit, so the
+commit and the Pages dispatch; the dashboard footer says that the shown build
+time is then the last content change. A failed run stops before the commit, so the
 dashboard keeps the last good digest. Start it by hand from Actions -> daily ->
 Run workflow.
 
