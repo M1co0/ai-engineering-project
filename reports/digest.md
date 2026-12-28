@@ -1,6 +1,6 @@
 # Weekly digest report: English, Tagalog and SMS
 
-Generated: 2026-12-26
+Generated: 2026-12-28
 
 Covers the last 7 DA daily price editions and compares them with the 7
 editions before. Every claim carries its source rows; the groundedness gate
@@ -10,27 +10,26 @@ fails when any claim has no resolvable source row (ADR-003, ADR-006).
 
 | Item | Value |
 |---|---|
-| Week | 2026-12-14 to 2026-12-20 (7 DA editions) |
-| Previous week | 2026-12-07 to 2026-12-13 |
-| Claims | 7 |
-| Claims with a source row | 7 of 7 (100.00%) |
+| Week | 2026-12-22 to 2026-12-28 (7 DA editions) |
+| Previous week | 2026-12-15 to 2026-12-21 |
+| Claims | 6 |
+| Claims with a source row | 6 of 6 (100.00%) |
 | Claims without a source row | 0 |
 | Groundedness gate | pass |
-| SMS length | 96 of 160 characters |
-| Freshness | 156.72 hours from the latest DA edition to this digest |
+| SMS length | 84 of 160 characters |
+| Freshness | 10.38 hours from the latest DA edition to this digest |
 
 ## English digest
 
 ```text
-Palengke weekly digest, 2026-12-14 to 2026-12-20 (DA daily prices, 7 editions)
+Palengke weekly digest, 2026-12-22 to 2026-12-28 (DA daily prices, 7 editions)
 
-- Lettuce (Romaine), Local (kg) rose 6.8% week on week, from P156.54 to P167.13 on average across DA daily prices. [c01]
-- Cucumber, Native/Local (kg) rose 6.8% week on week, from P81.53 to P87.05 on average across DA daily prices. [c02]
-- Tiger Chillies, Imported (kg) rose 6.6% week on week, from P343.89 to P366.67 on average across DA daily prices. [c03]
-- Tomato (kg) fell 7.8% week on week, from P84.69 to P78.12 on average across DA daily prices. [c04]
-- Boston Shoulder (Paypay), Local (kg) fell 7.5% week on week, from P293.55 to P271.44 on average across DA daily prices. [c05]
-- Cream Dory (Pangasius) Fillet (kg) fell 7.4% week on week, from P169.94 to P157.36 on average across DA daily prices. [c06]
-- DA flagged Yellow-Fin Tuna (Tambakol), Imported, Frozen (kg) at P320.00 on 2026-12-20, 1.52x the 14-day median of P210.00. [c07]
+- Bell Pepper (Green), Local (kg) rose 19.9% week on week, from P212.36 to P254.55 on average across DA daily prices. [c01]
+- Chilli (Red), Local (kg) rose 16.5% week on week, from P191.74 to P223.46 on average across DA daily prices. [c02]
+- Chilli (Green), Local (kg) rose 16.5% week on week, from P126.13 to P146.95 on average across DA daily prices. [c03]
+- Mango (kg) fell 10.0% week on week, from P180.27 to P162.30 on average across DA daily prices. [c04]
+- Avocado (kg) fell 6.7% week on week, from P427.56 to P398.90 on average across DA daily prices. [c05]
+- Trimmings, Local (kg) fell 5.9% week on week, from P173.75 to P163.57 on average across DA daily prices. [c06]
 
 Source: Department of Agriculture daily price data. Not an official service.
 ```
@@ -38,15 +37,14 @@ Source: Department of Agriculture daily price data. Not an official service.
 ## Tagalog digest
 
 ```text
-Lingguhang ulat ng Palengke, 2026-12-14 hanggang 2026-12-20 (araw-araw na presyo ng DA, 7 edisyon)
+Lingguhang ulat ng Palengke, 2026-12-22 hanggang 2026-12-28 (araw-araw na presyo ng DA, 7 edisyon)
 
-- Umakyat ng 6.8% ang presyo ng Lettuce (Romaine), Local (kg) kumpara sa nakaraang linggo: P156.54 naging P167.13 (average ng araw-araw na presyo ng DA). [c01]
-- Umakyat ng 6.8% ang presyo ng Cucumber, Native/Local (kg) kumpara sa nakaraang linggo: P81.53 naging P87.05 (average ng araw-araw na presyo ng DA). [c02]
-- Umakyat ng 6.6% ang presyo ng Tiger Chillies, Imported (kg) kumpara sa nakaraang linggo: P343.89 naging P366.67 (average ng araw-araw na presyo ng DA). [c03]
-- Bumaba ng 7.8% ang presyo ng Tomato (kg) kumpara sa nakaraang linggo: P84.69 naging P78.12 (average ng araw-araw na presyo ng DA). [c04]
-- Bumaba ng 7.5% ang presyo ng Boston Shoulder (Paypay), Local (kg) kumpara sa nakaraang linggo: P293.55 naging P271.44 (average ng araw-araw na presyo ng DA). [c05]
-- Bumaba ng 7.4% ang presyo ng Cream Dory (Pangasius) Fillet (kg) kumpara sa nakaraang linggo: P169.94 naging P157.36 (average ng araw-araw na presyo ng DA). [c06]
-- May mataas na presyo ang DA para sa Yellow-Fin Tuna (Tambakol), Imported, Frozen (kg) sa 2026-12-20: P320.00, 1.52x ng median ng nakaraang 14 araw. [c07]
+- Umakyat ng 19.9% ang presyo ng Bell Pepper (Green), Local (kg) kumpara sa nakaraang linggo: P212.36 naging P254.55 (average ng araw-araw na presyo ng DA). [c01]
+- Umakyat ng 16.5% ang presyo ng Chilli (Red), Local (kg) kumpara sa nakaraang linggo: P191.74 naging P223.46 (average ng araw-araw na presyo ng DA). [c02]
+- Umakyat ng 16.5% ang presyo ng Chilli (Green), Local (kg) kumpara sa nakaraang linggo: P126.13 naging P146.95 (average ng araw-araw na presyo ng DA). [c03]
+- Bumaba ng 10.0% ang presyo ng Mango (kg) kumpara sa nakaraang linggo: P180.27 naging P162.30 (average ng araw-araw na presyo ng DA). [c04]
+- Bumaba ng 6.7% ang presyo ng Avocado (kg) kumpara sa nakaraang linggo: P427.56 naging P398.90 (average ng araw-araw na presyo ng DA). [c05]
+- Bumaba ng 5.9% ang presyo ng Trimmings, Local (kg) kumpara sa nakaraang linggo: P173.75 naging P163.57 (average ng araw-araw na presyo ng DA). [c06]
 
 Pinagmulan: Kagawaran ng Agrikultura. Hindi ito opisyal na serbisyo.
 ```
@@ -54,22 +52,21 @@ Pinagmulan: Kagawaran ng Agrikultura. Hindi ito opisyal na serbisyo.
 ## SMS form
 
 ```text
-Palengke Dec 14-20: Lettuce (Romaine) +6.8%, Tomato -7.8%, 1 spike alert. DA data, not official.
+Palengke Dec 22-28: Bell Pepper (Green) +19.9%, Mango -10.0%. DA data, not official.
 ```
 
-Length: 96 of 160 characters.
+Length: 84 of 160 characters.
 
 ## Claims and sources
 
 | Claim | Kind | Commodity | Source rows |
 |---|---|---|---|
-| `c01` | price_up | highland_vegetables_lettuce_romaine | `2026-12-07` p.10, `2026-12-08` p.10, `2026-12-09` p.10, `2026-12-10` p.10, `2026-12-11` p.10, `2026-12-12` p.10, `2026-12-13` p.10, `2026-12-14` p.10, `2026-12-15` p.10, `2026-12-16` p.10, `2026-12-17` p.10, `2026-12-18` p.10, `2026-12-19` p.10, `2026-12-20` p.10 |
-| `c02` | price_up | lowland_vegetables_cucumber | `2026-12-07` p.9, `2026-12-08` p.9, `2026-12-09` p.9, `2026-12-10` p.9, `2026-12-11` p.9, `2026-12-12` p.9, `2026-12-13` p.9, `2026-12-14` p.9, `2026-12-15` p.9, `2026-12-16` p.9, `2026-12-17` p.9, `2026-12-18` p.9, `2026-12-19` p.9, `2026-12-20` p.9 |
-| `c03` | price_up | spices_tiger_chillies | `2026-12-07` p.10, `2026-12-09` p.10, `2026-12-11` p.10, `2026-12-14` p.10, `2026-12-16` p.10, `2026-12-18` p.10 |
-| `c04` | price_down | kamatis | `2026-12-07` p.9, `2026-12-08` p.9, `2026-12-09` p.9, `2026-12-10` p.9, `2026-12-11` p.9, `2026-12-12` p.9, `2026-12-13` p.9, `2026-12-14` p.9, `2026-12-15` p.9, `2026-12-16` p.9, `2026-12-17` p.9, `2026-12-18` p.9, `2026-12-19` p.9, `2026-12-20` p.9 |
-| `c05` | price_down | pork_boston_shoulder_paypay | `2026-12-07` p.5, `2026-12-08` p.5, `2026-12-09` p.5, `2026-12-10` p.5, `2026-12-11` p.5, `2026-12-12` p.5, `2026-12-13` p.5, `2026-12-14` p.5, `2026-12-15` p.5, `2026-12-16` p.5, `2026-12-17` p.5, `2026-12-18` p.5, `2026-12-19` p.5, `2026-12-20` p.5 |
-| `c06` | price_down | cream_dory | `2026-12-07` p.2, `2026-12-08` p.2, `2026-12-09` p.2, `2026-12-10` p.2, `2026-12-11` p.2, `2026-12-12` p.2, `2026-12-13` p.2, `2026-12-14` p.2, `2026-12-15` p.2, `2026-12-16` p.2, `2026-12-17` p.2, `2026-12-18` p.2, `2026-12-19` p.2, `2026-12-20` p.2 |
-| `c07` | spike | tambakol | `2026-12-20` p.3 |
+| `c01` | price_up | highland_vegetables_bell_pepper_green | `2026-12-15` p.9, `2026-12-16` p.9, `2026-12-17` p.9, `2026-12-18` p.9, `2026-12-19` p.9, `2026-12-20` p.9, `2026-12-21` p.9, `2026-12-22` p.9, `2026-12-23` p.9, `2026-12-24` p.9, `2026-12-25` p.9, `2026-12-26` p.9, `2026-12-27` p.9, `2026-12-28` p.9 |
+| `c02` | price_up | sili_pula | `2026-12-15` p.10, `2026-12-16` p.10, `2026-12-17` p.10, `2026-12-18` p.10, `2026-12-19` p.10, `2026-12-20` p.10, `2026-12-21` p.10, `2026-12-22` p.10, `2026-12-23` p.10, `2026-12-24` p.10, `2026-12-25` p.10, `2026-12-26` p.10, `2026-12-27` p.10, `2026-12-28` p.10 |
+| `c03` | price_up | sili_berde | `2026-12-15` p.9, `2026-12-16` p.9, `2026-12-17` p.9, `2026-12-18` p.9, `2026-12-19` p.9, `2026-12-20` p.9, `2026-12-21` p.9, `2026-12-22` p.9, `2026-12-23` p.9, `2026-12-24` p.9, `2026-12-25` p.9, `2026-12-26` p.9, `2026-12-27` p.9, `2026-12-28` p.9 |
+| `c04` | price_down | fruits_mango | `2026-12-15` p.11, `2026-12-16` p.11, `2026-12-17` p.11, `2026-12-18` p.11, `2026-12-19` p.11, `2026-12-20` p.11, `2026-12-21` p.11, `2026-12-22` p.11, `2026-12-23` p.11, `2026-12-24` p.11, `2026-12-25` p.11, `2026-12-26` p.11, `2026-12-27` p.11, `2026-12-28` p.11 |
+| `c05` | price_down | fruits_avocado | `2026-12-15` p.10, `2026-12-16` p.10, `2026-12-17` p.10, `2026-12-18` p.10, `2026-12-19` p.10, `2026-12-20` p.10, `2026-12-21` p.10, `2026-12-22` p.10, `2026-12-23` p.10, `2026-12-24` p.10, `2026-12-25` p.10, `2026-12-26` p.10, `2026-12-27` p.10, `2026-12-28` p.10 |
+| `c06` | price_down | buffalo_trimmings | `2026-12-16` p.5, `2026-12-17` p.5, `2026-12-18` p.5, `2026-12-19` p.5, `2026-12-20` p.5, `2026-12-21` p.5, `2026-12-22` p.5, `2026-12-23` p.5, `2026-12-24` p.5, `2026-12-25` p.5, `2026-12-26` p.5, `2026-12-27` p.5, `2026-12-28` p.5 |
 
 ## Groundedness check
 
