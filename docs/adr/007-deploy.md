@@ -25,8 +25,10 @@ from the committed digest and forecast files.
   with `uv sync --frozen --no-dev`, and starts uvicorn on
   port 8080. `fly.toml` and `render.yaml` hold the free-tier settings and the
   `/health` check. The image copies `data/digest` and `data/forecast`, not the
-  warehouse, so the data-quality gauge is left out on the host. Both configs
-  need the user's own account and app name.
+  warehouse, so the data-quality gauge is left out on the host. The API is
+  deployed: Render built the `render.yaml` Blueprint from this repo and serves
+  the container on the free plan at https://palengke-api-ecma.onrender.com.
+  `fly.toml` stays as the Fly.io alternative.
 - **Daily refresh: GitHub Actions schedule.** `.github/workflows/daily.yml` runs
   at 22:00 UTC (06:00 Manila). It runs the LangGraph pipeline with the 14 newest
   DA PDFs, rebuilds the digest and the report, applies the groundedness gate,
@@ -50,8 +52,14 @@ from the committed digest and forecast files.
   data-source change.
 - The `docker` job in CI builds and runs the image locally on the runner; it
   does not push the image to a registry.
-- The API image was built and run locally with Docker Desktop: `/`, `/health`,
-  `/version` and `/metrics` each returned 200. The API was not deployed to a
-  host. The static export was built and checked locally.
+- The API image was built and run locally with Docker Desktop, and the
+  `docker` job in CI does the same on every push. The live API was checked on
+  2026-12-28: `/`, `/health`, `/version` and `/metrics` each returned 200, and
+  `/metrics` showed freshness 10.38 hours, 6 of 6 claims grounded and WAPE
+  0.0619. The static export was built and checked locally.
+- The Render free plan sleeps the service after about 15 minutes without
+  traffic. The first request after that takes about one minute; the checks
+  above saw one 502 and 20 seconds of retry before the first 200. The free
+  plan also gives no uptime guarantee.
 - No secret is stored in the repository. Hosting tokens stay in the user's
   account or in GitHub Secrets.

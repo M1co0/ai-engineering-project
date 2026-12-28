@@ -8,6 +8,8 @@ scattered PDFs and statistical tables into one price warehouse, flags prices abo
 the suggested retail price, detects price spikes, forecasts the next period, and
 explains each movement with a citation to the source document.
 
+**Live:** [dashboard](https://m1co0.github.io/ai-engineering-project/) and [API](https://palengke-api-ecma.onrender.com). The API runs on the Render free plan, so the first request after about 15 minutes without traffic takes about one minute.
+
 **Status:** Phase 1 complete (Day 15 of 15). DA PDF fetch, parse and normalise, PSA OpenSTAT monthly series in DuckDB, DTI SRP bulletins parsed with alias matching, a 30-PDF extraction gold set with an accuracy report, the DA and DTI facts in DuckDB with a data-quality score per run, SRP flags and price-spike alerts with 32 hand-checked events, a rolling-origin forecast backtest that compares a seasonal-naive baseline with LightGBM, a resumable LangGraph pipeline over the whole run, cited answers over RA 7581 and DA/DTI advisories for 10 sample questions, a weekly digest in English, Tagalog and SMS with a groundedness CI gate, a Next.js dashboard published on GitHub Pages, and Prometheus metrics in a Docker image.
 
 ## Demo
@@ -27,14 +29,14 @@ Every number below comes from a committed report. No number is a target.
 | Spike alerts, hand-checked | 31 of 32 confirmed, precision 96.88% | [reports/alerts.md](reports/alerts.md) |
 | Forecast WAPE, 49 origins, 392 forecasts | 7.13% seasonal-naive, 6.19% LightGBM | [reports/forecast.md](reports/forecast.md) |
 | Cited answers, 10 sample questions | 10 of 10 cited, 15 of 15 sentences grounded | [reports/explain.md](reports/explain.md) |
-| Weekly digest, 2026-12-14 to 2026-12-20 | 7 of 7 claims grounded, 0 gate failures | [reports/digest.md](reports/digest.md) |
-| Freshness at digest build | 156.72 hours | [reports/digest.md](reports/digest.md) |
+| Weekly digest, 2026-12-22 to 2026-12-28 | 6 of 6 claims grounded, 0 gate failures | [reports/digest.md](reports/digest.md) |
+| Freshness at digest build | 10.38 hours | [reports/digest.md](reports/digest.md) |
 
 ## Cost
 
 Hosting and model spend: **$0**. The project calls no paid API and no LLM. The
-dashboard is static HTML on GitHub Pages. The API is one small container on a
-free Fly.io or Render plan. The digest, metrics and RAG run from committed files
+dashboard is static HTML on GitHub Pages. The API is one small container on the
+Render free plan. The digest, metrics and RAG run from committed files
 and local packages.
 
 ## The problem
@@ -141,18 +143,22 @@ npm run dev` serves it on `http://127.0.0.1:3000` from the committed
 export (`dashboard/out/`) and publishes it. One-time setup: in the repository,
 set Settings -> Pages -> Build and deployment -> Source to "GitHub Actions".
 The site then lives at https://m1co0.github.io/ai-engineering-project/.
-- **API (Fly.io or Render).** The root `Dockerfile` builds one image with
-`/`, `/health`, `/version` and `/metrics`. `fly.toml` and `render.yaml` hold the
-free-plan settings. Change the app name, sign in to your own account and deploy.
-The image carries the digest and forecast files, not the warehouse, so the
-data-quality gauge is not exposed on the host.
+- **API (Render).** The live API is at https://palengke-api-ecma.onrender.com.
+It runs the root `Dockerfile` on the Render free plan (region Singapore, health
+check `/health`) from the `render.yaml` Blueprint. The image carries the digest
+and forecast files, not the warehouse, so the data-quality gauge is not
+exposed on the host. On the free plan the service sleeps after about 15 minutes
+without traffic, so the first request takes about one minute. `fly.toml` holds
+the same settings for Fly.io if you prefer it.
 - **Neon Postgres.** Not needed by the deployed API. It stays the target if the
 checkpoints or the RAG corpus move off local files.
 
 See [docs/adr/007-deploy.md](docs/adr/007-deploy.md). The static export was
-built and checked locally. The Docker image was built and run locally with
-Docker Desktop: `/`, `/health`, `/version` and `/metrics` each returned 200.
-The API is not hosted yet.
+built and checked locally, and it is live on GitHub Pages. The Docker image was
+built and run locally with Docker Desktop. On 2026-12-28 the live API returned
+200 from `/`, `/health`, `/version` and `/metrics`. Live `/metrics` showed
+freshness 10.38 hours, 6 of 6 claims grounded and WAPE 0.0619, with no
+data-quality gauge.
 
 ## Project layout
 
