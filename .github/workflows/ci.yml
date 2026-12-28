@@ -38,6 +38,38 @@ jobs:
       - name: Tests
         run: uv run pytest
 
+  # Build the API image and check its endpoints, so a missing runtime library
+  # (libgomp1 for LightGBM, for example) fails here and not at deploy time.
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the API image
+        run: docker build -t palengke-api:ci .
+
+      - name: Start the container
+        run: docker run -d --name palengke-api -p 8080:8080 palengke-api:ci
+
+      - name: Check the endpoints
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8080/health >/dev/null; then
+              break
+            fi
+            sleep 2
+          done
+          for path in / /health /version /metrics; do
+            code=$(curl -sS -o /dev/null -w "%{http_code}" "http://127.0.0.1:8080${path}")
+            echo "GET ${path} -> ${code}"
+            test "${code}" = "200"
+          done
+
+      - name: Show container logs on failure
+        if: failure()
+        run: docker logs palengke-api
+
   # The gold gate needs the source PDFs, which are not committed. This job fetches
   # the 27 DA PDFs and 3 DTI bulletins of the gold set with the polite fetchers,
   # then runs the full test suite and the extraction gate from ADR-003.

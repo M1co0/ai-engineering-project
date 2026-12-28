@@ -109,11 +109,20 @@ uv run uvicorn palengke.main:app --reload --host 127.0.0.1 --port 8000
 `make check` runs the same three checks as CI. On Windows, use the `uv run` commands
 directly if `make` is not installed.
 
-CI has two jobs. `quality` runs lint, format, types, the digest groundedness gate,
+CI has three jobs. `quality` runs lint, format, types, the digest groundedness gate,
 unit tests and the forecast WAPE gate on the committed monthly series. `eval` fetches
 the 27 DA PDFs and 3 DTI bulletins of the gold set with the polite fetchers, then
 runs the extraction gate and the full test suite on them. The raw PDFs stay out of
 git and are restored from the Actions cache when the gold list does not change.
+`docker` builds the API image, starts the container and checks that `/`, `/health`,
+`/version` and `/metrics` return 200, so a missing runtime library fails CI.
+
+A `daily` workflow (`.github/workflows/daily.yml`) runs at 06:00 Manila time
+(22:00 UTC). It runs the whole pipeline with the 14 newest DA PDFs, rebuilds
+`data/digest/digest.json` and `reports/digest.md`, applies the groundedness gate,
+commits the new files and dispatches the Pages deploy. A failed run stops before
+the commit, so the dashboard keeps the last good digest. Start it by hand from
+Actions -> daily -> Run workflow.
 
 | Endpoint | Purpose |
 |---|---|
@@ -155,7 +164,7 @@ docs/               proposal and architecture decision records
 docs/adr/           one file per important technical decision
 docs/demo/          demo video
 infra/initdb/       Postgres bootstrap SQL
-.github/workflows/  CI: lint, format, types, tests, gold gate; Pages deploy
+.github/workflows/  CI (quality, eval, docker), Pages deploy, daily pipeline
 Dockerfile          API image (Fly.io, Render)
 fly.toml            Fly.io free-plan config
 render.yaml         Render free-plan blueprint
@@ -208,8 +217,9 @@ published on GitHub Pages, the API `Dockerfile` with `fly.toml` and
 - The Tagalog digest comes from fixed templates and is not yet reviewed by a
   bilingual speaker.
 - The digest does not forecast; the PSA monthly series end at 2021-01.
-- The deployed dashboard shows the digest of the last commit. No scheduler runs
-  the pipeline on a timer yet.
+- The daily workflow refreshes the digest at 06:00 Manila time. If a data source
+  fails, the run stops before the commit and the dashboard keeps the last good
+  digest.
 - SRP matching is approximate: an SRP applies to a brand and pack size, not to a
   loose market good.
 - Prices are DA market observations. They can be delayed, incomplete or wrong.

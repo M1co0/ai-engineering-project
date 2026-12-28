@@ -1,0 +1,72 @@
+name: daily
+
+# Run the daily pipeline, rebuild the weekly digest and commit it, so the
+# GitHub Pages dashboard updates without a manual step.
+#
+# A commit made with GITHUB_TOKEN does not trigger the push events in ci.yml
+# or pages.yml. The last step therefore dispatches pages.yml explicitly
+# (workflow_dispatch is the exception to that rule).
+on:
+  schedule:
+    # 22:00 UTC is 06:00 in Manila, after the DA posts the previous day's PDFs.
+    - cron: "0 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PALENGKE_CRAWL_MIN_DELAY_SECONDS: "1.0"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      # 14 newest DA PDFs: the digest compares 7 editions with the 7 before.
+      - name: Run the daily pipeline
+        run: uv run python -m palengke.pipeline run --da-limit 14
+
+      - name: Build the weekly digest
+        run: >-
+          uv run python -m palengke.digest.weekly
+          --write-digest data/digest/digest.json
+          --report reports/digest.md
+
+      - name: Apply the groundedness gate
+        run: uv run python -m palengke.digest.weekly --check
+
+      - name: Commit the new digest
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/digest/digest.json reports/digest.md
+          if git diff --cached --quiet; then
+            echo "digest is unchanged; nothing to commit"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "chore: refresh the weekly digest from the daily pipeline"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Deploy the dashboard
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

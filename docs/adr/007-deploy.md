@@ -27,6 +27,16 @@ from the committed digest and forecast files.
   `/health` check. The image copies `data/digest` and `data/forecast`, not the
   warehouse, so the data-quality gauge is left out on the host. Both configs
   need the user's own account and app name.
+- **Daily refresh: GitHub Actions schedule.** `.github/workflows/daily.yml` runs
+  at 22:00 UTC (06:00 Manila). It runs the LangGraph pipeline with the 14 newest
+  DA PDFs, rebuilds the digest and the report, applies the groundedness gate,
+  commits `data/digest/digest.json` and `reports/digest.md`, then dispatches
+  `pages.yml` with `gh workflow run`. The dispatch is needed because a commit
+  made with `GITHUB_TOKEN` does not trigger push workflows. A failed run stops
+  before the commit and the dashboard keeps the last good digest.
+- **API image check in CI.** The `docker` job in `ci.yml` builds the image,
+  starts the container and requires 200 from `/`, `/health`, `/version` and
+  `/metrics`. A missing runtime library such as `libgomp1` fails CI.
 - **API root.** `GET /` returns the name, version, description, disclaimer and
   the endpoint list, so the disclaimer is in the API itself (PROPOSAL section 11).
 - **Postgres + Neon.** The brief names Neon as the managed Postgres target. The
@@ -35,8 +45,11 @@ from the committed digest and forecast files.
 
 ## Limits
 
-- The dashboard shows the digest of the last commit. It does not fetch new data
-  on its own; a scheduled pipeline run is not set up.
+- The dashboard shows the digest of the last commit. The daily workflow
+  refreshes it at 06:00 Manila time; a scheduled run is not tested on every
+  data-source change.
+- The `docker` job in CI builds and runs the image locally on the runner; it
+  does not push the image to a registry.
 - The API image was built and run locally with Docker Desktop: `/`, `/health`,
   `/version` and `/metrics` each returned 200. The API was not deployed to a
   host. The static export was built and checked locally.
