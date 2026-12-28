@@ -30,7 +30,7 @@ Every number below comes from a committed report. No number is a target.
 | Forecast WAPE, 49 origins, 392 forecasts | 7.13% seasonal-naive, 6.19% LightGBM | [reports/forecast.md](reports/forecast.md) |
 | Cited answers, 10 sample questions | 10 of 10 cited, 15 of 15 sentences grounded | [reports/explain.md](reports/explain.md) |
 | Weekly digest, 2026-12-22 to 2026-12-28 | 7 of 7 claims grounded, 0 gate failures | [reports/digest.md](reports/digest.md) |
-| Freshness at digest build | 12.59 hours | [reports/digest.md](reports/digest.md) |
+| Freshness at digest build | 12.75 hours | [reports/digest.md](reports/digest.md) |
 
 ## Cost
 
@@ -157,7 +157,7 @@ See [docs/adr/007-deploy.md](docs/adr/007-deploy.md). The static export was
 built and checked locally, and it is live on GitHub Pages. The Docker image was
 built and run locally with Docker Desktop. On 2026-12-28 the live API returned
 200 from `/`, `/health`, `/version` and `/metrics`. Live `/metrics` showed
-groundedness 1 (7 of 7 claims), freshness 12.59 hours and WAPE 0.0619, with
+groundedness 1 (7 of 7 claims), freshness 12.75 hours and WAPE 0.0619, with
 no data-quality gauge.
 
 ## Project layout

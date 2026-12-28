@@ -58,8 +58,10 @@ from the committed digest and forecast files.
 - The API image was built and run locally with Docker Desktop, and the
   `docker` job in CI does the same on every push. The live API was checked on
   2026-12-28: `/`, `/health`, `/version` and `/metrics` each returned 200, and
-  `/metrics` showed groundedness 1 (7 of 7 claims), freshness 12.59 hours and
-  WAPE 0.0619. The static export was built and checked locally.
+  `/metrics` showed groundedness 1 (7 of 7 claims), freshness 12.75 hours and
+  WAPE 0.0619. The static export was built and checked locally. Render redeploys
+  on each new commit to `main`, including the digest commits from the daily
+  workflow.
 - The Render free plan sleeps the service after about 15 minutes without
   traffic. The first request after that takes about one minute; the checks
   above saw one 502 and 20 seconds of retry before the first 200. The free
