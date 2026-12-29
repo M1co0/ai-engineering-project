@@ -8,7 +8,7 @@ scattered PDFs and statistical tables into one price warehouse, flags prices abo
 the suggested retail price, detects price spikes, forecasts the next period, and
 explains each movement with a citation to the source document.
 
-**Live:** [dashboard](https://m1co0.github.io/ai-engineering-project/) and [API](https://palengke-api-ecma.onrender.com). The API runs on the Render free plan, so the first request after about 15 minutes without traffic takes about one minute.
+**Live:** [dashboard](https://m1co0.github.io/palengke-ph/) and [API](https://palengke-api-ecma.onrender.com). The API runs on the Render free plan, so the first request after about 15 minutes without traffic takes about one minute.
 
 **Status:** Phase 1 complete (Day 15 of 15). DA PDF fetch, parse and normalise, PSA OpenSTAT monthly series in DuckDB, DTI SRP bulletins parsed with alias matching, a 30-PDF extraction gold set with an accuracy report, the DA and DTI facts in DuckDB with a data-quality score per run, SRP flags and price-spike alerts with 33 hand-checked events, a rolling-origin forecast backtest that compares a seasonal-naive baseline with LightGBM, a resumable LangGraph pipeline over the whole run, cited answers over RA 7581 and DA/DTI advisories for 10 sample questions, a weekly digest in English, Tagalog and SMS with a groundedness CI gate, a Next.js dashboard published on GitHub Pages, and Prometheus metrics in a Docker image.
 
@@ -145,7 +145,10 @@ npm run dev` serves it on `http://127.0.0.1:3000` from the committed
 - **Dashboard (GitHub Pages).** `.github/workflows/pages.yml` builds the static
 export (`dashboard/out/`) and publishes it. One-time setup: in the repository,
 set Settings -> Pages -> Build and deployment -> Source to "GitHub Actions".
-The site then lives at https://m1co0.github.io/ai-engineering-project/.
+The site then lives at the dashboard link above (base path = repository name).
+The Pages base path is derived from the repository name in the workflow, and
+the only repo URL in code is `REPO_URL` in `src/palengke/config.py`, so a future
+rename needs at most that one constant.
 - **API (Render).** The live API is at https://palengke-api-ecma.onrender.com.
 It runs the root `Dockerfile` on the Render free plan (region Singapore, health
 check `/health`) from the `render.yaml` Blueprint. The image carries the digest

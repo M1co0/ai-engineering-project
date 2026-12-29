@@ -5,6 +5,11 @@ from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+# The one place that holds the repository URL. Rename the repo, edit this value,
+# and the crawler user agent follows. The dashboard base path comes from the
+# repository name in .github/workflows/pages.yml and needs no edit at all.
+REPO_URL = "https://github.com/M1co0/palengke-ph"
+
 
 class Settings(BaseSettings):
     """Application settings.
@@ -23,10 +28,7 @@ class Settings(BaseSettings):
     environment: str = "local"
     database_url: str = "postgresql://palengke:palengke@127.0.0.1:5432/palengke"
     data_dir: Path = Path("data")
-    user_agent: str = (
-        "palengke/0.1 (+https://github.com/M1co0/ai-engineering-project; "
-        "public data research project)"
-    )
+    user_agent: str = f"palengke/0.1 (+{REPO_URL}; public data research project)"
 
     # Crawling limits. The sources are public services, so stay slow and polite.
     crawl_min_delay_seconds: float = 2.0

@@ -14,9 +14,10 @@ from the committed digest and forecast files.
 
 - **Dashboard: GitHub Pages, static export.** `next.config.mjs` sets
   `output: "export"`. `next build` writes `dashboard/out/` (HTML, CSS, JS).
-  `.github/workflows/pages.yml` builds it with
-  `NEXT_PUBLIC_BASE_PATH=/ai-engineering-project` and publishes it with
-  `actions/deploy-pages`. The page reads the digest at build time, so a change
+  `.github/workflows/pages.yml` builds it with `NEXT_PUBLIC_BASE_PATH` set to
+  the repository name (`/${{ github.event.repository.name }}`) and publishes it
+  with `actions/deploy-pages`, so a repo rename needs no edit there. The crawler
+  user agent URL comes from one constant, `REPO_URL` in `src/palengke/config.py`. The page reads the digest at build time, so a change
   to `data/digest/digest.json` triggers a new deploy. No server and no account
   beyond the repository are needed. One-time setup: in the repository, set
   Settings -> Pages -> Build and deployment -> Source to "GitHub Actions".

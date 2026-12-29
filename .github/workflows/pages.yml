@@ -40,7 +40,9 @@ jobs:
       - name: Build the static dashboard
         working-directory: dashboard
         env:
-          NEXT_PUBLIC_BASE_PATH: /ai-engineering-project
+          # Project Pages serves the site under the repository name, so derive
+          # the base path from it. A repo rename needs no edit here.
+          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
         run: npm run build
 
       - uses: actions/upload-pages-artifact@v3
