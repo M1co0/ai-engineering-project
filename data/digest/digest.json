@@ -1,191 +1,41 @@
 {
   "day": 14,
-  "week_start": "2026-12-23",
-  "week_end": "2026-12-29",
+  "week_start": "2026-12-24",
+  "week_end": "2026-12-30",
   "week_days": [
-    "2026-12-23",
     "2026-12-24",
     "2026-12-25",
     "2026-12-26",
     "2026-12-27",
     "2026-12-28",
-    "2026-12-29"
+    "2026-12-29",
+    "2026-12-30"
   ],
   "previous_days": [
-    "2026-12-16",
     "2026-12-17",
     "2026-12-18",
     "2026-12-19",
     "2026-12-20",
     "2026-12-21",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-23"
   ],
-  "generated_at": "2026-12-30T02:29:46+00:00",
+  "generated_at": "2026-12-31T02:14:09+00:00",
   "documents_in_week": 7,
   "claims": [
     {
       "claim_id": "c01",
       "kind": "price_up",
-      "commodity_id": "highland_vegetables_bell_pepper_green",
-      "text_en": "Bell Pepper (Green), Local (kg) rose 21.2% week on week, from P213.78 to P259.03 on average across DA daily prices.",
-      "text_tl": "Umakyat ng 21.2% ang presyo ng Bell Pepper (Green), Local (kg) kumpara sa nakaraang linggo: P213.78 naging P259.03 (average ng araw-araw na presyo ng DA).",
-      "value": {
-        "week_avg": "259.03",
-        "prev_avg": "213.78",
-        "change_pct": "21.17",
-        "unit": "kg"
-      },
-      "evidence": [
-        {
-          "doc_id": "2026-12-23",
-          "doc_date": "2026-12-23",
-          "source_page": 9,
-          "commodity": "Bell Pepper (Green), Local",
-          "specification": "Medium (151-250 gm/pc)",
-          "unit": "kg",
-          "price_php": "246.99"
-        },
-        {
-          "doc_id": "2026-12-24",
-          "doc_date": "2026-12-24",
-          "source_page": 9,
-          "commodity": "Bell Pepper (Green), Local",
-          "specification": "Medium (151-250 gm/pc)",
-          "unit": "kg",
-          "price_php": "258.31"
-        },
-        {
-          "doc_id": "2026-12-25",
-          "doc_date": "2026-12-25",
-          "source_page": 9,
-          "commodity": "Bell Pepper (Green), Local",
-          "specification": "Medium (151-250 gm/pc)",
-          "unit": "kg",
-          "price_php": "258.31"
-        },
-        {
-          "doc_id": "2026-12-26",
-          "doc_date": "2026-12-26",
-          "source_page": 9,
-          "commodity": "Bell Pepper (Green), Local",
-          "specification": "Medium (151-250 gm/pc)",
-          "unit": "kg",
-          "price_php": "276.67"
-        },
-        {
-          "doc_id": "2026-12-27",
-          "doc_date": "2026-12-27",
-          "source_page": 9,
-          "commodity": "Bell Pepper (Green), Local",
-          "specification": "Medium (151-250 gm/pc)",
-          "unit": "kg",
-          "price_php": "264.16"
-        },
-        {
-          "doc_id": "2026-12-28",
-          "doc_date": "2026-12-28",
-          "source_page": 9,
-          "commodity": "Bell Pepper (Green), Local",
-          "specification": "Medium (151-250 gm/pc)",
-          "unit": "kg",
-          "price_php": "250.42"
-        },
-        {
-          "doc_id": "2026-12-29",
-          "doc_date": "2026-12-29",
-          "source_page": 9,
-          "commodity": "Bell Pepper (Green), Local",
-          "specification": "Medium (151-250 gm/pc)",
-          "unit": "kg",
-          "price_php": "258.37"
-        },
-        {
-          "doc_id": "2026-12-16",
-          "doc_date": "2026-12-16",
-          "source_page": 9,
-          "commodity": "Bell Pepper (Green), Local",
-          "specification": "Medium (151-250 gm/pc)",
-          "unit": "kg",
-          "price_php": "203.90"
-        },
-        {
-          "doc_id": "2026-12-17",
-          "doc_date": "2026-12-17",
-          "source_page": 9,
-          "commodity": "Bell Pepper (Green), Local",
-          "specification": "Medium (151-250 gm/pc)",
-          "unit": "kg",
-          "price_php": "213.64"
-        },
-        {
-          "doc_id": "2026-12-18",
-          "doc_date": "2026-12-18",
-          "source_page": 9,
-          "commodity": "Bell Pepper (Green), Local",
-          "specification": "Medium (151-250 gm/pc)",
-          "unit": "kg",
-          "price_php": "210.00"
-        },
-        {
-          "doc_id": "2026-12-19",
-          "doc_date": "2026-12-19",
-          "source_page": 9,
-          "commodity": "Bell Pepper (Green), Local",
-          "specification": "Medium (151-250 gm/pc)",
-          "unit": "kg",
-          "price_php": "217.28"
-        },
-        {
-          "doc_id": "2026-12-20",
-          "doc_date": "2026-12-20",
-          "source_page": 9,
-          "commodity": "Bell Pepper (Green), Local",
-          "specification": "Medium (151-250 gm/pc)",
-          "unit": "kg",
-          "price_php": "217.50"
-        },
-        {
-          "doc_id": "2026-12-21",
-          "doc_date": "2026-12-21",
-          "source_page": 9,
-          "commodity": "Bell Pepper (Green), Local",
-          "specification": "Medium (151-250 gm/pc)",
-          "unit": "kg",
-          "price_php": "207.14"
-        },
-        {
-          "doc_id": "2026-12-22",
-          "doc_date": "2026-12-22",
-          "source_page": 9,
-          "commodity": "Bell Pepper (Green), Local",
-          "specification": "Medium (151-250 gm/pc)",
-          "unit": "kg",
-          "price_php": "226.98"
-        }
-      ]
-    },
-    {
-      "claim_id": "c02",
-      "kind": "price_up",
       "commodity_id": "tamban",
-      "text_en": "Sardines (Tamban), Local (kg) rose 18.5% week on week, from P195.06 to P231.23 on average across DA daily prices.",
-      "text_tl": "Umakyat ng 18.5% ang presyo ng Sardines (Tamban), Local (kg) kumpara sa nakaraang linggo: P195.06 naging P231.23 (average ng araw-araw na presyo ng DA).",
+      "text_en": "Sardines (Tamban), Local (kg) rose 19.9% week on week, from P198.96 to P238.56 on average across DA daily prices.",
+      "text_tl": "Umakyat ng 19.9% ang presyo ng Sardines (Tamban), Local (kg) kumpara sa nakaraang linggo: P198.96 naging P238.56 (average ng araw-araw na presyo ng DA).",
       "value": {
-        "week_avg": "231.23",
-        "prev_avg": "195.06",
-        "change_pct": "18.54",
+        "week_avg": "238.56",
+        "prev_avg": "198.96",
+        "change_pct": "19.90",
         "unit": "kg"
       },
       "evidence": [
-        {
-          "doc_id": "2026-12-23",
-          "doc_date": "2026-12-23",
-          "source_page": 2,
-          "commodity": "Sardines (Tamban), Local",
-          "specification": "Medium, Fresh or Chilled",
-          "unit": "kg",
-          "price_php": "219.02"
-        },
         {
           "doc_id": "2026-12-24",
           "doc_date": "2026-12-24",
@@ -259,13 +109,22 @@
           "price_php": "240.00"
         },
         {
-          "doc_id": "2026-12-16",
-          "doc_date": "2026-12-16",
+          "doc_id": "2026-12-30",
+          "doc_date": "2026-12-30",
           "source_page": 2,
           "commodity": "Sardines (Tamban), Local",
           "specification": "Medium, Fresh or Chilled",
           "unit": "kg",
-          "price_php": "191.67"
+          "price_php": "240.65"
+        },
+        {
+          "doc_id": "2026-12-30",
+          "doc_date": "2026-12-30",
+          "source_page": 2,
+          "commodity": "Sardines (Tamban), Imported",
+          "specification": "Frozen",
+          "unit": "kg",
+          "price_php": "300.00"
         },
         {
           "doc_id": "2026-12-17",
@@ -320,31 +179,31 @@
           "specification": "Medium, Fresh or Chilled",
           "unit": "kg",
           "price_php": "200.47"
+        },
+        {
+          "doc_id": "2026-12-23",
+          "doc_date": "2026-12-23",
+          "source_page": 2,
+          "commodity": "Sardines (Tamban), Local",
+          "specification": "Medium, Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "219.02"
         }
       ]
     },
     {
-      "claim_id": "c03",
+      "claim_id": "c02",
       "kind": "price_up",
       "commodity_id": "sili_berde",
-      "text_en": "Chilli (Green), Local (kg) rose 18.3% week on week, from P127.68 to P151.07 on average across DA daily prices.",
-      "text_tl": "Umakyat ng 18.3% ang presyo ng Chilli (Green), Local (kg) kumpara sa nakaraang linggo: P127.68 naging P151.07 (average ng araw-araw na presyo ng DA).",
+      "text_en": "Chilli (Green), Local (kg) rose 18.8% week on week, from P129.90 to P154.39 on average across DA daily prices.",
+      "text_tl": "Umakyat ng 18.8% ang presyo ng Chilli (Green), Local (kg) kumpara sa nakaraang linggo: P129.90 naging P154.39 (average ng araw-araw na presyo ng DA).",
       "value": {
-        "week_avg": "151.07",
-        "prev_avg": "127.68",
-        "change_pct": "18.32",
+        "week_avg": "154.39",
+        "prev_avg": "129.90",
+        "change_pct": "18.85",
         "unit": "kg"
       },
       "evidence": [
-        {
-          "doc_id": "2026-12-23",
-          "doc_date": "2026-12-23",
-          "source_page": 9,
-          "commodity": "Chilli (Green), Local",
-          "specification": "Haba/Panigang",
-          "unit": "kg",
-          "price_php": "137.11"
-        },
         {
           "doc_id": "2026-12-24",
           "doc_date": "2026-12-24",
@@ -400,13 +259,13 @@
           "price_php": "163.24"
         },
         {
-          "doc_id": "2026-12-16",
-          "doc_date": "2026-12-16",
+          "doc_id": "2026-12-30",
+          "doc_date": "2026-12-30",
           "source_page": 9,
           "commodity": "Chilli (Green), Local",
           "specification": "Haba/Panigang",
           "unit": "kg",
-          "price_php": "121.60"
+          "price_php": "160.38"
         },
         {
           "doc_id": "2026-12-17",
@@ -461,6 +320,156 @@
           "specification": "Haba/Panigang",
           "unit": "kg",
           "price_php": "134.44"
+        },
+        {
+          "doc_id": "2026-12-23",
+          "doc_date": "2026-12-23",
+          "source_page": 9,
+          "commodity": "Chilli (Green), Local",
+          "specification": "Haba/Panigang",
+          "unit": "kg",
+          "price_php": "137.11"
+        }
+      ]
+    },
+    {
+      "claim_id": "c03",
+      "kind": "price_up",
+      "commodity_id": "highland_vegetables_bell_pepper_green",
+      "text_en": "Bell Pepper (Green), Local (kg) rose 18.0% week on week, from P219.93 to P259.50 on average across DA daily prices.",
+      "text_tl": "Umakyat ng 18.0% ang presyo ng Bell Pepper (Green), Local (kg) kumpara sa nakaraang linggo: P219.93 naging P259.50 (average ng araw-araw na presyo ng DA).",
+      "value": {
+        "week_avg": "259.50",
+        "prev_avg": "219.93",
+        "change_pct": "17.99",
+        "unit": "kg"
+      },
+      "evidence": [
+        {
+          "doc_id": "2026-12-24",
+          "doc_date": "2026-12-24",
+          "source_page": 9,
+          "commodity": "Bell Pepper (Green), Local",
+          "specification": "Medium (151-250 gm/pc)",
+          "unit": "kg",
+          "price_php": "258.31"
+        },
+        {
+          "doc_id": "2026-12-25",
+          "doc_date": "2026-12-25",
+          "source_page": 9,
+          "commodity": "Bell Pepper (Green), Local",
+          "specification": "Medium (151-250 gm/pc)",
+          "unit": "kg",
+          "price_php": "258.31"
+        },
+        {
+          "doc_id": "2026-12-26",
+          "doc_date": "2026-12-26",
+          "source_page": 9,
+          "commodity": "Bell Pepper (Green), Local",
+          "specification": "Medium (151-250 gm/pc)",
+          "unit": "kg",
+          "price_php": "276.67"
+        },
+        {
+          "doc_id": "2026-12-27",
+          "doc_date": "2026-12-27",
+          "source_page": 9,
+          "commodity": "Bell Pepper (Green), Local",
+          "specification": "Medium (151-250 gm/pc)",
+          "unit": "kg",
+          "price_php": "264.16"
+        },
+        {
+          "doc_id": "2026-12-28",
+          "doc_date": "2026-12-28",
+          "source_page": 9,
+          "commodity": "Bell Pepper (Green), Local",
+          "specification": "Medium (151-250 gm/pc)",
+          "unit": "kg",
+          "price_php": "250.42"
+        },
+        {
+          "doc_id": "2026-12-29",
+          "doc_date": "2026-12-29",
+          "source_page": 9,
+          "commodity": "Bell Pepper (Green), Local",
+          "specification": "Medium (151-250 gm/pc)",
+          "unit": "kg",
+          "price_php": "258.37"
+        },
+        {
+          "doc_id": "2026-12-30",
+          "doc_date": "2026-12-30",
+          "source_page": 9,
+          "commodity": "Bell Pepper (Green), Local",
+          "specification": "Medium (151-250 gm/pc)",
+          "unit": "kg",
+          "price_php": "250.29"
+        },
+        {
+          "doc_id": "2026-12-17",
+          "doc_date": "2026-12-17",
+          "source_page": 9,
+          "commodity": "Bell Pepper (Green), Local",
+          "specification": "Medium (151-250 gm/pc)",
+          "unit": "kg",
+          "price_php": "213.64"
+        },
+        {
+          "doc_id": "2026-12-18",
+          "doc_date": "2026-12-18",
+          "source_page": 9,
+          "commodity": "Bell Pepper (Green), Local",
+          "specification": "Medium (151-250 gm/pc)",
+          "unit": "kg",
+          "price_php": "210.00"
+        },
+        {
+          "doc_id": "2026-12-19",
+          "doc_date": "2026-12-19",
+          "source_page": 9,
+          "commodity": "Bell Pepper (Green), Local",
+          "specification": "Medium (151-250 gm/pc)",
+          "unit": "kg",
+          "price_php": "217.28"
+        },
+        {
+          "doc_id": "2026-12-20",
+          "doc_date": "2026-12-20",
+          "source_page": 9,
+          "commodity": "Bell Pepper (Green), Local",
+          "specification": "Medium (151-250 gm/pc)",
+          "unit": "kg",
+          "price_php": "217.50"
+        },
+        {
+          "doc_id": "2026-12-21",
+          "doc_date": "2026-12-21",
+          "source_page": 9,
+          "commodity": "Bell Pepper (Green), Local",
+          "specification": "Medium (151-250 gm/pc)",
+          "unit": "kg",
+          "price_php": "207.14"
+        },
+        {
+          "doc_id": "2026-12-22",
+          "doc_date": "2026-12-22",
+          "source_page": 9,
+          "commodity": "Bell Pepper (Green), Local",
+          "specification": "Medium (151-250 gm/pc)",
+          "unit": "kg",
+          "price_php": "226.98"
+        },
+        {
+          "doc_id": "2026-12-23",
+          "doc_date": "2026-12-23",
+          "source_page": 9,
+          "commodity": "Bell Pepper (Green), Local",
+          "specification": "Medium (151-250 gm/pc)",
+          "unit": "kg",
+          "price_php": "246.99"
         }
       ]
     },
@@ -468,33 +477,15 @@
       "claim_id": "c04",
       "kind": "price_down",
       "commodity_id": "fruits_mango",
-      "text_en": "Mango (kg) fell 10.0% week on week, from P178.64 to P160.74 on average across DA daily prices.",
-      "text_tl": "Bumaba ng 10.0% ang presyo ng Mango (kg) kumpara sa nakaraang linggo: P178.64 naging P160.74 (average ng araw-araw na presyo ng DA).",
+      "text_en": "Mango (kg) fell 9.1% week on week, from P176.81 to P160.79 on average across DA daily prices.",
+      "text_tl": "Bumaba ng 9.1% ang presyo ng Mango (kg) kumpara sa nakaraang linggo: P176.81 naging P160.79 (average ng araw-araw na presyo ng DA).",
       "value": {
-        "week_avg": "160.74",
-        "prev_avg": "178.64",
-        "change_pct": "-10.02",
+        "week_avg": "160.79",
+        "prev_avg": "176.81",
+        "change_pct": "-9.06",
         "unit": "kg"
       },
       "evidence": [
-        {
-          "doc_id": "2026-12-23",
-          "doc_date": "2026-12-23",
-          "source_page": 11,
-          "commodity": "Mango",
-          "specification": "Carabao Variety, Ripe (3-4 pcs/kg)",
-          "unit": "kg",
-          "price_php": "217.29"
-        },
-        {
-          "doc_id": "2026-12-23",
-          "doc_date": "2026-12-23",
-          "source_page": 11,
-          "commodity": "Mango",
-          "specification": "Indian Mango Variety",
-          "unit": "kg",
-          "price_php": "112.63"
-        },
         {
           "doc_id": "2026-12-24",
           "doc_date": "2026-12-24",
@@ -604,22 +595,22 @@
           "price_php": "102.78"
         },
         {
-          "doc_id": "2026-12-16",
-          "doc_date": "2026-12-16",
+          "doc_id": "2026-12-30",
+          "doc_date": "2026-12-30",
           "source_page": 11,
           "commodity": "Mango",
           "specification": "Carabao Variety, Ripe (3-4 pcs/kg)",
           "unit": "kg",
-          "price_php": "234.14"
+          "price_php": "218.26"
         },
         {
-          "doc_id": "2026-12-16",
-          "doc_date": "2026-12-16",
+          "doc_id": "2026-12-30",
+          "doc_date": "2026-12-30",
           "source_page": 11,
           "commodity": "Mango",
           "specification": "Indian Mango Variety",
           "unit": "kg",
-          "price_php": "121.33"
+          "price_php": "112.31"
         },
         {
           "doc_id": "2026-12-17",
@@ -728,422 +719,67 @@
           "specification": "Indian Mango Variety",
           "unit": "kg",
           "price_php": "120.86"
+        },
+        {
+          "doc_id": "2026-12-23",
+          "doc_date": "2026-12-23",
+          "source_page": 11,
+          "commodity": "Mango",
+          "specification": "Carabao Variety, Ripe (3-4 pcs/kg)",
+          "unit": "kg",
+          "price_php": "217.29"
+        },
+        {
+          "doc_id": "2026-12-23",
+          "doc_date": "2026-12-23",
+          "source_page": 11,
+          "commodity": "Mango",
+          "specification": "Indian Mango Variety",
+          "unit": "kg",
+          "price_php": "112.63"
         }
       ]
     },
     {
       "claim_id": "c05",
       "kind": "price_down",
-      "commodity_id": "pork_rind_skin",
-      "text_en": "Rind/Skin, Local (kg) fell 5.1% week on week, from P125.13 to P118.70 on average across DA daily prices.",
-      "text_tl": "Bumaba ng 5.1% ang presyo ng Rind/Skin, Local (kg) kumpara sa nakaraang linggo: P125.13 naging P118.70 (average ng araw-araw na presyo ng DA).",
-      "value": {
-        "week_avg": "118.70",
-        "prev_avg": "125.13",
-        "change_pct": "-5.14",
-        "unit": "kg"
-      },
-      "evidence": [
-        {
-          "doc_id": "2026-12-23",
-          "doc_date": "2026-12-23",
-          "source_page": 5,
-          "commodity": "Rind/Skin, Local",
-          "specification": "Fresh or Chilled",
-          "unit": "kg",
-          "price_php": "95.36"
-        },
-        {
-          "doc_id": "2026-12-23",
-          "doc_date": "2026-12-23",
-          "source_page": 5,
-          "commodity": "Rind/Skin, Imported",
-          "specification": "Frozen",
-          "unit": "kg",
-          "price_php": "150.00"
-        },
-        {
-          "doc_id": "2026-12-24",
-          "doc_date": "2026-12-24",
-          "source_page": 5,
-          "commodity": "Rind/Skin, Local",
-          "specification": "Fresh or Chilled",
-          "unit": "kg",
-          "price_php": "108.70"
-        },
-        {
-          "doc_id": "2026-12-24",
-          "doc_date": "2026-12-24",
-          "source_page": 5,
-          "commodity": "Rind/Skin, Imported",
-          "specification": "Frozen",
-          "unit": "kg",
-          "price_php": "140.00"
-        },
-        {
-          "doc_id": "2026-12-25",
-          "doc_date": "2026-12-25",
-          "source_page": 5,
-          "commodity": "Rind/Skin, Local",
-          "specification": "Fresh or Chilled",
-          "unit": "kg",
-          "price_php": "108.70"
-        },
-        {
-          "doc_id": "2026-12-25",
-          "doc_date": "2026-12-25",
-          "source_page": 5,
-          "commodity": "Rind/Skin, Imported",
-          "specification": "Frozen",
-          "unit": "kg",
-          "price_php": "140.00"
-        },
-        {
-          "doc_id": "2026-12-26",
-          "doc_date": "2026-12-26",
-          "source_page": 5,
-          "commodity": "Rind/Skin, Local",
-          "specification": "Fresh or Chilled",
-          "unit": "kg",
-          "price_php": "86.36"
-        },
-        {
-          "doc_id": "2026-12-27",
-          "doc_date": "2026-12-27",
-          "source_page": 5,
-          "commodity": "Rind/Skin, Local",
-          "specification": "Fresh or Chilled",
-          "unit": "kg",
-          "price_php": "104.67"
-        },
-        {
-          "doc_id": "2026-12-27",
-          "doc_date": "2026-12-27",
-          "source_page": 5,
-          "commodity": "Rind/Skin, Imported",
-          "specification": "Frozen",
-          "unit": "kg",
-          "price_php": "140.00"
-        },
-        {
-          "doc_id": "2026-12-28",
-          "doc_date": "2026-12-28",
-          "source_page": 5,
-          "commodity": "Rind/Skin, Local",
-          "specification": "Fresh or Chilled",
-          "unit": "kg",
-          "price_php": "90.34"
-        },
-        {
-          "doc_id": "2026-12-28",
-          "doc_date": "2026-12-28",
-          "source_page": 5,
-          "commodity": "Rind/Skin, Imported",
-          "specification": "Frozen",
-          "unit": "kg",
-          "price_php": "160.00"
-        },
-        {
-          "doc_id": "2026-12-29",
-          "doc_date": "2026-12-29",
-          "source_page": 5,
-          "commodity": "Rind/Skin, Local",
-          "specification": "Fresh or Chilled",
-          "unit": "kg",
-          "price_php": "111.25"
-        },
-        {
-          "doc_id": "2026-12-29",
-          "doc_date": "2026-12-29",
-          "source_page": 5,
-          "commodity": "Rind/Skin, Imported",
-          "specification": "Frozen",
-          "unit": "kg",
-          "price_php": "140.00"
-        },
-        {
-          "doc_id": "2026-12-16",
-          "doc_date": "2026-12-16",
-          "source_page": 5,
-          "commodity": "Rind/Skin, Local",
-          "specification": "Fresh or Chilled",
-          "unit": "kg",
-          "price_php": "99.12"
-        },
-        {
-          "doc_id": "2026-12-16",
-          "doc_date": "2026-12-16",
-          "source_page": 5,
-          "commodity": "Rind/Skin, Imported",
-          "specification": "Frozen",
-          "unit": "kg",
-          "price_php": "160.00"
-        },
-        {
-          "doc_id": "2026-12-17",
-          "doc_date": "2026-12-17",
-          "source_page": 5,
-          "commodity": "Rind/Skin, Local",
-          "specification": "Fresh or Chilled",
-          "unit": "kg",
-          "price_php": "105.00"
-        },
-        {
-          "doc_id": "2026-12-17",
-          "doc_date": "2026-12-17",
-          "source_page": 5,
-          "commodity": "Rind/Skin, Imported",
-          "specification": "Frozen",
-          "unit": "kg",
-          "price_php": "140.00"
-        },
-        {
-          "doc_id": "2026-12-18",
-          "doc_date": "2026-12-18",
-          "source_page": 5,
-          "commodity": "Rind/Skin, Local",
-          "specification": "Fresh or Chilled",
-          "unit": "kg",
-          "price_php": "104.21"
-        },
-        {
-          "doc_id": "2026-12-18",
-          "doc_date": "2026-12-18",
-          "source_page": 5,
-          "commodity": "Rind/Skin, Imported",
-          "specification": "Frozen",
-          "unit": "kg",
-          "price_php": "150.00"
-        },
-        {
-          "doc_id": "2026-12-19",
-          "doc_date": "2026-12-19",
-          "source_page": 5,
-          "commodity": "Rind/Skin, Local",
-          "specification": "Fresh or Chilled",
-          "unit": "kg",
-          "price_php": "108.42"
-        },
-        {
-          "doc_id": "2026-12-19",
-          "doc_date": "2026-12-19",
-          "source_page": 5,
-          "commodity": "Rind/Skin, Imported",
-          "specification": "Frozen",
-          "unit": "kg",
-          "price_php": "140.00"
-        },
-        {
-          "doc_id": "2026-12-20",
-          "doc_date": "2026-12-20",
-          "source_page": 5,
-          "commodity": "Rind/Skin, Local",
-          "specification": "Fresh or Chilled",
-          "unit": "kg",
-          "price_php": "108.42"
-        },
-        {
-          "doc_id": "2026-12-20",
-          "doc_date": "2026-12-20",
-          "source_page": 5,
-          "commodity": "Rind/Skin, Imported",
-          "specification": "Frozen",
-          "unit": "kg",
-          "price_php": "140.00"
-        },
-        {
-          "doc_id": "2026-12-21",
-          "doc_date": "2026-12-21",
-          "source_page": 5,
-          "commodity": "Rind/Skin, Local",
-          "specification": "Fresh or Chilled",
-          "unit": "kg",
-          "price_php": "89.31"
-        },
-        {
-          "doc_id": "2026-12-21",
-          "doc_date": "2026-12-21",
-          "source_page": 5,
-          "commodity": "Rind/Skin, Imported",
-          "specification": "Frozen",
-          "unit": "kg",
-          "price_php": "160.00"
-        },
-        {
-          "doc_id": "2026-12-22",
-          "doc_date": "2026-12-22",
-          "source_page": 5,
-          "commodity": "Rind/Skin, Local",
-          "specification": "Fresh or Chilled",
-          "unit": "kg",
-          "price_php": "107.39"
-        },
-        {
-          "doc_id": "2026-12-22",
-          "doc_date": "2026-12-22",
-          "source_page": 5,
-          "commodity": "Rind/Skin, Imported",
-          "specification": "Frozen",
-          "unit": "kg",
-          "price_php": "140.00"
-        }
-      ]
-    },
-    {
-      "claim_id": "c06",
-      "kind": "price_down",
-      "commodity_id": "fruits_avocado",
-      "text_en": "Avocado (kg) fell 4.6% week on week, from P419.67 to P400.57 on average across DA daily prices.",
-      "text_tl": "Bumaba ng 4.6% ang presyo ng Avocado (kg) kumpara sa nakaraang linggo: P419.67 naging P400.57 (average ng araw-araw na presyo ng DA).",
-      "value": {
-        "week_avg": "400.57",
-        "prev_avg": "419.67",
-        "change_pct": "-4.55",
-        "unit": "kg"
-      },
-      "evidence": [
-        {
-          "doc_id": "2026-12-23",
-          "doc_date": "2026-12-23",
-          "source_page": 10,
-          "commodity": "Avocado",
-          "specification": "Ripe",
-          "unit": "kg",
-          "price_php": "402.73"
-        },
-        {
-          "doc_id": "2026-12-24",
-          "doc_date": "2026-12-24",
-          "source_page": 10,
-          "commodity": "Avocado",
-          "specification": "Ripe",
-          "unit": "kg",
-          "price_php": "409.43"
-        },
-        {
-          "doc_id": "2026-12-25",
-          "doc_date": "2026-12-25",
-          "source_page": 10,
-          "commodity": "Avocado",
-          "specification": "Ripe",
-          "unit": "kg",
-          "price_php": "409.43"
-        },
-        {
-          "doc_id": "2026-12-26",
-          "doc_date": "2026-12-26",
-          "source_page": 10,
-          "commodity": "Avocado",
-          "specification": "Ripe",
-          "unit": "kg",
-          "price_php": "367.37"
-        },
-        {
-          "doc_id": "2026-12-27",
-          "doc_date": "2026-12-27",
-          "source_page": 10,
-          "commodity": "Avocado",
-          "specification": "Ripe",
-          "unit": "kg",
-          "price_php": "402.86"
-        },
-        {
-          "doc_id": "2026-12-28",
-          "doc_date": "2026-12-28",
-          "source_page": 10,
-          "commodity": "Avocado",
-          "specification": "Ripe",
-          "unit": "kg",
-          "price_php": "395.16"
-        },
-        {
-          "doc_id": "2026-12-29",
-          "doc_date": "2026-12-29",
-          "source_page": 10,
-          "commodity": "Avocado",
-          "specification": "Ripe",
-          "unit": "kg",
-          "price_php": "417.04"
-        },
-        {
-          "doc_id": "2026-12-16",
-          "doc_date": "2026-12-16",
-          "source_page": 10,
-          "commodity": "Avocado",
-          "specification": "Ripe",
-          "unit": "kg",
-          "price_php": "425.63"
-        },
-        {
-          "doc_id": "2026-12-17",
-          "doc_date": "2026-12-17",
-          "source_page": 10,
-          "commodity": "Avocado",
-          "specification": "Ripe",
-          "unit": "kg",
-          "price_php": "436.80"
-        },
-        {
-          "doc_id": "2026-12-18",
-          "doc_date": "2026-12-18",
-          "source_page": 10,
-          "commodity": "Avocado",
-          "specification": "Ripe",
-          "unit": "kg",
-          "price_php": "430.36"
-        },
-        {
-          "doc_id": "2026-12-19",
-          "doc_date": "2026-12-19",
-          "source_page": 10,
-          "commodity": "Avocado",
-          "specification": "Ripe",
-          "unit": "kg",
-          "price_php": "418.13"
-        },
-        {
-          "doc_id": "2026-12-20",
-          "doc_date": "2026-12-20",
-          "source_page": 10,
-          "commodity": "Avocado",
-          "specification": "Ripe",
-          "unit": "kg",
-          "price_php": "421.88"
-        },
-        {
-          "doc_id": "2026-12-21",
-          "doc_date": "2026-12-21",
-          "source_page": 10,
-          "commodity": "Avocado",
-          "specification": "Ripe",
-          "unit": "kg",
-          "price_php": "399.63"
-        },
-        {
-          "doc_id": "2026-12-22",
-          "doc_date": "2026-12-22",
-          "source_page": 10,
-          "commodity": "Avocado",
-          "specification": "Ripe",
-          "unit": "kg",
-          "price_php": "405.29"
-        }
-      ]
-    },
-    {
-      "claim_id": "c07",
-      "kind": "spike",
       "commodity_id": "pork_offals_kidney",
-      "text_en": "DA flagged Kidney, Imported, Frozen (kg) at P273.33 on 2026-12-26, 2.19x the 14-day median of P125.00.",
-      "text_tl": "May mataas na presyo ang DA para sa Kidney, Imported, Frozen (kg) sa 2026-12-26: P273.33, 2.19x ng median ng nakaraang 14 araw.",
+      "text_en": "Kidney, Local (kg) fell 6.5% week on week, from P184.92 to P172.91 on average across DA daily prices.",
+      "text_tl": "Bumaba ng 6.5% ang presyo ng Kidney, Local (kg) kumpara sa nakaraang linggo: P184.92 naging P172.91 (average ng araw-araw na presyo ng DA).",
       "value": {
-        "doc_id": "2026-12-26",
-        "commodity": "Kidney, Imported",
-        "unit": "kg",
-        "first_price": "273.33",
-        "ratio": "2.19"
+        "week_avg": "172.91",
+        "prev_avg": "184.92",
+        "change_pct": "-6.49",
+        "unit": "kg"
       },
       "evidence": [
+        {
+          "doc_id": "2026-12-24",
+          "doc_date": "2026-12-24",
+          "source_page": 6,
+          "commodity": "Kidney, Local",
+          "specification": "Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "170.48"
+        },
+        {
+          "doc_id": "2026-12-25",
+          "doc_date": "2026-12-25",
+          "source_page": 6,
+          "commodity": "Kidney, Local",
+          "specification": "Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "170.48"
+        },
+        {
+          "doc_id": "2026-12-26",
+          "doc_date": "2026-12-26",
+          "source_page": 6,
+          "commodity": "Kidney, Local",
+          "specification": "Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "172.50"
+        },
         {
           "doc_id": "2026-12-26",
           "doc_date": "2026-12-26",
@@ -1152,9 +788,366 @@
           "specification": "Frozen",
           "unit": "kg",
           "price_php": "273.33"
+        },
+        {
+          "doc_id": "2026-12-27",
+          "doc_date": "2026-12-27",
+          "source_page": 6,
+          "commodity": "Kidney, Local",
+          "specification": "Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "176.45"
+        },
+        {
+          "doc_id": "2026-12-28",
+          "doc_date": "2026-12-28",
+          "source_page": 6,
+          "commodity": "Kidney, Local",
+          "specification": "Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "161.67"
+        },
+        {
+          "doc_id": "2026-12-29",
+          "doc_date": "2026-12-29",
+          "source_page": 6,
+          "commodity": "Kidney, Local",
+          "specification": "Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "150.24"
+        },
+        {
+          "doc_id": "2026-12-30",
+          "doc_date": "2026-12-30",
+          "source_page": 6,
+          "commodity": "Kidney, Local",
+          "specification": "Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "158.11"
+        },
+        {
+          "doc_id": "2026-12-17",
+          "doc_date": "2026-12-17",
+          "source_page": 6,
+          "commodity": "Kidney, Local",
+          "specification": "Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "190.59"
+        },
+        {
+          "doc_id": "2026-12-18",
+          "doc_date": "2026-12-18",
+          "source_page": 6,
+          "commodity": "Kidney, Local",
+          "specification": "Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "195.12"
+        },
+        {
+          "doc_id": "2026-12-19",
+          "doc_date": "2026-12-19",
+          "source_page": 6,
+          "commodity": "Kidney, Local",
+          "specification": "Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "186.22"
+        },
+        {
+          "doc_id": "2026-12-20",
+          "doc_date": "2026-12-20",
+          "source_page": 6,
+          "commodity": "Kidney, Local",
+          "specification": "Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "186.22"
+        },
+        {
+          "doc_id": "2026-12-21",
+          "doc_date": "2026-12-21",
+          "source_page": 6,
+          "commodity": "Kidney, Local",
+          "specification": "Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "187.50"
+        },
+        {
+          "doc_id": "2026-12-22",
+          "doc_date": "2026-12-22",
+          "source_page": 6,
+          "commodity": "Kidney, Local",
+          "specification": "Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "170.48"
+        },
+        {
+          "doc_id": "2026-12-23",
+          "doc_date": "2026-12-23",
+          "source_page": 6,
+          "commodity": "Kidney, Local",
+          "specification": "Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "178.33"
+        }
+      ]
+    },
+    {
+      "claim_id": "c06",
+      "kind": "price_down",
+      "commodity_id": "hiwas",
+      "text_en": "Hiwas, Local (kg) fell 6.1% week on week, from P252.51 to P237.13 on average across DA daily prices.",
+      "text_tl": "Bumaba ng 6.1% ang presyo ng Hiwas, Local (kg) kumpara sa nakaraang linggo: P252.51 naging P237.13 (average ng araw-araw na presyo ng DA).",
+      "value": {
+        "week_avg": "237.13",
+        "prev_avg": "252.51",
+        "change_pct": "-6.09",
+        "unit": "kg"
+      },
+      "evidence": [
+        {
+          "doc_id": "2026-12-24",
+          "doc_date": "2026-12-24",
+          "source_page": 2,
+          "commodity": "Hiwas, Local",
+          "specification": "Medium, Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "300.71"
+        },
+        {
+          "doc_id": "2026-12-24",
+          "doc_date": "2026-12-24",
+          "source_page": 2,
+          "commodity": "Hiwas, Imported",
+          "specification": "Medium, Frozen",
+          "unit": "kg",
+          "price_php": "200.00"
+        },
+        {
+          "doc_id": "2026-12-25",
+          "doc_date": "2026-12-25",
+          "source_page": 2,
+          "commodity": "Hiwas, Local",
+          "specification": "Medium, Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "300.71"
+        },
+        {
+          "doc_id": "2026-12-25",
+          "doc_date": "2026-12-25",
+          "source_page": 2,
+          "commodity": "Hiwas, Imported",
+          "specification": "Medium, Frozen",
+          "unit": "kg",
+          "price_php": "200.00"
+        },
+        {
+          "doc_id": "2026-12-26",
+          "doc_date": "2026-12-26",
+          "source_page": 2,
+          "commodity": "Hiwas, Local",
+          "specification": "Medium, Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "210.00"
+        },
+        {
+          "doc_id": "2026-12-27",
+          "doc_date": "2026-12-27",
+          "source_page": 2,
+          "commodity": "Hiwas, Local",
+          "specification": "Medium, Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "233.33"
+        },
+        {
+          "doc_id": "2026-12-27",
+          "doc_date": "2026-12-27",
+          "source_page": 2,
+          "commodity": "Hiwas, Imported",
+          "specification": "Medium, Frozen",
+          "unit": "kg",
+          "price_php": "200.00"
+        },
+        {
+          "doc_id": "2026-12-28",
+          "doc_date": "2026-12-28",
+          "source_page": 2,
+          "commodity": "Hiwas, Local",
+          "specification": "Medium, Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "290.00"
+        },
+        {
+          "doc_id": "2026-12-28",
+          "doc_date": "2026-12-28",
+          "source_page": 2,
+          "commodity": "Hiwas, Imported",
+          "specification": "Medium, Frozen",
+          "unit": "kg",
+          "price_php": "200.00"
+        },
+        {
+          "doc_id": "2026-12-29",
+          "doc_date": "2026-12-29",
+          "source_page": 2,
+          "commodity": "Hiwas, Local",
+          "specification": "Medium, Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "295.00"
+        },
+        {
+          "doc_id": "2026-12-29",
+          "doc_date": "2026-12-29",
+          "source_page": 2,
+          "commodity": "Hiwas, Imported",
+          "specification": "Medium, Frozen",
+          "unit": "kg",
+          "price_php": "200.00"
+        },
+        {
+          "doc_id": "2026-12-30",
+          "doc_date": "2026-12-30",
+          "source_page": 2,
+          "commodity": "Hiwas, Local",
+          "specification": "Medium, Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "280.00"
+        },
+        {
+          "doc_id": "2026-12-30",
+          "doc_date": "2026-12-30",
+          "source_page": 2,
+          "commodity": "Hiwas, Imported",
+          "specification": "Medium, Frozen",
+          "unit": "kg",
+          "price_php": "200.00"
+        },
+        {
+          "doc_id": "2026-12-17",
+          "doc_date": "2026-12-17",
+          "source_page": 2,
+          "commodity": "Hiwas, Local",
+          "specification": "Medium, Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "306.50"
+        },
+        {
+          "doc_id": "2026-12-17",
+          "doc_date": "2026-12-17",
+          "source_page": 2,
+          "commodity": "Hiwas, Imported",
+          "specification": "Medium, Frozen",
+          "unit": "kg",
+          "price_php": "200.00"
+        },
+        {
+          "doc_id": "2026-12-18",
+          "doc_date": "2026-12-18",
+          "source_page": 2,
+          "commodity": "Hiwas, Local",
+          "specification": "Medium, Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "299.06"
+        },
+        {
+          "doc_id": "2026-12-18",
+          "doc_date": "2026-12-18",
+          "source_page": 2,
+          "commodity": "Hiwas, Imported",
+          "specification": "Medium, Frozen",
+          "unit": "kg",
+          "price_php": "197.50"
+        },
+        {
+          "doc_id": "2026-12-19",
+          "doc_date": "2026-12-19",
+          "source_page": 2,
+          "commodity": "Hiwas, Local",
+          "specification": "Medium, Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "308.72"
+        },
+        {
+          "doc_id": "2026-12-19",
+          "doc_date": "2026-12-19",
+          "source_page": 2,
+          "commodity": "Hiwas, Imported",
+          "specification": "Medium, Frozen",
+          "unit": "kg",
+          "price_php": "200.00"
+        },
+        {
+          "doc_id": "2026-12-20",
+          "doc_date": "2026-12-20",
+          "source_page": 2,
+          "commodity": "Hiwas, Local",
+          "specification": "Medium, Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "308.39"
+        },
+        {
+          "doc_id": "2026-12-20",
+          "doc_date": "2026-12-20",
+          "source_page": 2,
+          "commodity": "Hiwas, Imported",
+          "specification": "Medium, Frozen",
+          "unit": "kg",
+          "price_php": "193.33"
+        },
+        {
+          "doc_id": "2026-12-21",
+          "doc_date": "2026-12-21",
+          "source_page": 2,
+          "commodity": "Hiwas, Local",
+          "specification": "Medium, Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "296.50"
+        },
+        {
+          "doc_id": "2026-12-21",
+          "doc_date": "2026-12-21",
+          "source_page": 2,
+          "commodity": "Hiwas, Imported",
+          "specification": "Medium, Frozen",
+          "unit": "kg",
+          "price_php": "182.00"
+        },
+        {
+          "doc_id": "2026-12-22",
+          "doc_date": "2026-12-22",
+          "source_page": 2,
+          "commodity": "Hiwas, Local",
+          "specification": "Medium, Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "316.84"
+        },
+        {
+          "doc_id": "2026-12-22",
+          "doc_date": "2026-12-22",
+          "source_page": 2,
+          "commodity": "Hiwas, Imported",
+          "specification": "Medium, Frozen",
+          "unit": "kg",
+          "price_php": "200.00"
+        },
+        {
+          "doc_id": "2026-12-23",
+          "doc_date": "2026-12-23",
+          "source_page": 2,
+          "commodity": "Hiwas, Local",
+          "specification": "Medium, Fresh or Chilled",
+          "unit": "kg",
+          "price_php": "312.94"
+        },
+        {
+          "doc_id": "2026-12-23",
+          "doc_date": "2026-12-23",
+          "source_page": 2,
+          "commodity": "Hiwas, Imported",
+          "specification": "Medium, Frozen",
+          "unit": "kg",
+          "price_php": "213.33"
         }
       ]
     }
   ],
-  "sms": "Palengke Dec 23-29: Bell Pepper (Green) +21.2%, Mango -10.0%, 1 spike alert. DA data, not official."
+  "sms": "Palengke Dec 24-30: Sardines (Tamban) +19.9%, Mango -9.1%. DA data, not official."
 }
